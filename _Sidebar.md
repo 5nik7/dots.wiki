@@ -1,0 +1,51 @@
+[Home](Home)
+
+**Start here**
+
+- [Installation](Installation)
+- [Commands](Commands)
+- [Command reference](Command-reference)
+- [Platforms](Platforms)
+
+**Shells and environment**
+
+- [Shell startup](Shell-startup)
+- [Shared shells](Shared-shells)
+- [Environment](Environment)
+- [Profiles](Profiles)
+- [Shell utilities](Shell-utilities)
+
+**Managing Dots**
+
+- [Managed files](Files)
+- [Git workflows](Git)
+- [Wiki maintenance](Wiki)
+
+**Themes**
+
+- [Themes](Themes)
+- [File colors](File-colors)
+- [Theme plugins](Theme-plugins)
+- [Anodize](Anodize)
+- [Leaf setup](Leaf-setup)
+
+**Tools and troubleshooting**
+
+- [Debugging](Debug)
+- [Weather](Weather)
+
+**Reference**
+
+- [Native PowerShell](PowerShell)
+- [Safety and recovery](Safety)
+- [Data contracts](Data-contracts)
+
+**Contributing**
+
+- [Principles](Principles)
+- [Architecture](Architecture)
+- [CLI presentation](Presentation)
+- [Testing](Testing)
+
+---
+[Repository](https://github.com/5nik7/dots) · [Issues](https://github.com/5nik7/dots/issues)
