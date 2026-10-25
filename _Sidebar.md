@@ -31,6 +31,7 @@
 
 **Tools and troubleshooting**
 
+- [Keybinding reference](Keybindings)
 - [Debugging](Debug)
 - [Weather](Weather)
 

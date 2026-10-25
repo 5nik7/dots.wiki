@@ -476,5 +476,9 @@ Wiki inspection/source-only checks never acquire repositories or write exports. 
 
 Wiki Git operations preserve ordinary ownership/upstream/refspec/lock checks. The associated wiki follows successful source publication and must match the selected source content; wiki-only publication verifies published source evidence. No automatic generation, staging, commit or push is installed. Completed Git work is retained after partial failure.
 
+## Keybinding inspection
+
+Key browsing never executes binding actions, shell/Lua configuration or returned code. Caller adapters export mapping metadata on demand, omitting shell macro/command bodies and Lua function bodies. Temporary preview/Neovim snapshots are inert data; the picker clears inherited FZF action/preview options and uses numeric selection identities. Application queries never start a tmux server or initialize missing plugins. Configured binding identifiers and source paths remain visible; no environment-value dump is performed.
+
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/safety.md) · [Home](Home)

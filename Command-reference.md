@@ -858,20 +858,50 @@ Synchronize only the wiki repository
 - `--remote`: Advance to configured submodule branches
 - `--init`: Permit initializing missing submodules
 
-## dots menu tmux keys
+## dots keys
 
-Browse described live tmux keybindings in a searchable pager
+Choose a category and browse readable keybindings
 
-`dots menu tmux keys [--print]`
+`dots keys [APP] [OPTIONS]`
 
-- `--print`: Print without opening a pager
+- `--query`: Initial search text
+- `--mode`: Filter by exact keymap or mode
+- `--source`: Select binding evidence
+- `--no-defaults`: Exclude identified installed defaults
+- `--print`: Print without opening FZF
+- `--json`: Print versioned binding data
+- `--browse`: Open the picker explicitly
 
 ```sh
-dots menu tmux keys
+dots keys
 ```
 
 ```sh
-dots --color=always menu tmux keys --print
+dots keys all
+```
+
+```sh
+dots keys zsh --mode viins
+```
+
+```sh
+dots keys yazi --print
+```
+
+## dots menu tmux keys
+
+Browse readable live tmux keybindings with FZF
+
+`dots menu tmux keys [--print|--json|--browse] [OPTIONS]`
+
+- `--print`: Print without opening FZF
+- `--json`: Print versioned binding data
+- `--browse`: Open FZF explicitly, including from a tmux binding
+- `--query`: Initial search text
+- `--mode`: Filter a tmux key table
+
+```sh
+dots menu tmux keys
 ```
 
 ## dots profile
