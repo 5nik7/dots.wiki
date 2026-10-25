@@ -244,5 +244,8 @@ File catalog identities now match their platform names: `termux` and `windows`. 
 
 The wiki uses shared Python controllers for Bash and native PowerShell. Native Windows has its own checkout path via HOME/USERPROFILE or `DOTS_WIKI_DIR`; no WSL path translation is performed. Atomic acquisition uses Windows no-replace rename or Linux/Termux renameat2. Unsupported acquisition platforms refuse publication of the clone; read/generate operations remain portable. Native Windows PowerShell 5.1/7 and hosted wiki rendering remain separate acceptance gates.
 
+
+Detailed debug views share a controller across Bash/Zsh and PowerShell. Bash/Zsh use native debug hooks with observation-interval attribution. PowerShell uses supported global primitive/environment snapshots, preferences and non-stopping breakpoints for registered script files; opaque objects, local scopes and arbitrary dynamic sources are outside its claimed coverage. Actual Windows PowerShell 5.1/7 acceptance remains pending where unavailable.
+
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/platforms.md) · [Home](Home)

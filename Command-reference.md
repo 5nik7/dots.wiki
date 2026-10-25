@@ -192,7 +192,7 @@ Inspect an authored theme
 
 Inspect and diagnose Dots without automatic repairs
 
-`dots debug check|startup|path|command|cache|test [OPTIONS]`
+`dots debug check|startup|path|command|cache|test|record [OPTIONS]`
 
 
 ```sh
@@ -201,6 +201,10 @@ dots debug startup --shell zsh --isolated
 
 ```sh
 dots debug startup --shell zsh --live --view slowest
+```
+
+```sh
+dots debug startup --shell zsh --live --detail deep --changes path,aliases
 ```
 
 ```sh
@@ -237,9 +241,52 @@ Explain Dots route resolution without execution
 
 Explain PATH order and executable shadowing
 
-`dots debug path [COMMAND] [--json]`
+`dots debug path [COMMAND] [--history] [--entry PATH] [--live|--isolated] [OPTIONS]`
 
 - `--json`: Print versioned JSON
+- `--history`: Show chronological PATH changes
+- `--entry`: Filter a PATH entry
+- `--shell`: Select native shell
+- `--live`: Execute normal startup with its usual side effects
+- `--isolated`: Execute a disposable public fixture
+- `--login`: Include login startup (not PowerShell)
+- `--runs`: Sequential runs (1–20; default 1)
+- `--timeout`: Seconds per run (1–300; default 30)
+- `--depth`: Maximum displayed nesting depth
+- `--limit`: Maximum displayed rows (1–10000)
+
+## dots debug record
+
+Inspect or configure opt-in PATH recording
+
+`dots debug record [--json]`
+
+- `--shell`: Native shell for generated code
+- `--json`: Print versioned JSON
+
+## dots debug record start
+
+Print native shell code to start PATH recording
+
+`dots debug record start [--shell SHELL]`
+
+- `--shell`: Native shell for generated code
+
+## dots debug record status
+
+Inspect current-shell PATH recording
+
+`dots debug record status [--json]`
+
+- `--json`: Print versioned JSON
+
+## dots debug record stop
+
+Print native shell code to stop PATH recording
+
+`dots debug record stop [--shell SHELL]`
+
+- `--shell`: Native shell for generated code
 
 ## dots debug startup
 
@@ -255,6 +302,14 @@ Explain startup or explicitly run a native trace
 - `--view`: Select trace layout
 - `--runs`: Sequential runs (1–20; default 1)
 - `--timeout`: Seconds per run (1–300; default 30)
+- `--detail`: Select source timings, boundary changes or deep observations
+- `--changes`: Comma-separated path,variables,functions,aliases,options
+- `--file`: Filter source paths by glob (repeatable)
+- `--name`: Filter names by glob (repeatable)
+- `--show-values`: Capture a selected non-sensitive variable (repeatable)
+- `--depth`: Maximum displayed nesting depth
+- `--limit`: Maximum displayed rows (1–10000)
+- `--min-ms`: Minimum displayed source duration
 
 ## dots debug test
 
