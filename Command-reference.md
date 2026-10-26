@@ -560,6 +560,20 @@ Stop managing configurations and retain local copies
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
 
+## dots files repair
+
+Repair managed links and review destination conflicts
+
+`dots files repair [RESOURCE...] [OPTIONS]`
+
+- `--yes`: Apply automatic repairs only; leave conflicts for interactive review
+- `--dry-run`: Preview without changes or prompts
+- `--json`: Emit versioned JSON; requires --yes or --dry-run
+- `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
+- `--repo`: Filter by repository ID
+- `--app`: Filter by application
+- `--category`: Filter by category
+
 ## dots files rm
 
 Alias for files remove
@@ -865,9 +879,9 @@ Choose a category and browse readable keybindings
 `dots keys [APP] [OPTIONS]`
 
 - `--query`: Initial search text
-- `--mode`: Filter by exact keymap or mode
+- `--mode`: Starting picker mode or exact print/JSON mode filter
 - `--source`: Select binding evidence
-- `--no-defaults`: Exclude identified installed defaults
+- `--no-defaults`: Exclude identified bundled or installed defaults
 - `--print`: Print without opening FZF
 - `--json`: Print versioned binding data
 - `--browse`: Open the picker explicitly
@@ -888,6 +902,30 @@ dots keys zsh --mode viins
 dots keys yazi --print
 ```
 
+```sh
+dots keys codex --print
+```
+
+## dots menu
+
+Browse Dots command families in compact FZF menus
+
+`dots menu [--print|--json|--browse] [--query TEXT] [--client CLIENT]`
+
+- `--print`: List workflows without opening FZF
+- `--json`: Print versioned launcher menu data
+- `--browse`: Open FZF explicitly, including from a tmux binding
+- `--query`: Initial search text or listing filter
+- `--client`: Exact invoking tmux client
+
+```sh
+dots menu
+```
+
+```sh
+dots menu --print
+```
+
 ## dots menu tmux keys
 
 Browse readable live tmux keybindings with FZF
@@ -898,10 +936,30 @@ Browse readable live tmux keybindings with FZF
 - `--json`: Print versioned binding data
 - `--browse`: Open FZF explicitly, including from a tmux binding
 - `--query`: Initial search text
-- `--mode`: Filter a tmux key table
+- `--mode`: Starting picker table or exact print/JSON table filter
 
 ```sh
 dots menu tmux keys
+```
+
+## dots menu tmux sessions
+
+Browse projects and manage tmux sessions
+
+`dots menu tmux sessions [--print|--json|--browse] [--query TEXT] [--client CLIENT]`
+
+- `--print`: List sessions without opening FZF
+- `--json`: Print versioned session menu data
+- `--browse`: Open FZF explicitly, including from a tmux binding
+- `--query`: Initial search text or listing filter
+- `--client`: Exact invoking tmux client
+
+```sh
+dots menu tmux sessions
+```
+
+```sh
+dots menu tmux sessions --json
 ```
 
 ## dots profile
