@@ -12,7 +12,7 @@ Author palettes and recoverable themes
 
 - `--interactive`: Guide inputs and preview choices
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize apply
 
@@ -26,7 +26,7 @@ Publish an authored theme through Dots
 - `--yes`: Apply the displayed plan
 - `--background`: Also apply wallpaper
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize completion
 
@@ -35,7 +35,7 @@ Print shell completion source
 `dots anodize completion bash|zsh|fish|powershell`
 
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize create
 
@@ -58,7 +58,7 @@ Create an authored theme
 - `--from`: Existing theme
 - `--reference-wallpaper`: Keep external wallpaper reference
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize edit
 
@@ -79,7 +79,7 @@ Edit an authored theme
 - `--reset-adjustments`: Clear adjustments
 - `--reference-wallpaper`: Keep external wallpaper reference
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize export
 
@@ -94,7 +94,7 @@ Export an authored theme
 - `--format`: Data format
 - `--output`: Export destination
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize extract
 
@@ -108,7 +108,7 @@ Inspect an image palette
 - `--light`: Generate light colors
 - `--dark`: Generate dark colors
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize import
 
@@ -128,7 +128,7 @@ Import a local palette
 - `--format`: Data format
 - `--name`: New theme ID
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize list
 
@@ -138,7 +138,7 @@ List authored themes
 
 - `--json`: Emit versioned JSON
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize modes
 
@@ -148,7 +148,7 @@ List palette extraction modes
 
 - `--json`: Emit versioned JSON
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize preview
 
@@ -160,7 +160,7 @@ Preview colors or app configuration
 - `--json`: Emit versioned JSON
 - `--app`: Application preview
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize promote
 
@@ -175,7 +175,7 @@ Move or copy a user theme into built-in themes
 - `--copy`: Keep user theme; requires a different name
 - `--name`: New built-in theme identifier
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots anodize show
 
@@ -186,7 +186,7 @@ Inspect an authored theme
 - `--interactive`: Guide inputs and preview choices
 - `--json`: Emit versioned JSON
 - `--logo`: Logo renderer (default: text)
-- `--logo-layout`: Logo layout, bounded to fit
+- `--logo-layout`: Logo layout; base selects LOGO1
 
 ## dots debug
 

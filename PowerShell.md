@@ -140,5 +140,7 @@ coverage; it does not connect to WSL sockets or require Bash/Zsh startup.
 
 The native shell theme hook includes the shared [less override policy](Environment#global-less-colors). PowerShell on POSIX exports the themed standout/reset pair; native Windows less retains stock colors because its console renderer does not use termcap RGB overrides. No Windows application destinations or WSL bridge are added.
 
+Anodize static help uses the core Python logo renderer with the [same LOGO1/LOGO2 contract](Anodize#terminal-logo), including `--logo-layout=base`, without invoking Bash or the engine. Hint/info/accent logo gradients and complete selected-theme panels use the shared Python renderer. Preview/Extract use the shared reader; native PowerShell runtime/terminal acceptance remains pending on the Termux implementation host.
+
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/powershell.md) · [Home](Home)
