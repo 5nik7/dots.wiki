@@ -48,5 +48,10 @@
 - [CLI presentation](Presentation)
 - [Testing](Testing)
 
+**Tools**
+
+- [Blastoff and pkgs](Bundled-applications)
+- [Application plugins](Application-plugins)
+
 ---
 [Repository](https://github.com/5nik7/dots) · [Issues](https://github.com/5nik7/dots/issues)

@@ -9,7 +9,7 @@ Dots manages dotfiles, shells, themes, platform profiles and repository workflow
 1. Read [installation](Installation) for checkout setup, previews and recovery.
 2. Browse [commands](Commands), [managed files](Files) and [Git workflows](Git).
 3. Configure [shell startup](Shell-startup), inspect [environment values](Environment) and understand [profiles](Profiles).
-4. Explore [themes](Themes) and [Anodize](Anodize).
+4. Explore [themes](Themes), [Anodize](Anodize) and [Blastoff/pkgs](Bundled-applications). Their shared [application plugin layout, menus and migration](Application-plugins) keep installation together.
 5. Use [debugging](Debug) and [testing](Testing) when diagnosing behavior.
 
 ## Find your way around

@@ -188,6 +188,436 @@ Inspect an authored theme
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
 
+## dots blastoff
+
+Starship themes and stored modules
+
+`dots blastoff [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--version`: show program's version number and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff backup
+
+Manage backup
+
+`dots blastoff backup [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff backup create
+
+Snapshot active config bytes, including invalid TOML for recovery.
+
+`dots blastoff backup create [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff backup delete
+
+Permanently delete config/stored backups
+
+`dots blastoff backup delete [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- `--fancy`: Blastoff styling (default: Unicode, automatic ASCII fallback)
+- `--fzf`: basic fzf with compatible user settings; requires fzf
+- `--pick`: fzf multi-selection with Tab/Shift-Tab
+- `--all`: freeze all eligible backups before confirmation
+- `--yes`, `-y`: affirm deletion of the explicit selection
+
+## dots blastoff backup list
+
+Readable backup ID/time/kind/source/size by default
+
+`dots blastoff backup list [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff backup restore
+
+Restore a config backup ID after checksum and TOML validation; back up current content first
+
+`dots blastoff backup restore [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff completion
+
+Print offline positional shell completion
+
+`dots blastoff completion [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff current
+
+Manage current
+
+`dots blastoff current [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff doctor
+
+Manage doctor
+
+`dots blastoff doctor [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff list
+
+List local themes and presets with current/modified origin markers
+
+`dots blastoff list [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff migrate
+
+Manage migrate
+
+`dots blastoff migrate [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff module
+
+Manage module
+
+`dots blastoff module [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff module delete
+
+Delete a stored snippet with --force after backing it up
+
+`dots blastoff module delete [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff module list
+
+Manage list
+
+`dots blastoff module list [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff module load
+
+Replace the saved module table and descendants in the active config, preserving unrelated settings
+
+`dots blastoff module load [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff module save
+
+Store an explicit TOML table and descendants, e.g
+
+`dots blastoff module save [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff module show
+
+Show a saved module without loading it
+
+`dots blastoff module show [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- `--fancy`: Blastoff styling (default: Unicode, automatic ASCII fallback)
+- `--fzf`: basic fzf with compatible user settings; requires fzf
+
+## dots blastoff pick
+
+Fancy Unicode fzf by default, then gum/numbered fallback
+
+`dots blastoff pick [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- `--fancy`: Blastoff styling (default: Unicode, automatic ASCII fallback)
+- `--fzf`: basic fzf with compatible user settings; requires fzf
+
+## dots blastoff preset
+
+Manage preset
+
+`dots blastoff preset [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff preset apply
+
+Generate a Starship preset and apply it, backing up changed active content
+
+`dots blastoff preset apply [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff preset list
+
+Manage list
+
+`dots blastoff preset list [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff preset save
+
+Generate a Starship preset into a local theme without applying it
+
+`dots blastoff preset save [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme
+
+Manage theme
+
+`dots blastoff theme [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme apply
+
+Apply NAME (local first), local:NAME or preset:NAME to the active config
+
+`dots blastoff theme apply [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme copy
+
+Copy NAME, local:NAME or preset:NAME to a local theme without applying it
+
+`dots blastoff theme copy [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme delete
+
+Delete a stored theme with --force after backing it up
+
+`dots blastoff theme delete [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme edit
+
+Edit a private working copy of the active config, then validate and atomically publish
+
+`dots blastoff theme edit [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme import
+
+Import valid UTF-8 TOML from an absolute file path without applying it
+
+`dots blastoff theme import [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme list
+
+List local themes and presets with current/modified origin markers
+
+`dots blastoff theme list [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
+## dots blastoff theme save
+
+Save active edits
+
+`dots blastoff theme save [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help message and exit
+- `--verbose`, `-v`: diagnostics on stderr; JSON records with --json
+- `--dry-run`: report intended actions without writes, prompts, pickers or editors
+- `--json`: machine-readable output (no decoration)
+- `--color`: report color policy; overrides DOTS_COLOR; always forces report color
+- `--force`: back up and replace an existing stored file; required for theme/module deletion
+- `--replace-link`: back up and replace an active symlink; leave its target unchanged
+
 ## dots debug
 
 Inspect and diagnose Dots without automatic repairs
@@ -531,6 +961,17 @@ List registered user configuration search locations
 
 `dots files locations  [OPTIONS]`
 
+- `--json`: Emit versioned JSON
+
+## dots files migrate apps
+
+Preview or migrate legacy applications into Dots plugins with retained backups
+
+`dots files migrate apps [OPTIONS]`
+
+- `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
+- `--dry-run`: Preview without writes or network access
+- `--yes`: Approve the plan without prompting
 - `--json`: Emit versioned JSON
 
 ## dots files recover
@@ -926,6 +1367,46 @@ dots menu
 dots menu --print
 ```
 
+## dots menu blastoff
+
+Browse blastoff workflows in a compact FZF menu
+
+`dots menu blastoff [--print|--json|--browse] [--query TEXT] [--client CLIENT]`
+
+- `--print`: List workflows without opening FZF
+- `--json`: Print versioned launcher menu data
+- `--browse`: Open FZF explicitly, including from a tmux binding
+- `--query`: Initial search text or listing filter
+- `--client`: Exact invoking tmux client
+
+```sh
+dots menu blastoff
+```
+
+```sh
+dots menu blastoff --print
+```
+
+## dots menu pkgs
+
+Browse pkgs workflows in a compact FZF menu
+
+`dots menu pkgs [--print|--json|--browse] [--query TEXT] [--client CLIENT]`
+
+- `--print`: List workflows without opening FZF
+- `--json`: Print versioned launcher menu data
+- `--browse`: Open FZF explicitly, including from a tmux binding
+- `--query`: Initial search text or listing filter
+- `--client`: Exact invoking tmux client
+
+```sh
+dots menu pkgs
+```
+
+```sh
+dots menu pkgs --print
+```
+
 ## dots menu tmux keys
 
 Browse readable live tmux keybindings with FZF
@@ -961,6 +1442,286 @@ dots menu tmux sessions
 ```sh
 dots menu tmux sessions --json
 ```
+
+## dots pkgs
+
+Manage packages on Termux, Linux and WSL
+
+`dots pkgs [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs cache
+
+Clear cached catalogs
+
+`dots pkgs cache [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs completion
+
+Generate or install shell completions
+
+`dots pkgs completion [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs doctor
+
+Detection and completion diagnostics
+
+`dots pkgs doctor [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs help
+
+Show usage
+
+`dots pkgs help [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs info
+
+Readable package details
+
+`dots pkgs info [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs install
+
+Install exact names or open a picker
+
+`dots pkgs install [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs list
+
+Print package inventory
+
+`dots pkgs list [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs managers
+
+Detected managers and capabilities
+
+`dots pkgs managers [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs refresh
+
+Refresh repository metadata
+
+`dots pkgs refresh [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs remove
+
+Alias for uninstall
+
+`dots pkgs remove [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs search
+
+Read-only search picker
+
+`dots pkgs search [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs uninstall
+
+Remove installed packages
+
+`dots pkgs uninstall [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
+
+## dots pkgs upgrade
+
+Upgrade packages
+
+`dots pkgs upgrade [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: help
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: manager
+- `--query`: query
+- `--global`: npm global scope
+- `--installed`: installed
+- `--json`: machine-readable reporting output
+- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: dry run
+- `--yes`, `-y`: yes
 
 ## dots profile
 
