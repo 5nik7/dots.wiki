@@ -2210,6 +2210,307 @@ Update installed themes
 
 - `--all`: Update every managed Git theme
 
+## dots todo
+
+Browse goals for the Dots project
+
+`dots todo [COMMAND] [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--query`: Match words in goal text, tags and acceptance criteria
+- `--status`: Goal status
+- `--priority`: Goal priority
+- `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
+- `--overdue`: Only unfinished goals due before today
+- `--all`: Include completed goals
+- `--removed`: Select removed goals
+- `--print`: Print goals without browsing
+- `--json`: Print versioned JSON without interaction
+- `--markdown`: Export readable Markdown
+- `--client`: Exact invoking tmux client for the popup
+
+```sh
+dots todo add "A new goal"
+```
+
+## dots todo add
+
+Create a goal or subgoal
+
+`dots todo add [TITLE] [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--alias`: Explicit unique name for this goal
+- `--notes`: Goal notes
+- `--priority`: Goal priority
+- `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
+- `--due`: Due date in YYYY-MM-DD format
+- `--accept`: Acceptance criterion; repeat for several
+- `--parent`: Parent goal ID for a new subgoal
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo add "A new goal"
+```
+
+## dots todo brief
+
+Prepare a read-only Markdown agent brief
+
+`dots todo brief ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+
+```sh
+dots todo brief --help
+```
+
+## dots todo browse
+
+Browse goals in the shared popup
+
+`dots todo browse [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--query`: Match words in goal text, tags and acceptance criteria
+- `--status`: Goal status
+- `--priority`: Goal priority
+- `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
+- `--overdue`: Only unfinished goals due before today
+- `--all`: Include completed goals
+- `--removed`: Select removed goals
+- `--print`: Print goals without browsing
+- `--json`: Print versioned JSON without interaction
+- `--markdown`: Export readable Markdown
+- `--client`: Exact invoking tmux client for the popup
+
+```sh
+dots todo browse --help
+```
+
+## dots todo done
+
+Complete a goal
+
+`dots todo done ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo done --help
+```
+
+## dots todo edit
+
+Edit goal fields
+
+`dots todo edit ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--title`: Replacement goal title
+- `--alias`: Explicit unique name for this goal
+- `--notes`: Goal notes
+- `--priority`: Goal priority
+- `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
+- `--due`: Due date in YYYY-MM-DD format
+- `--accept`: Acceptance criterion; repeat for several
+- `--status`: Goal status
+- `--clear`: Clear a field; repeat for several; clearing tags retains the project tag
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo edit --help
+```
+
+## dots todo list
+
+Query and list goals
+
+`dots todo list [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--query`: Match words in goal text, tags and acceptance criteria
+- `--status`: Goal status
+- `--priority`: Goal priority
+- `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
+- `--overdue`: Only unfinished goals due before today
+- `--all`: Include completed goals
+- `--removed`: Select removed goals
+- `--json`: Print versioned JSON without interaction
+- `--markdown`: Export readable Markdown
+
+```sh
+dots todo list --help
+```
+
+## dots todo next
+
+Show the highest-ranked actionable goal
+
+`dots todo next [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--query`: Match words in goal text, tags and acceptance criteria
+- `--status`: Goal status
+- `--priority`: Goal priority
+- `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
+- `--overdue`: Only unfinished goals due before today
+- `--all`: Include completed goals
+- `--removed`: Select removed goals
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo next --help
+```
+
+## dots todo note
+
+Append details to goal notes
+
+`dots todo note ID [TEXT] [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo note --help
+```
+
+## dots todo path
+
+Print the selected goal storage path
+
+`dots todo path [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+
+```sh
+dots todo path --help
+```
+
+## dots todo remove
+
+Reversibly remove a goal
+
+`dots todo remove ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--recursive`: Remove or restore the complete subtree
+- `--yes`: Confirm removal without prompting
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo remove --help
+```
+
+## dots todo reopen
+
+Reopen a completed or blocked goal
+
+`dots todo reopen ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo reopen --help
+```
+
+## dots todo restore
+
+Restore a removed goal
+
+`dots todo restore ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--recursive`: Remove or restore the complete subtree
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo restore --help
+```
+
+## dots todo show
+
+Show a goal and its subgoals
+
+`dots todo show ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--json`: Print versioned JSON without interaction
+- `--markdown`: Export readable Markdown
+
+```sh
+dots todo show --help
+```
+
+## dots todo start
+
+Mark a goal in progress
+
+`dots todo start ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo start --help
+```
+
 ## dots wiki
 
 Browse the local Dots wiki

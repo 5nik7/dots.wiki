@@ -53,5 +53,9 @@
 - [Blastoff and pkgs](Bundled-applications)
 - [Application plugins](Application-plugins)
 
+**Managing Dots**
+
+- [Todo goals](Todo)
+
 ---
 [Repository](https://github.com/5nik7/dots) · [Issues](https://github.com/5nik7/dots/issues)
