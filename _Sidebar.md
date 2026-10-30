@@ -34,6 +34,7 @@
 - [Keybinding reference](Keybindings)
 - [Debugging](Debug)
 - [Weather](Weather)
+- [Personal fonts](Fonts)
 
 **Reference**
 

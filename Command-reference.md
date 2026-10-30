@@ -618,6 +618,113 @@ Save active edits
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
 
+## dots config
+
+Browse and edit profile configuration
+
+`dots config [SUBCOMMAND] [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+- `--query`: Initial browser search
+- `--client`: Initiating tmux client for browsing
+
+## dots config browse
+
+Browse and edit configuration in a popup or terminal
+
+`dots config browse [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--query`: Initial browser search
+- `--client`: Initiating tmux client
+- `--json`: Print structured configuration without browsing
+
+```sh
+dots config browse --query icons
+```
+
+```sh
+dots config browse --profile windows
+```
+
+## dots config check
+
+Validate profile settings and file mappings
+
+`dots config check [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+
+## dots config get
+
+Read a configured profile option
+
+`dots config get KEY [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+
+## dots config list
+
+List configured profile options
+
+`dots config list [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+
+## dots config migrate
+
+Preview or migrate legacy Dots configuration into a profile
+
+`dots config migrate [OPTIONS]`
+
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+- `--dry-run`: Preview without writing files
+- `--apply`: Apply the reviewed migration
+- `--yes`: Confirm migration apply
+
+## dots config path
+
+Print the profile configuration path
+
+`dots config path [NAME] [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+
+## dots config set
+
+Save a literal profile option
+
+`dots config set KEY VALUE [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+- `--dry-run`: Preview without writing files
+- `--json-value`: Parse VALUE as literal JSON
+
+## dots config unset
+
+Remove a profile option override
+
+`dots config unset KEY [OPTIONS]`
+
+- `--defaults`: Use shared color and icon defaults
+- `--profile`: Select a profile without activating it
+- `--json`: Print structured configuration data
+- `--dry-run`: Preview without writing files
+
 ## dots debug
 
 Inspect and diagnose Dots without automatic repairs
@@ -881,8 +988,8 @@ Create or edit source and destination mappings with optional live apply
 - `--app`: Application for a new mapping
 - `--category`: Category for a new mapping
 - `--strategy`: Source strategy; live copy is unsupported
-- `--platform`: Edit this platform's target override
-- `--platforms`: Applicable platforms for a new mapping
+- `--platform`: Edit this platform's base profile (default: active profile)
+- `--platforms`: Resource eligibility in the core registry
 - `--apply`: Also reconcile live links on this platform
 - `--dry-run`: Preview without changes; --pick explicitly selects
 - `--yes`: Apply without prompting; requires explicit selection and fields
@@ -1126,6 +1233,466 @@ Restore installer-owned configurations
 - `--dry-run`: Preview without writes or network access
 - `--yes`: Approve the plan without prompting
 - `--json`: Emit versioned JSON
+
+## dots fonts
+
+Browse and manage personal fonts
+
+`dots fonts [COMMAND] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--query`: Initial search text
+- `--print`: Print without opening a browser
+- `--client`: Exact originating tmux client
+
+## dots fonts browse
+
+Browse fonts and reviewed actions
+
+`dots fonts browse [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--query`: Initial search text
+- `--source`: Font provider
+- `--downloaded`: Show downloaded families
+- `--client`: Exact originating tmux client
+- `--print`: Print without opening a browser
+
+## dots fonts copy
+
+Copy installed fonts into a Dots font directory
+
+`dots fonts copy FONTS [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts current
+
+Show tracked application font selections
+
+`dots fonts current [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+
+## dots fonts defaults
+
+Show saved application font defaults
+
+`dots fonts defaults [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+
+## dots fonts directories
+
+List backend font storage directories
+
+`dots fonts directories [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+
+## dots fonts download
+
+Save an upstream family and its license
+
+`dots fonts download FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--keep-archive`: Keep a newly downloaded Nerd Fonts archive
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts export
+
+Export a saved family and its licenses
+
+`dots fonts export FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--output`: Export destination directory
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts icons
+
+Search, copy or insert Nerd Fonts glyphs
+
+`dots fonts icons [QUERY] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--query`: Initial search text
+- `--version`: Exact release tag or saved revision
+- `--client`: Exact originating tmux client
+- `--print`: Print without opening a browser
+- `--format`: Exact single-icon output representation
+- `--copy`: Copy one exact icon result to the native clipboard
+- `--insert`: Insert one icon literally into the originating tmux pane
+
+## dots fonts import
+
+Copy selected existing fonts into the library
+
+`dots fonts import PATH [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts install
+
+Install for this user, or store versions with --directory
+
+`dots fonts install FONTS [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--from`: Source store: personal or a backend *FONTS name/path
+- `--version`: Exact release tag or saved revision
+- `--variant`: Install all styles of this variant
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts installed
+
+Browse installed fonts and copy, migrate or set them
+
+`dots fonts installed [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--query`: Initial search text
+- `--client`: Exact originating tmux client
+- `--print`: Print without opening a browser
+
+## dots fonts list
+
+List downloaded or installed fonts
+
+`dots fonts list [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--source`: Font provider
+- `--installed`: Show installed families
+- `--downloaded`: Show downloaded families
+- `--system`: Inspect external system font inventory
+- `--query`: Initial search text
+- `--monospace`: Filter known monospaced fonts
+
+## dots fonts migrate
+
+Adopt user-owned fonts into Dots with backups
+
+`dots fonts migrate FONTS [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts path
+
+Print an exact downloaded font path
+
+`dots fonts path FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--face`: Exact font filename or full face name
+- `--variant`: Install all styles of this variant
+
+## dots fonts pin
+
+Pin an exact downloaded version
+
+`dots fonts pin FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts remove
+
+Remove an unused retained version
+
+`dots fonts remove FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts restore
+
+Restore exact saved application font defaults
+
+`dots fonts restore TARGETS [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts rollback
+
+Switch to an exact retained version
+
+`dots fonts rollback FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts search
+
+Search the saved upstream catalogs
+
+`dots fonts search [QUERY] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--source`: Font provider
+- `--monospace`: Filter known monospaced fonts
+
+## dots fonts set
+
+Set and retain fonts for selected applications
+
+`dots fonts set [FONT] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--file`: Import this local font file before setting it
+- `--version`: Exact release tag or saved revision
+- `--variant`: Install all styles of this variant
+- `--face`: Exact font filename or full face name
+- `--target`: Application target; repeat to select several
+- `--config`: Explicit unmanaged app configuration
+- `--app-profile`: Exact Windows Terminal profile GUID
+- `--no-reload`: Do not reload Termux after committing
+- `--client`: Exact originating tmux client
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts show
+
+Show font versions, faces and provenance
+
+`dots fonts show FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+
+## dots fonts targets
+
+Inspect application font destinations
+
+`dots fonts targets [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+
+## dots fonts undo
+
+Undo a fonts transaction with drift checks
+
+`dots fonts undo TRANSACTION [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts uninstall
+
+Unregister a family, or remove one directory version
+
+`dots fonts uninstall FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts unpin
+
+Allow a family to be upgraded
+
+`dots fonts unpin FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts update
+
+Refresh catalogs, or store a newer FONT with --directory
+
+`dots fonts update [FONT] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--source`: Font provider
+- `--version`: Exact release tag or saved revision
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts upgrade
+
+Upgrade active fonts, or store newer directory versions
+
+`dots fonts upgrade [FONT] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts use
+
+Activate a stored --directory version for this user
+
+`dots fonts use FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--version`: Exact release tag or saved revision
+- `--variant`: Install all styles of this variant
+- `--face`: Exact font filename or full face name
+- `--target`: Application target; repeat to select several
+- `--config`: Explicit unmanaged app configuration
+- `--app-profile`: Exact Windows Terminal profile GUID
+- `--no-reload`: Do not reload Termux after committing
+- `--dry-run`: Preview without persistent writes or network requests
+- `--yes`: Approve the reviewed mutation without prompting
+
+## dots fonts versions
+
+List saved and cataloged versions
+
+`dots fonts versions FONT [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without interaction
+- `--color`: Human output color
+- `--icons`: Human output icons
+- `--verbose`: Show transaction operation details
+- `--directory`: Backend *FONTS name or path; store versions without activating them
 
 ## dots git
 
@@ -2262,7 +2829,7 @@ dots todo add "A new goal"
 
 ## dots todo brief
 
-Prepare a read-only Markdown agent brief
+Print a read-only /plan brief for the goal and its subtree
 
 `dots todo brief ID [OPTIONS]`
 
@@ -2421,6 +2988,23 @@ Print the selected goal storage path
 
 ```sh
 dots todo path --help
+```
+
+## dots todo plan
+
+Open the goal and its subtree in Codex Plan Mode
+
+`dots todo plan ID [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--new`: Create a new linked Codex thread; retain the previous conversation
+- `--dry-run`: Preview without changing storage
+
+```sh
+dots todo plan --help
 ```
 
 ## dots todo remove
@@ -2604,6 +3188,96 @@ Read a wiki page or canonical source
 
 - `--source`: Read the canonical source document
 - `--raw`: Print exact Markdown bytes
+
+## dots wttr
+
+Show weather, query fields or browse forecasts
+
+`dots wttr [LOCATION|COMMAND|STOCK_OPTIONS] [OPTIONS]`
+
+- `--location`, `-l`: Override configured location or automatic city
+- `--current`, `-c`: Show current conditions only
+- `--days`, `-d`: Number of forecast days (default: 3)
+- `--hourly`, `-H`: Include three-hourly forecast rows
+- `--units`, `-u`: Temperature, wind and precipitation units
+- `--language`, `-L`: Weather description language (default: en)
+- `--widget`, `-w`: Print a compact cached widget; refresh in background
+- `--format`, `-f`: Widget template with fields and style directives
+- `--get`, `-g`: Print one field; also: wttr get FIELD
+- `--fields`, `-F`: List available template and scalar fields
+- `--json`, `-j`: Print the original wttr.in j1 object
+- `--daylight`: Print day, night or unknown; refresh in background
+- `--refresh`, `-r`: Refresh now, overriding freshness and cooldown
+- `--cached`: Read only; never spawn, locate, lock or write
+- `--allow-stale`: Allow marked weather up to max_stale age
+- `--config`, `-C`: Use this TOML configuration file
+- `--timeout`, `-t`: Total refresh deadline (1–60 seconds)
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--verbose`, `-v`: Show cache provenance and age in human output
+- `--help`, `-h`: Show usage without querying providers
+- `--version`, `-V`: Print version
+
+## dots wttr browse
+
+Browse weather with session location and unit controls
+
+`dots wttr browse [LOCATION] [OPTIONS]`
+
+- `--location`, `-l`: Override configured location or automatic city
+- `--days`, `-d`: Number of forecast days (default: 3)
+- `--units`, `-u`: Temperature, wind and precipitation units
+- `--language`, `-L`: Weather description language (default: en)
+- `--config`, `-C`: Use this TOML configuration file
+- `--timeout`, `-t`: Total refresh deadline (1–60 seconds)
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--verbose`, `-v`: Show cache provenance and age in human output
+- `--help`, `-h`: Show usage without querying providers
+- `--query`: Initial browser search
+- `--client`: Exact initiating tmux client
+
+## dots wttr completion
+
+Generate or explicitly install weather completions
+
+`dots wttr completion [SHELL] [OPTIONS]`
+
+- `--all`: Generate/install all shells
+- `--install`: Install with backup and a Dots transaction
+- `--dir`: Override destination directory for one shell
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--help`, `-h`: Show usage without querying providers
+
+## dots wttr get
+
+Print one weather field
+
+`dots wttr get FIELD [OPTIONS]`
+
+- `--location`, `-l`: Override configured location or automatic city
+- `--current`, `-c`: Show current conditions only
+- `--days`, `-d`: Number of forecast days (default: 3)
+- `--hourly`, `-H`: Include three-hourly forecast rows
+- `--units`, `-u`: Temperature, wind and precipitation units
+- `--language`, `-L`: Weather description language (default: en)
+- `--widget`, `-w`: Print a compact cached widget; refresh in background
+- `--format`, `-f`: Widget template with fields and style directives
+- `--get`, `-g`: Print one field; also: wttr get FIELD
+- `--fields`, `-F`: List available template and scalar fields
+- `--json`, `-j`: Print the original wttr.in j1 object
+- `--daylight`: Print day, night or unknown; refresh in background
+- `--refresh`, `-r`: Refresh now, overriding freshness and cooldown
+- `--cached`: Read only; never spawn, locate, lock or write
+- `--allow-stale`: Allow marked weather up to max_stale age
+- `--config`, `-C`: Use this TOML configuration file
+- `--timeout`, `-t`: Total refresh deadline (1–60 seconds)
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--verbose`, `-v`: Show cache provenance and age in human output
+- `--help`, `-h`: Show usage without querying providers
+- `--version`, `-V`: Print version
 
 ## dots commands
 
