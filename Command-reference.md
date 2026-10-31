@@ -896,7 +896,7 @@ Discover, import, link and manage configuration files
 
 ## dots files add
 
-Import configurations and link them into place
+Register repository sources or import configurations and link them
 
 `dots files add [PATH... | --scan] [OPTIONS]`
 
@@ -907,7 +907,8 @@ Import configurations and link them into place
 - `--yes`: Apply the displayed plan without prompting
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
-- `--scan`: Import eligible registered configurations
+- `--scan`: Add ready repository sources and registered configurations
+- `--target`: Destination for one explicit repository source
 - `--directory-link`: Own and link entire directories
 - `--repo`: Owning repository
 
@@ -1039,6 +1040,7 @@ Install platform configurations with retained backups
 - `--json`: Emit versioned JSON
 - `--update`: Fast-forward clean sources before setup
 - `--with-source`: Select a bundled platform source or initialize nvim
+- `--packages`: Restore a package manifest before configuration
 
 ## dots files link
 
@@ -1746,6 +1748,7 @@ Preview and publish children before parents
 - `--full-paths`: Show absolute human paths
 - `--dry-run`: Local preview without changes or network
 - `--all`: Include unstaged ordinary files
+- `--update-packages`: Refresh and include the current profile package manifest
 - `--yes`: Accept the publication preview
 - `--message`, `-m`: Commit message
 - `--config`: Owner configuration file
@@ -2038,19 +2041,25 @@ Manage packages on Termux, Linux and WSL
 
 `dots pkgs [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs cache
 
@@ -2058,19 +2067,25 @@ Clear cached catalogs
 
 `dots pkgs cache [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs completion
 
@@ -2078,19 +2093,25 @@ Generate or install shell completions
 
 `dots pkgs completion [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs doctor
 
@@ -2098,19 +2119,77 @@ Detection and completion diagnostics
 
 `dots pkgs doctor [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
+
+## dots pkgs export
+
+Export editable installed-package JSON
+
+`dots pkgs export [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--installed`: show installed packages only
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
+
+## dots pkgs format
+
+Format package-manager output from stdin
+
+`dots pkgs format [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--installed`: show installed packages only
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs help
 
@@ -2118,19 +2197,25 @@ Show usage
 
 `dots pkgs help [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs info
 
@@ -2138,19 +2223,25 @@ Readable package details
 
 `dots pkgs info [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs install
 
@@ -2158,19 +2249,25 @@ Install exact names or open a picker
 
 `dots pkgs install [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs list
 
@@ -2178,19 +2275,25 @@ Print package inventory
 
 `dots pkgs list [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs managers
 
@@ -2198,19 +2301,51 @@ Detected managers and capabilities
 
 `dots pkgs managers [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
+
+## dots pkgs manifest
+
+Validate and inspect a package manifest
+
+`dots pkgs manifest [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--installed`: show installed packages only
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs refresh
 
@@ -2218,19 +2353,25 @@ Refresh repository metadata
 
 `dots pkgs refresh [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs remove
 
@@ -2238,19 +2379,51 @@ Alias for uninstall
 
 `dots pkgs remove [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
+
+## dots pkgs restore
+
+Restore packages from a manifest
+
+`dots pkgs restore [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--installed`: show installed packages only
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs search
 
@@ -2258,19 +2431,25 @@ Read-only search picker
 
 `dots pkgs search [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs uninstall
 
@@ -2278,39 +2457,51 @@ Remove installed packages
 
 `dots pkgs uninstall [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots pkgs upgrade
 
-Upgrade packages
+Upgrade user-wide packages or a selected manager
 
 `dots pkgs upgrade [OPTIONS] [ARGUMENTS]`
 
-- `--help`, `-h`: help
+- `--help`, `-h`: show this help and exit
 - `--version`, `-V`: show program's version number and exit
-- `--manager`: manager
-- `--query`: query
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
 - `--global`: npm global scope
-- `--installed`: installed
+- `--installed`: show installed packages only
 - `--json`: machine-readable reporting output
-- `--color`: report color; overrides DOTS_COLOR and configured color
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
 - `--directory`: completion destination directory (file-only for Bash/Zsh)
 - `--debug`: phase timing diagnostics on stderr
-- `--dry-run`: dry run
-- `--yes`, `-y`: yes
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export into a manifest; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve install, removal, restore or file replacement
 
 ## dots profile
 
@@ -3231,6 +3422,7 @@ Print native shell initialization or explicitly set up files
 - `--json`: Emit setup JSON
 - `--update`: Update clean sources before setup
 - `--with-source`: Select a bundled platform source or initialize nvim
+- `--packages`: Restore a package manifest during explicit setup
 
 ```sh
 eval "$(dots init)"

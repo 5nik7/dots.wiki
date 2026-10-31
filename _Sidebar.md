@@ -19,6 +19,7 @@
 
 - [Managed files](Files)
 - [Git workflows](Git)
+- [Package workflows](Packages)
 - [Wiki maintenance](Wiki)
 
 **Themes**
