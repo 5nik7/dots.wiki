@@ -319,5 +319,14 @@ Todo planning shares `todo plan ID [--new] [--dry-run]`, brief export, completio
 
 Profile implementations use one target per profile. The permanent core registry owns platform eligibility; Windows app tokens remain native Windows destinations. Generated namespaces include inactive profiles without putting them on PATH or translating paths across Windows/WSL. Shell representations and the protected PowerShell `$PROFILE` are specified in [profiles](Profiles#generated-profile-paths). Native Windows PowerShell 5.1/7 acceptance for generated maps remains pending on this Termux host.
 
+Core config/file-ID and singular command-family updates use shared Bash/native
+PowerShell controllers and existing destination adapters. ID renames update
+checkout profiles but never open another platform's state store. Native Windows
+PowerShell 5.1/7 and native Linux/WSL runtime/visual checks remain named pending
+acceptance; see [core updates](https://github.com/5nik7/dots/blob/main/plans/core-updates.md).
+
+
+Visual config commands share the Python resolver/refresher between Bash and native PowerShell. Windows retains native state/config destinations and does not invoke WSL or tmux; unavailable consumers are reported. Bash/Zsh, Fish, Nushell, PowerShell and Xonsh follow generated literal visual data through their existing generation checks. Native Windows PowerShell 5.1/7 and Linux/WSL desktop acceptance remain separate from Termux fixtures.
+
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/platforms.md) · [Home](Home)

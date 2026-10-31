@@ -660,11 +660,22 @@ Validate profile settings and file mappings
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
 
+## dots config explain
+
+Explain effective configuration, allowed values and activation
+
+`dots config explain KEY [OPTIONS]`
+
+- `--json`: Print structured results
+- `--profile`: Inspect a profile without activation
+- `--defaults`: Inspect shared defaults
+- `--app`: Select a visual consumer
+
 ## dots config get
 
 Read a configured profile option
 
-`dots config get KEY [OPTIONS]`
+`dots config get [KEY] [OPTIONS]`
 
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
@@ -702,14 +713,24 @@ Print the profile configuration path
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
 
+## dots config refresh
+
+Refresh active visual preferences without changing the theme
+
+`dots config refresh [OPTIONS]`
+
+- `--json`: Print structured results
+- `--dry-run`: Preview without publication or reload
+
 ## dots config set
 
 Save a literal profile option
 
-`dots config set KEY VALUE [OPTIONS]`
+`dots config set [KEY VALUE] [OPTIONS]`
 
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
+- `--no-refresh`: Save visual preferences without refreshing consumers
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
 - `--json-value`: Parse VALUE as literal JSON
@@ -722,6 +743,7 @@ Remove a profile option override
 
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
+- `--no-refresh`: Save visual preferences without refreshing consumers
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
 
@@ -982,7 +1004,7 @@ Create or edit source and destination mappings with optional live apply
 - `--pick`: Select interactively; combine with --dry-run to preview
 - `--new`: Create an explicit new catalog mapping
 - `--repo`: Owning repository for a new mapping
-- `--id`: Stable ID for a new mapping
+- `--id`: Local ID for a new mapping or checkout-wide rename
 - `--source`: Source relative to the owning repository
 - `--target`: Portable target template or home/XDG path
 - `--app`: Application for a new mapping
@@ -2292,7 +2314,7 @@ Upgrade packages
 
 ## dots profile
 
-Inspect the detected platform and profile
+Inspect and validate active or available platform profiles
 
 `dots profile [SUBCOMMAND] [OPTIONS]`
 
@@ -2306,6 +2328,7 @@ Validate a profile and its dependencies
 `dots profile check [ID] [OPTIONS]`
 
 - `--json`: Print versioned JSON
+- `--all`: Validate every profile instead of the current profile
 - `--verbose`, `-v`: Show additional resolution evidence
 
 ## dots profile commands
@@ -2345,6 +2368,17 @@ Explain profile inheritance order
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
 
+## dots profile list
+
+List available profile definitions
+
+`dots profile list [OPTIONS]`
+
+- `--json`: Print versioned JSON
+- `--verbose`, `-v`: Show additional resolution evidence
+- `--platform`: Filter by platform
+- `--active`: Only active definitions
+
 ## dots profile paths
 
 Inspect profile directories and PATH contributions
@@ -2366,38 +2400,9 @@ Inspect a profile definition and resolved layers
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
 
-## dots profiles
-
-Inspect available platform profiles
-
-`dots profiles [SUBCOMMAND] [OPTIONS]`
-
-- `--json`: Print structured profile information
-- `--verbose`, `-v`: Show additional resolution evidence
-
-## dots profiles check
-
-Validate all profile definitions
-
-`dots profiles check [OPTIONS]`
-
-- `--json`: Print versioned JSON
-- `--verbose`, `-v`: Show additional resolution evidence
-
-## dots profiles list
-
-List available profile definitions
-
-`dots profiles list [OPTIONS]`
-
-- `--json`: Print versioned JSON
-- `--verbose`, `-v`: Show additional resolution evidence
-- `--platform`: Filter by platform
-- `--active`: Only active definitions
-
 ## dots theme
 
-Inspect and change the current theme
+Inspect, select and manage themes and their collection
 
 `dots theme [SUBCOMMAND | FAMILY [FLAVOR] [ACTION | COLOR [FORMAT]]]`
 
@@ -2685,98 +2690,6 @@ Update installed themes
 
 - `--all`: Update every managed Git theme
 
-## dots themes
-
-Browse and manage the theme collection
-
-`dots themes [list | switcher | install | update | remove | plugins]`
-
-
-## dots themes install
-
-Install a Git theme
-
-`dots themes install URL [--name ID]`
-
-- `--name`: Local theme identifier
-
-## dots themes list
-
-List selectable themes
-
-`dots themes list [--families | --flavors FAMILY]`
-
-- `--families`: List native palette families
-- `--flavors`: List a family's flavors
-
-## dots themes plugins
-
-Manage explicitly enabled local theme plugins
-
-`dots themes plugins [SUBCOMMAND]`
-
-
-## dots themes plugins disable
-
-Disable future runs of a theme plugin
-
-`dots themes plugins disable NAME`
-
-
-## dots themes plugins doctor
-
-Inspect theme plugins without executing hooks
-
-`dots themes plugins doctor [NAME] [--json]`
-
-- `--json`: Emit versioned JSON
-
-## dots themes plugins enable
-
-Enable a trusted local theme plugin
-
-`dots themes plugins enable NAME`
-
-
-## dots themes plugins list
-
-List theme plugins and availability
-
-`dots themes plugins list [--json]`
-
-- `--json`: Emit versioned JSON
-
-## dots themes plugins run
-
-Run enabled plugins against the published theme
-
-`dots themes plugins run [NAME] [--json]`
-
-- `--json`: Emit versioned JSON
-
-## dots themes remove
-
-Archive an installed theme
-
-`dots themes remove ID`
-
-
-## dots themes switcher
-
-Select a theme with live palette preview (FZF; Gum or plain fallback)
-
-`dots themes switcher [-v|--verbose]`
-
-- `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
-
-## dots themes update
-
-Update installed themes
-
-`dots themes update ID | --all`
-
-- `--all`: Update every managed Git theme
-
 ## dots todo
 
 Browse goals for the Dots project
@@ -2794,6 +2707,7 @@ Browse goals for the Dots project
 - `--overdue`: Only unfinished goals due before today
 - `--all`: Include completed goals
 - `--removed`: Select removed goals
+- `--list-type`: Human list layout; tree includes read-only ancestors
 - `--print`: Print goals without browsing
 - `--json`: Print versioned JSON without interaction
 - `--markdown`: Export readable Markdown
@@ -2859,6 +2773,7 @@ Browse goals in the shared popup
 - `--overdue`: Only unfinished goals due before today
 - `--all`: Include completed goals
 - `--removed`: Select removed goals
+- `--list-type`: Human list layout; tree includes read-only ancestors
 - `--print`: Print goals without browsing
 - `--json`: Print versioned JSON without interaction
 - `--markdown`: Export readable Markdown
@@ -2928,6 +2843,7 @@ Query and list goals
 - `--overdue`: Only unfinished goals due before today
 - `--all`: Include completed goals
 - `--removed`: Select removed goals
+- `--list-type`: Human list layout; tree includes read-only ancestors
 - `--json`: Print versioned JSON without interaction
 - `--markdown`: Export readable Markdown
 
