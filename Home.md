@@ -6,15 +6,15 @@ Dots manages dotfiles, shells, themes, platform profiles and repository workflow
 
 ## Start here
 
-1. Read [installation](Installation) for checkout setup, previews and recovery.
-2. Browse [commands](Commands), [managed files](Files) and [Git workflows](Git).
-3. Configure [shell startup](Shell-startup), inspect [environment values](Environment) and understand [profiles](Profiles).
-4. Explore [themes](Themes), [Anodize](Anodize) and [Blastoff/pkgs](Bundled-applications). Their shared [application plugin layout, menus and migration](Application-plugins) keep installation together.
-5. Use [debugging](Debug) and [testing](Testing) when diagnosing behavior.
+1. Begin with [Dots core](Core) and [installation](Installation): what Dots owns, safe setup and recovery.
+2. Find a task in [commands](Commands), [managed files](Files), [Git](Git) or [Todo](Todo).
+3. Understand [configuration](Configuration), [environment variables](Environment), [profiles](Profiles) and [shell startup](Shell-startup).
+4. Explore [themes](Themes), [Neovim](Neovim), [tmux](Tmux), [Anodize](Anodize), [packages](Packages) and [fonts](Fonts).
+5. Use [keybindings](Keybindings), [weather](Weather) and [debugging](Debug) for everyday reference and diagnosis.
 
 ## Find your way around
 
-The sidebar groups everyday tasks, shell setup, themes, tools, reference material and contributor guides. `dots wiki` provides the same navigation in your terminal; `dots wiki search QUERY` searches the local exported pages.
+The sidebar groups everyday tasks, shell setup, themes, tools, reference material and contributor guides. `dots wiki` provides the same navigation in your terminal; `dots wiki search 'config precedence' --topics` searches current source topics offline, and `dots wiki browse --query 'nvim themes'` opens matching sections. Ordinary `dots wiki search QUERY` retains literal search of local exported pages.
 
 Native runtime evidence and platform limits are recorded in [platforms](Platforms) and [PowerShell](PowerShell). Proposed features are labeled explicitly. Read [safety and recovery](Safety) before managed changes.
 

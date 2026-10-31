@@ -4,6 +4,19 @@
 
 Generated from first-party static metadata. Extensions and private command directories are not executed or included.
 
+## dots
+
+`dots [GLOBAL OPTIONS] COMMAND [ARGUMENTS]`
+
+Global options precede the command. Native Windows uses `dots.ps1` with the same routes.
+
+- `--help`, `-h`: Show help
+- `--dir`, `-d`: Print the repository directory
+- `--raw`, `-r`: Do not abbreviate home paths with --dir
+- `--command-dir`: Add an absolute extension directory
+- `--color`: Color mode (DOTS_COLOR)
+- `--icons`: Icon mode (DOTS_ICONS)
+
 ## dots anodize
 
 Author palettes and recoverable themes
@@ -27,6 +40,7 @@ Publish an authored theme through Dots
 - `--background`: Also apply wallpaper
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots anodize completion
 
@@ -36,6 +50,7 @@ Print shell completion source
 
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`choice:bash,zsh,fish,powershell`): Shell adapter to print
 
 ## dots anodize create
 
@@ -80,6 +95,7 @@ Edit an authored theme
 - `--reference-wallpaper`: Keep external wallpaper reference
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`anodize-theme`): Authored theme identifier
 
 ## dots anodize export
 
@@ -95,6 +111,7 @@ Export an authored theme
 - `--output`: Export destination
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots anodize extract
 
@@ -109,6 +126,7 @@ Inspect an image palette
 - `--dark`: Generate dark colors
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`file`): Input file
 
 ## dots anodize import
 
@@ -129,6 +147,7 @@ Import a local palette
 - `--name`: New theme ID
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`file`): Input file
 
 ## dots anodize list
 
@@ -161,6 +180,7 @@ Preview colors or app configuration
 - `--app`: Application preview
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots anodize promote
 
@@ -176,6 +196,7 @@ Move or copy a user theme into built-in themes
 - `--name`: New built-in theme identifier
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`anodize-user-theme`): Authored user theme identifier
 
 ## dots anodize show
 
@@ -187,6 +208,7 @@ Inspect an authored theme
 - `--json`: Emit versioned JSON
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots blastoff
 
@@ -249,6 +271,7 @@ Permanently delete config/stored backups
 - `--pick`: fzf multi-selection with Tab/Shift-Tab
 - `--all`: freeze all eligible backups before confirmation
 - `--yes`, `-y`: affirm deletion of the explicit selection
+- Argument 1 (`string`): ids
 
 ## dots blastoff backup list
 
@@ -277,6 +300,7 @@ Restore a config backup ID after checksum and TOML validation; back up current c
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): id
 
 ## dots blastoff completion
 
@@ -291,6 +315,7 @@ Print offline positional shell completion
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`choice:bash,zsh,fish`): shell
 
 ## dots blastoff current
 
@@ -347,6 +372,7 @@ Manage migrate
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`directory`): path
 
 ## dots blastoff module
 
@@ -375,6 +401,7 @@ Delete a stored snippet with --force after backing it up
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): name
 
 ## dots blastoff module list
 
@@ -403,6 +430,7 @@ Replace the saved module table and descendants in the active config, preserving 
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): name
 
 ## dots blastoff module save
 
@@ -417,6 +445,8 @@ Store an explicit TOML table and descendants, e.g
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): module
+- Argument 2 (`string`): name
 
 ## dots blastoff module show
 
@@ -433,6 +463,7 @@ Show a saved module without loading it
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
 - `--fancy`: Blastoff styling (default: Unicode, automatic ASCII fallback)
 - `--fzf`: basic fzf with compatible user settings; requires fzf
+- Argument 1 (`string`): name
 
 ## dots blastoff pick
 
@@ -449,6 +480,7 @@ Fancy Unicode fzf by default, then gum/numbered fallback
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
 - `--fancy`: Blastoff styling (default: Unicode, automatic ASCII fallback)
 - `--fzf`: basic fzf with compatible user settings; requires fzf
+- Argument 1 (`choice:fancy,fzf`): presentation alias
 
 ## dots blastoff preset
 
@@ -477,6 +509,7 @@ Generate a Starship preset and apply it, backing up changed active content
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): name
 
 ## dots blastoff preset list
 
@@ -505,6 +538,8 @@ Generate a Starship preset into a local theme without applying it
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): source
+- Argument 2 (`string`): name
 
 ## dots blastoff theme
 
@@ -533,6 +568,7 @@ Apply NAME (local first), local:NAME or preset:NAME to the active config
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): name
 
 ## dots blastoff theme copy
 
@@ -547,6 +583,8 @@ Copy NAME, local:NAME or preset:NAME to a local theme without applying it
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): source
+- Argument 2 (`string`): name
 
 ## dots blastoff theme delete
 
@@ -561,6 +599,7 @@ Delete a stored theme with --force after backing it up
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): name
 
 ## dots blastoff theme edit
 
@@ -589,6 +628,8 @@ Import valid UTF-8 TOML from an absolute file path without applying it
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`file`): path
+- Argument 2 (`string`): name
 
 ## dots blastoff theme list
 
@@ -617,6 +658,7 @@ Save active edits
 - `--color`: report color policy; overrides DOTS_COLOR; always forces report color
 - `--force`: back up and replace an existing stored file; required for theme/module deletion
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
+- Argument 1 (`string`): name
 
 ## dots config
 
@@ -670,6 +712,7 @@ Explain effective configuration, allowed values and activation
 - `--profile`: Inspect a profile without activation
 - `--defaults`: Inspect shared defaults
 - `--app`: Select a visual consumer
+- Argument 1 (`config-key`): Configuration option to explain
 
 ## dots config get
 
@@ -680,6 +723,7 @@ Read a configured profile option
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
+- Argument 1 (`config-key`): Setting or section-qualified option
 
 ## dots config list
 
@@ -724,16 +768,18 @@ Refresh active visual preferences without changing the theme
 
 ## dots config set
 
-Save a literal profile option
+Save a literal option or open its editor
 
-`dots config set [KEY VALUE] [OPTIONS]`
+`dots config set [KEY [VALUE]] [OPTIONS]`
 
-- `--defaults`: Use shared color and icon defaults
+- `--defaults`: Edit shared visual, application and formatting defaults
 - `--profile`: Select a profile without activating it
 - `--no-refresh`: Save visual preferences without refreshing consumers
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
 - `--json-value`: Parse VALUE as literal JSON
+- Argument 1 (`config-key`): Setting or section-qualified option
+- Argument 2 (`config-value`): Literal value; omit in a terminal to open the editor
 
 ## dots config unset
 
@@ -746,6 +792,7 @@ Remove a profile option override
 - `--no-refresh`: Save visual preferences without refreshing consumers
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
+- Argument 1 (`config-key`): Setting or section-qualified option
 
 ## dots debug
 
@@ -795,6 +842,7 @@ Explain Dots route resolution without execution
 `dots debug command [--json] -- ROUTE [ARG ...]`
 
 - `--json`: Print versioned JSON
+- Argument * (`string`): Dots route after --; never executed
 
 ## dots debug path
 
@@ -813,6 +861,7 @@ Explain PATH order and executable shadowing
 - `--timeout`: Seconds per run (1–300; default 30)
 - `--depth`: Maximum displayed nesting depth
 - `--limit`: Maximum displayed rows (1–10000)
+- Argument 1 (`string`): Executable name to locate
 
 ## dots debug record
 
@@ -878,6 +927,7 @@ Run isolated diagnostic self-tests
 
 - `--json`: Print versioned JSON
 - `--list`: List the curated isolated suites
+- Argument 1 (`choice:profiles,environment,dispatch,startup`): Isolated suite; defaults to all
 
 ## dots env
 
@@ -886,6 +936,7 @@ Inspect resolved Dots settings and paths
 `dots env [NAME] [--json]`
 
 - `--json`: Print values with provenance as JSON
+- Argument 1 (`dots-setting`): Dots setting or derived value
 
 ## dots files
 
@@ -893,6 +944,7 @@ Discover, import, link and manage configuration files
 
 `dots files [SUBCOMMAND]`
 
+- Argument 1 (`choice:migrate-apps`): Preview legacy application migration (alias for migrate apps)
 
 ## dots files add
 
@@ -911,6 +963,7 @@ Register repository sources or import configurations and link them
 - `--target`: Destination for one explicit repository source
 - `--directory-link`: Own and link entire directories
 - `--repo`: Owning repository
+- Argument * (`file`): Repository source or configuration path
 
 ## dots files backups
 
@@ -1019,6 +1072,7 @@ Create or edit source and destination mappings with optional live apply
 - `--json`: Emit versioned JSON; requires --yes or --dry-run
 - `--backup`: Approve occupied replacements during live apply
 - `--no-backup`: Refuse occupied replacements; retain required recovery data
+- Argument 1 (`file-resource`): Qualified resource ID
 
 ## dots files history
 
@@ -1041,6 +1095,16 @@ Install platform configurations with retained backups
 - `--update`: Fast-forward clean sources before setup
 - `--with-source`: Select a bundled platform source or initialize nvim
 - `--packages`: Restore a package manifest before configuration
+- `--interactive`: Open the setup wizard
+- `--non-interactive`: Skip the wizard; writes require --yes
+- `--component`: Select components instead of defaults; repeat
+- `--resource`: Select enabled catalog IDs within Files; repeat
+- `--no-clear`: Retain the visible screen on wizard entry
+- `--no-logo`: Omit the wizard logo
+- `--with-dependencies`: Offer mapped missing prerequisites before preparation
+- `--save-choices`: Save successful choices in the active profile
+- `--fonts`: Restore exact font preferences
+- `--font-target`: Select saved font targets; repeat
 
 ## dots files link
 
@@ -1055,6 +1119,7 @@ Link catalogued configuration sources
 - `--yes`: Apply the displayed plan without prompting
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
+- Argument * (`file-resource`): Qualified resource ID
 
 ## dots files list
 
@@ -1131,6 +1196,7 @@ Stop managing configurations and retain local copies
 - `--yes`: Apply the displayed plan without prompting
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
+- Argument * (`file-resource`): Qualified resource ID
 
 ## dots files repair
 
@@ -1145,6 +1211,7 @@ Repair managed links and review destination conflicts
 - `--repo`: Filter by repository ID
 - `--app`: Filter by application
 - `--category`: Filter by category
+- Argument * (`file-resource`): Qualified resource ID
 
 ## dots files rm
 
@@ -1159,6 +1226,7 @@ Alias for files remove
 - `--yes`: Apply the displayed plan without prompting
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
+- Argument * (`file-resource`): Qualified resource ID
 
 ## dots files show
 
@@ -1170,6 +1238,7 @@ Inspect a tracked file
 - `--json`: Emit versioned JSON
 - `--all-platforms`: Include inactive platforms
 - `--repo`: Repository ID
+- Argument 1 (`file-resource`): Resource ID
 
 ## dots files source
 
@@ -1180,6 +1249,7 @@ Print a file source path
 - `--json`: Emit versioned JSON
 - `--all-platforms`: Include inactive platforms
 - `--repo`: Repository ID
+- Argument 1 (`file-resource`): Resource ID
 
 ## dots files sources
 
@@ -1205,6 +1275,7 @@ Disable resources and unlink matching targets while keeping sources
 - `--json`: Emit versioned JSON; requires --yes or --dry-run
 - `--backup`: Approve occupied replacements when restoring
 - `--no-backup`: Refuse occupied replacements; retain required recovery data
+- Argument * (`file-resource`): Qualified resource ID
 
 ## dots files target
 
@@ -1215,6 +1286,7 @@ Print a file destination path
 - `--json`: Emit versioned JSON
 - `--all-platforms`: Include inactive platforms
 - `--repo`: Repository ID
+- Argument 1 (`file-resource`): Resource ID
 
 ## dots files track
 
@@ -1257,6 +1329,12 @@ Restore installer-owned configurations
 - `--dry-run`: Preview without writes or network access
 - `--yes`: Approve the plan without prompting
 - `--json`: Emit versioned JSON
+- `--interactive`: Open the setup wizard
+- `--non-interactive`: Skip the wizard; writes require --yes
+- `--component`: Select components instead of defaults; repeat
+- `--resource`: Select enabled catalog IDs within Files; repeat
+- `--no-clear`: Retain the visible screen on wizard entry
+- `--no-logo`: Omit the wizard logo
 
 ## dots fonts
 
@@ -1303,6 +1381,7 @@ Copy installed fonts into a Dots font directory
 - `--directory`: Backend *FONTS name or path; store versions without activating them
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): fonts
 
 ## dots fonts current
 
@@ -1355,6 +1434,7 @@ Save an upstream family and its license
 - `--keep-archive`: Keep a newly downloaded Nerd Fonts archive
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts export
 
@@ -1371,6 +1451,7 @@ Export a saved family and its licenses
 - `--output`: Export destination directory
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts icons
 
@@ -1390,6 +1471,7 @@ Search, copy or insert Nerd Fonts glyphs
 - `--format`: Exact single-icon output representation
 - `--copy`: Copy one exact icon result to the native clipboard
 - `--insert`: Insert one icon literally into the originating tmux pane
+- Argument 1 (`string`): query
 
 ## dots fonts import
 
@@ -1404,6 +1486,7 @@ Copy selected existing fonts into the library
 - `--directory`: Backend *FONTS name or path; store versions without activating them
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`file`): path
 
 ## dots fonts install
 
@@ -1422,6 +1505,7 @@ Install for this user, or store versions with --directory
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): fonts
 
 ## dots fonts installed
 
@@ -1470,6 +1554,7 @@ Adopt user-owned fonts into Dots with backups
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): fonts
 
 ## dots fonts path
 
@@ -1485,6 +1570,7 @@ Print an exact downloaded font path
 - `--version`: Exact release tag or saved revision
 - `--face`: Exact font filename or full face name
 - `--variant`: Install all styles of this variant
+- Argument 1 (`string`): font
 
 ## dots fonts pin
 
@@ -1500,6 +1586,7 @@ Pin an exact downloaded version
 - `--version`: Exact release tag or saved revision
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts remove
 
@@ -1515,6 +1602,7 @@ Remove an unused retained version
 - `--version`: Exact release tag or saved revision
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts restore
 
@@ -1530,6 +1618,7 @@ Restore exact saved application font defaults
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): targets
 
 ## dots fonts rollback
 
@@ -1546,6 +1635,7 @@ Switch to an exact retained version
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts search
 
@@ -1560,6 +1650,7 @@ Search the saved upstream catalogs
 - `--directory`: Backend *FONTS name or path; store versions without activating them
 - `--source`: Font provider
 - `--monospace`: Filter known monospaced fonts
+- Argument 1 (`string`): query
 
 ## dots fonts set
 
@@ -1583,6 +1674,7 @@ Set and retain fonts for selected applications
 - `--client`: Exact originating tmux client
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): optional-font
 
 ## dots fonts show
 
@@ -1596,6 +1688,7 @@ Show font versions, faces and provenance
 - `--verbose`: Show transaction operation details
 - `--directory`: Backend *FONTS name or path; store versions without activating them
 - `--version`: Exact release tag or saved revision
+- Argument 1 (`string`): font
 
 ## dots fonts targets
 
@@ -1623,6 +1716,7 @@ Undo a fonts transaction with drift checks
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): transaction
 
 ## dots fonts uninstall
 
@@ -1639,6 +1733,7 @@ Unregister a family, or remove one directory version
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts unpin
 
@@ -1653,6 +1748,7 @@ Allow a family to be upgraded
 - `--directory`: Backend *FONTS name or path; store versions without activating them
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts update
 
@@ -1669,6 +1765,7 @@ Refresh catalogs, or store a newer FONT with --directory
 - `--version`: Exact release tag or saved revision
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): optional-font
 
 ## dots fonts upgrade
 
@@ -1684,6 +1781,7 @@ Upgrade active fonts, or store newer directory versions
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): optional-font
 
 ## dots fonts use
 
@@ -1705,6 +1803,7 @@ Activate a stored --directory version for this user
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
+- Argument 1 (`string`): font
 
 ## dots fonts versions
 
@@ -1717,6 +1816,7 @@ List saved and cataloged versions
 - `--icons`: Human output icons
 - `--verbose`: Show transaction operation details
 - `--directory`: Backend *FONTS name or path; store versions without activating them
+- Argument 1 (`string`): font
 
 ## dots git
 
@@ -1820,6 +1920,7 @@ Preview and publish selected submodule subtrees
 - `--message`, `-m`: Commit message
 - `--config`: Owner configuration file
 - `--no-config`: Ignore owner configuration
+- Argument 1 (`git-submodule`): Registered submodule path relative to the selected repository
 
 ## dots git submodules status
 
@@ -1831,6 +1932,7 @@ Inspect changes in registered submodule subtrees
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
 - `--dirty`: Show local changes, pointer differences and blockers
+- Argument 1 (`git-submodule`): Registered submodule path relative to the selected repository
 
 ## dots git sync
 
@@ -1918,6 +2020,7 @@ Choose a category and browse readable keybindings
 - `--print`: Print without opening FZF
 - `--json`: Print versioned binding data
 - `--browse`: Open the picker explicitly
+- Argument 1 (`choice:all,apps,bash,codex,fzf,kitty,nvim,powershell,television,tmux,yazi,zsh`): Browse all bindings, choose an app, or filter by application
 
 ```sh
 dots keys
@@ -2037,7 +2140,7 @@ dots menu tmux sessions --json
 
 ## dots pkgs
 
-Manage packages on Termux, Linux and WSL
+Manage packages on Termux, Linux, WSL and native Windows WinGet
 
 `dots pkgs [OPTIONS] [ARGUMENTS]`
 
@@ -2046,7 +2149,9 @@ Manage packages on Termux, Linux and WSL
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2056,10 +2161,10 @@ Manage packages on Termux, Linux and WSL
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs cache
 
@@ -2072,7 +2177,9 @@ Clear cached catalogs
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2082,10 +2189,40 @@ Clear cached catalogs
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+- Argument 1 (`choice:clear`): Cache action
+
+## dots pkgs cleanup
+
+Review and remove disabled source installs from a manifest
+
+`dots pkgs cleanup [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
+- `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export without prompting; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve removal, restore or file replacement
+- Argument 1 (`file`): Package manifest
 
 ## dots pkgs completion
 
@@ -2098,7 +2235,9 @@ Generate or install shell completions
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2108,10 +2247,12 @@ Generate or install shell completions
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+- Argument 1 (`choice:bash,zsh,fish`): Shell
+- Argument 2 (`choice:install,update,status,uninstall`): Completion action
 
 ## dots pkgs doctor
 
@@ -2124,7 +2265,9 @@ Detection and completion diagnostics
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2134,10 +2277,10 @@ Detection and completion diagnostics
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs export
 
@@ -2150,7 +2293,9 @@ Export editable installed-package JSON
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2160,10 +2305,10 @@ Export editable installed-package JSON
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs format
 
@@ -2176,7 +2321,9 @@ Format package-manager output from stdin
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2186,10 +2333,10 @@ Format package-manager output from stdin
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs help
 
@@ -2202,7 +2349,9 @@ Show usage
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2212,10 +2361,38 @@ Show usage
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+
+## dots pkgs in
+
+Alias for install
+
+`dots pkgs in [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
+- `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export without prompting; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs info
 
@@ -2228,7 +2405,9 @@ Readable package details
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2238,10 +2417,10 @@ Readable package details
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs install
 
@@ -2254,7 +2433,9 @@ Install exact names or open a picker
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2264,10 +2445,10 @@ Install exact names or open a picker
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs list
 
@@ -2280,7 +2461,9 @@ Print package inventory
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2290,10 +2473,10 @@ Print package inventory
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs managers
 
@@ -2306,7 +2489,9 @@ Detected managers and capabilities
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2316,10 +2501,10 @@ Detected managers and capabilities
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs manifest
 
@@ -2332,7 +2517,9 @@ Validate and inspect a package manifest
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2342,10 +2529,11 @@ Validate and inspect a package manifest
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+- Argument 1 (`file`): Package manifest
 
 ## dots pkgs refresh
 
@@ -2358,7 +2546,9 @@ Refresh repository metadata
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2368,10 +2558,10 @@ Refresh repository metadata
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs remove
 
@@ -2384,7 +2574,9 @@ Alias for uninstall
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2394,10 +2586,10 @@ Alias for uninstall
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs restore
 
@@ -2410,7 +2602,9 @@ Restore packages from a manifest
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2420,10 +2614,11 @@ Restore packages from a manifest
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+- Argument 1 (`file`): Package manifest
 
 ## dots pkgs search
 
@@ -2436,7 +2631,9 @@ Read-only search picker
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2446,10 +2643,38 @@ Read-only search picker
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+
+## dots pkgs un
+
+Alias for uninstall
+
+`dots pkgs un [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
+- `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export without prompting; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots pkgs uninstall
 
@@ -2462,7 +2687,9 @@ Remove installed packages
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2472,10 +2699,39 @@ Remove installed packages
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+
+## dots pkgs up
+
+Alias for upgrade
+
+`dots pkgs up [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
+- `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export without prompting; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve removal, restore or file replacement
+- Argument 1 (`choice:ls`): List available upgrades
 
 ## dots pkgs upgrade
 
@@ -2488,7 +2744,9 @@ Upgrade user-wide packages or a selected manager
 - `--manager`: select a package manager (default: auto)
 - `--query`: initial picker search text
 - `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
 - `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
 - `--json`: machine-readable reporting output
 - `--color`: auto, always or never; overrides DOTS_COLOR and configured color
 - `--preview`, `-p`: fzf preview-window layout
@@ -2498,10 +2756,67 @@ Upgrade user-wide packages or a selected manager
 - `--raw`: forward manager streams unchanged
 - `--ignore-skip`: explicitly override direct-target skip rules
 - `--output`: export destination; stdout by default
-- `--update`: merge export into a manifest; defaults to the current profile
+- `--update`: merge export without prompting; defaults to the current profile
 - `--include-dependencies`: export full installed inventory
 - `--pin-versions`: export exact installed version pins
-- `--yes`, `-y`: approve install, removal, restore or file replacement
+- `--yes`, `-y`: approve removal, restore or file replacement
+- Argument 1 (`choice:ls`): List available upgrades
+
+## dots pkgs upls
+
+Alias for upgrade --list
+
+`dots pkgs upls [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
+- `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export without prompting; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve removal, restore or file replacement
+
+## dots pkgs xup
+
+Alias for export --update
+
+`dots pkgs xup [OPTIONS] [ARGUMENTS]`
+
+- `--help`, `-h`: show this help and exit
+- `--version`, `-V`: show program's version number and exit
+- `--manager`: select a package manager (default: auto)
+- `--query`: initial picker search text
+- `--global`: npm global scope
+- `--scope`: WinGet scope (default: user; machine requires an elevated shell)
+- `--installed`: show installed packages only
+- `--list`: list available upgrades without installing (upgrade only)
+- `--json`: machine-readable reporting output
+- `--color`: auto, always or never; overrides DOTS_COLOR and configured color
+- `--preview`, `-p`: fzf preview-window layout
+- `--directory`: completion destination directory (file-only for Bash/Zsh)
+- `--debug`: phase timing diagnostics on stderr
+- `--dry-run`: preview changes without running transactions
+- `--raw`: forward manager streams unchanged
+- `--ignore-skip`: explicitly override direct-target skip rules
+- `--output`: export destination; stdout by default
+- `--update`: merge export without prompting; defaults to the current profile
+- `--include-dependencies`: export full installed inventory
+- `--pin-versions`: export exact installed version pins
+- `--yes`, `-y`: approve removal, restore or file replacement
 
 ## dots profile
 
@@ -2521,6 +2836,7 @@ Validate a profile and its dependencies
 - `--json`: Print versioned JSON
 - `--all`: Validate every profile instead of the current profile
 - `--verbose`, `-v`: Show additional resolution evidence
+- Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
 ## dots profile commands
 
@@ -2530,6 +2846,7 @@ Inspect profile command contributions
 
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
+- Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
 ## dots profile env
 
@@ -2540,6 +2857,7 @@ Inspect profile environment declarations
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
 - `--all`: Include overridden declarations
+- Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
 ## dots profile files
 
@@ -2549,6 +2867,7 @@ Inspect profile catalog resources
 
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
+- Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
 ## dots profile layers
 
@@ -2558,6 +2877,7 @@ Explain profile inheritance order
 
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
+- Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
 ## dots profile list
 
@@ -2581,6 +2901,7 @@ Inspect profile directories and PATH contributions
 - `--kind`: Select directory kind
 - `--existing`: Only existing directories
 - `--raw`: Emit absolute paths; requires --kind
+- Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
 ## dots profile show
 
@@ -2590,6 +2911,7 @@ Inspect a profile definition and resolved layers
 
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
+- Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
 ## dots theme
 
@@ -2640,6 +2962,7 @@ Set a wallpaper image
 `dots theme bg set FILE [--lock-screen]`
 
 - `--lock-screen`: Set the Android lock-screen wallpaper
+- Argument 1 (`file`): Background image
 
 ## dots theme bg switcher
 
@@ -2656,6 +2979,8 @@ Query a theme color
 
 - `--theme`: Theme identifier
 - `--native`: Query upstream palette colors
+- Argument 1 (`theme-color`): Color name
+- Argument 2 (`color-format`): Output format
 
 ## dots theme colors
 
@@ -2684,6 +3009,9 @@ Query, edit and export theme file and Git styles
 - `--reversed`: Set reversed attribute
 - `--hidden`: Set hidden attribute
 - `--crossed`: Set crossed attribute
+- Argument 1 (`choice:type,mime,extension,git,match,parse,export,set,reset`): Color operation
+- Argument 2 (`file-color-key`): Style key or operation target
+- Argument 3 (`file-color-key`): Style key
 
 ## dots theme current
 
@@ -2698,6 +3026,7 @@ Locate theme source files
 
 `dots theme dir [ID]`
 
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots theme files
 
@@ -2733,6 +3062,7 @@ Trace a generated file to its sources and destinations
 `dots theme files info FILE [--json]`
 
 - `--json`: Emit versioned JSON
+- Argument 1 (`theme-file`): Generated file identifier
 
 ## dots theme files list
 
@@ -2751,6 +3081,7 @@ Print an exact generated theme file or source path
 
 - `--source`: Locate the source for next refresh
 - `--resolved`: Locate the captured generation
+- Argument 1 (`theme-file`): Generated file identifier
 
 ## dots theme files show
 
@@ -2760,6 +3091,7 @@ Preview highlighted theme text, directory contents or current source
 
 - `--source`: Read the source for next refresh
 - `--raw`: Emit exact accepted regular-file text bytes
+- Argument 1 (`theme-file`): Generated file identifier
 
 ## dots theme init
 
@@ -2776,6 +3108,7 @@ Install a Git theme
 `dots theme install URL [--name ID]`
 
 - `--name`: Local theme identifier
+- Argument 1 (`string`): HTTPS or SSH Git URL
 
 ## dots theme list
 
@@ -2799,6 +3132,7 @@ Disable future runs of a theme plugin
 
 `dots theme plugins disable NAME`
 
+- Argument 1 (`theme-plugin`): Plugin name
 
 ## dots theme plugins doctor
 
@@ -2807,6 +3141,7 @@ Inspect theme plugins without executing hooks
 `dots theme plugins doctor [NAME] [--json]`
 
 - `--json`: Emit versioned JSON
+- Argument 1 (`theme-plugin`): Plugin name
 
 ## dots theme plugins enable
 
@@ -2814,6 +3149,7 @@ Enable a trusted local theme plugin
 
 `dots theme plugins enable NAME`
 
+- Argument 1 (`theme-plugin`): Plugin name
 
 ## dots theme plugins list
 
@@ -2830,6 +3166,7 @@ Run enabled plugins against the published theme
 `dots theme plugins run [NAME] [--json]`
 
 - `--json`: Emit versioned JSON
+- Argument 1 (`theme-plugin`): Plugin name
 
 ## dots theme refresh
 
@@ -2846,6 +3183,7 @@ Archive an installed theme
 
 `dots theme remove ID`
 
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots theme set
 
@@ -2856,6 +3194,7 @@ Switch application themes
 - `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
 - `--dry-run`: Preview changes
 - `--background`: Apply a theme background
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots theme show
 
@@ -2864,6 +3203,7 @@ Preview theme colors and file styles
 `dots theme show [ID] [--native]`
 
 - `--native`: Show upstream palette colors
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots theme switcher
 
@@ -2880,6 +3220,7 @@ Update installed themes
 `dots theme update ID | --all`
 
 - `--all`: Update every managed Git theme
+- Argument 1 (`theme-id`): Theme identifier
 
 ## dots todo
 
@@ -2927,6 +3268,7 @@ Create a goal or subgoal
 - `--parent`: Parent goal ID for a new subgoal
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`string`): Goal title
 
 ```sh
 dots todo add "A new goal"
@@ -2942,6 +3284,7 @@ Print a read-only /plan brief for the goal and its subtree
 - `--project`: Use this project directory (standalone todo only)
 - `--color`: Color mode
 - `--icons`: Icon mode
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo brief --help
@@ -2986,6 +3329,7 @@ Complete a goal
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo done --help
@@ -3012,6 +3356,7 @@ Edit goal fields
 - `--clear`: Clear a field; repeat for several; clearing tags retains the project tag
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo edit --help
@@ -3077,6 +3422,8 @@ Append details to goal notes
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 2 (`string`): Text to append
 
 ```sh
 dots todo note --help
@@ -3109,6 +3456,7 @@ Open the goal and its subtree in Codex Plan Mode
 - `--icons`: Icon mode
 - `--new`: Create a new linked Codex thread; retain the previous conversation
 - `--dry-run`: Preview without changing storage
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo plan --help
@@ -3128,6 +3476,7 @@ Reversibly remove a goal
 - `--yes`: Confirm removal without prompting
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo remove --help
@@ -3145,6 +3494,7 @@ Reopen a completed or blocked goal
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo reopen --help
@@ -3163,6 +3513,7 @@ Restore a removed goal
 - `--recursive`: Remove or restore the complete subtree
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo restore --help
@@ -3180,6 +3531,7 @@ Show a goal and its subgoals
 - `--icons`: Icon mode
 - `--json`: Print versioned JSON without interaction
 - `--markdown`: Export readable Markdown
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo show --help
@@ -3197,6 +3549,7 @@ Mark a goal in progress
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
 
 ```sh
 dots todo start --help
@@ -3212,10 +3565,11 @@ Browse the local Dots wiki
 
 ## dots wiki browse
 
-Choose and read a wiki page
+Read current source pages or focused topic sections
 
-`dots wiki browse `
+`dots wiki browse [--query QUERY]`
 
+- `--query`: Find ranked source topics before choosing
 
 ## dots wiki build
 
@@ -3242,6 +3596,7 @@ Edit a canonical wiki source document
 
 `dots wiki edit PAGE`
 
+- Argument 1 (`wiki-page`): Wiki page ID
 
 ## dots wiki init
 
@@ -3269,6 +3624,7 @@ Open a web wiki page
 `dots wiki open [PAGE] [--print-url]`
 
 - `--print-url`: Print the URL without launching a browser
+- Argument 1 (`wiki-page`): Wiki page ID
 
 ## dots wiki path
 
@@ -3277,15 +3633,18 @@ Print a wiki checkout or page path
 `dots wiki path [PAGE] [--source]`
 
 - `--source`: Print the canonical source path
+- Argument 1 (`wiki-page`): Wiki page ID
 
 ## dots wiki search
 
 Search local wiki pages
 
-`dots wiki search QUERY [--titles] [--json]`
+`dots wiki search QUERY [--titles | --topics] [--json]`
 
+- `--topics`: Rank current source topics offline
 - `--titles`: Search page titles only
 - `--json`: Emit versioned JSON
+- Argument 1 (`string`): Literal query, or all topic terms with --topics
 
 ## dots wiki show
 
@@ -3295,6 +3654,7 @@ Read a wiki page or canonical source
 
 - `--source`: Read the canonical source document
 - `--raw`: Print exact Markdown bytes
+- Argument 1 (`wiki-page`): Wiki page ID
 
 ## dots wttr
 
@@ -3324,6 +3684,7 @@ Show weather, query fields or browse forecasts
 - `--verbose`, `-v`: Show cache provenance and age in human output
 - `--help`, `-h`: Show usage without querying providers
 - `--version`, `-V`: Print version
+- Argument * (`choice:m,u,M,0,1,2,A,d,F,n,q,Q,T,format=,moon,moon@,:help,:bash.function,:translation`): Location or stock weather option
 
 ## dots wttr browse
 
@@ -3343,6 +3704,7 @@ Browse weather with session location and unit controls
 - `--help`, `-h`: Show usage without querying providers
 - `--query`: Initial browser search
 - `--client`: Exact initiating tmux client
+- Argument 1 (`string`): Location override
 
 ## dots wttr completion
 
@@ -3356,6 +3718,7 @@ Generate or explicitly install weather completions
 - `--color`: Human and widget output colors
 - `--icons`: Weather icons (widget auto uses icons)
 - `--help`, `-h`: Show usage without querying providers
+- Argument 1 (`choice:bash,zsh,fish,powershell`): Completion shell
 
 ## dots wttr get
 
@@ -3385,6 +3748,7 @@ Print one weather field
 - `--verbose`, `-v`: Show cache provenance and age in human output
 - `--help`, `-h`: Show usage without querying providers
 - `--version`, `-V`: Print version
+- Argument 1 (`choice:location,attribution,condition,code,icon,temperature,unit,feels_like,humidity,wind,wind_unit,wind_direction,precipitation,precipitation_unit,sunrise,sunset,daylight,age,stale,stale_marker,wind_icon,sunrise_icon,sunset_icon,humidity_icon,precip_icon,location_icon`): Weather field
 
 ## dots commands
 
@@ -3400,6 +3764,7 @@ Print Bash, Zsh, Fish, or PowerShell integration
 
 `dots completion bash|zsh|fish|powershell`
 
+- Argument 1 (`choice:bash,zsh,fish,powershell`): Shell adapter to print
 
 ## dots help
 
@@ -3423,6 +3788,17 @@ Print native shell initialization or explicitly set up files
 - `--update`: Update clean sources before setup
 - `--with-source`: Select a bundled platform source or initialize nvim
 - `--packages`: Restore a package manifest during explicit setup
+- `--interactive`: Open the setup wizard
+- `--non-interactive`: Skip the wizard; writes require --yes
+- `--component`: Select components instead of defaults; repeat
+- `--resource`: Select enabled catalog IDs within Files; repeat
+- `--no-clear`: Retain the visible screen on wizard entry
+- `--no-logo`: Omit the wizard logo
+- `--with-dependencies`: Offer mapped missing prerequisites before preparation
+- `--save-choices`: Save successful choices in the active profile
+- `--fonts`: Restore exact font preferences
+- `--font-target`: Select saved font targets; repeat
+- Argument 1 (`choice:bash,zsh,fish,powershell,nu,xonsh`): Shell adapter (default: Bash/Zsh)
 
 ```sh
 eval "$(dots init)"

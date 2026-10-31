@@ -2,6 +2,7 @@
 
 **Start here**
 
+- [Dots core](Core)
 - [Installation](Installation)
 - [Commands](Commands)
 - [Command reference](Command-reference)
@@ -13,6 +14,7 @@
 - [Shared shells](Shared-shells)
 - [Environment](Environment)
 - [Profiles](Profiles)
+- [Configuration](Configuration)
 - [Shell utilities](Shell-utilities)
 
 **Managing Dots**
@@ -33,6 +35,7 @@
 **Tools and troubleshooting**
 
 - [Keybinding reference](Keybindings)
+- [Tmux sessions and status](Tmux)
 - [Debugging](Debug)
 - [Weather](Weather)
 - [Personal fonts](Fonts)
@@ -54,6 +57,7 @@
 
 - [Blastoff and pkgs](Bundled-applications)
 - [Application plugins](Application-plugins)
+- [Neovim (nvim)](Neovim)
 
 **Managing Dots**
 
