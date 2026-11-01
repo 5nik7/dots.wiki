@@ -712,7 +712,7 @@ Explain effective configuration, allowed values and activation
 - `--profile`: Inspect a profile without activation
 - `--defaults`: Inspect shared defaults
 - `--app`: Select a visual consumer
-- Argument 1 (`config-key`): Configuration option to explain
+- Argument 1 (`config-key`): Option to explain; Tab lists full keys; .. then Tab browses branches
 
 ## dots config get
 
@@ -723,17 +723,18 @@ Read a configured profile option
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
-- Argument 1 (`config-key`): Setting or section-qualified option
+- Argument 1 (`config-key`): Setting or full option; Tab lists full keys; .. then Tab browses branches
 
 ## dots config list
 
-List configured profile options
+List categorized configuration and value sources
 
-`dots config list [OPTIONS]`
+`dots config list [CATEGORY...] [OPTIONS]`
 
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
+- Argument * (`choice:all,icons,colors,formatting,apps,files,profile,settings,environment`): Categories to list together; omit for all
 
 ## dots config migrate
 
@@ -741,6 +742,8 @@ Preview or migrate legacy Dots configuration into a profile
 
 `dots config migrate [OPTIONS]`
 
+- `--keys`: Migrate legacy configuration key names
+- `--all-profiles`: Migrate all declared profiles and shared defaults
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
@@ -778,7 +781,7 @@ Save a literal option or open its editor
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
 - `--json-value`: Parse VALUE as literal JSON
-- Argument 1 (`config-key`): Setting or section-qualified option
+- Argument 1 (`config-key`): Setting or full option; Tab lists full keys; .. then Tab browses branches
 - Argument 2 (`config-value`): Literal value; omit in a terminal to open the editor
 
 ## dots config unset
@@ -792,13 +795,13 @@ Remove a profile option override
 - `--no-refresh`: Save visual preferences without refreshing consumers
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
-- Argument 1 (`config-key`): Setting or section-qualified option
+- Argument 1 (`config-key`): Setting or full option; Tab lists full keys; .. then Tab browses branches
 
 ## dots debug
 
 Inspect and diagnose Dots without automatic repairs
 
-`dots debug check|startup|path|command|cache|test|record [OPTIONS]`
+`dots debug check|startup|path|command|cache|test|record|alert [OPTIONS]`
 
 
 ```sh
@@ -815,6 +818,18 @@ dots debug startup --shell zsh --live --detail deep --changes path,aliases
 
 ```sh
 dots debug test
+```
+
+## dots debug alert
+
+Send a test Codex toast and configured Termux vibration
+
+`dots debug alert [--json]`
+
+- `--json`: Print versioned API results; still sends the test alert
+
+```sh
+dots debug alert
 ```
 
 ## dots debug cache
