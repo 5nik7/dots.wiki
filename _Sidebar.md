@@ -1,5 +1,9 @@
 [Home](Home)
 
+**Commands**
+
+- [Backups and safe links](Backups)
+
 **Start here**
 
 - [Dots core](Core)
@@ -62,6 +66,10 @@
 **Managing Dots**
 
 - [Todo goals](Todo)
+
+**Commands**
+
+- [Clipboard history](Clipboard-history)
 
 ---
 [Repository](https://github.com/5nik7/dots) · [Issues](https://github.com/5nik7/dots/issues)

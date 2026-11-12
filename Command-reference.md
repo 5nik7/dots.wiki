@@ -210,6 +210,153 @@ Inspect an authored theme
 - `--logo-layout`: Logo layout; base selects LOGO1
 - Argument 1 (`theme-id`): Theme identifier
 
+## dots bak
+
+Move files into recoverable backups or browse saved backups
+
+`dots bak [COMMAND | PATH...] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--store`, `-s`: Use the configured backup store
+- `--store-dir`: Override the backup store directory
+- `--in-place`: Use adjacent filename.timestamp.bak backups
+- `--copy`: Keep the original
+- `--move`: Move the original (default)
+- Argument 1 (`choice:create,list,show,restore,delete,prune,import,browse`): Action or source path
+
+## dots bak browse
+
+Browse, inspect and manage saved backups
+
+`dots bak browse [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+
+## dots bak create
+
+Move files into backups; --copy retains originals
+
+`dots bak create PATH... [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--store`, `-s`: Use the configured backup store
+- `--store-dir`: Override the backup store directory
+- `--in-place`: Use adjacent filename.timestamp.bak backups
+- `--copy`: Keep the original
+- `--move`: Move the original (default)
+- Argument * (`file`): Source path
+
+## dots bak delete
+
+Delete selected unprotected backups and empty owned containers
+
+`dots bak delete ID... [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+
+## dots bak import
+
+Register existing legacy backups in place
+
+`dots bak import PATH... [--original PATH] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--original`: Record the original path for one legacy backup
+- Argument * (`file`): Source path
+
+## dots bak list
+
+List saved backups and protected uninstall baselines
+
+`dots bak list [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+
+## dots bak prune
+
+Review old backups selected by explicit retention filters
+
+`dots bak prune [--keep COUNT] [--older-than DAYS] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--keep`: Keep this many newest backups per original path
+- `--older-than`: Select backups older than this many days
+
+## dots bak restore
+
+Restore a backup and retain its saved version
+
+`dots bak restore ID [--to PATH] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--store`, `-s`: Use the configured backup store
+- `--store-dir`: Override the backup store directory
+- `--in-place`: Use adjacent filename.timestamp.bak backups
+- `--to`: Restore to another pathname
+- `--no-backup`: Discard the occupied destination after successful restore
+
+## dots bak show
+
+Inspect a backup record without exposing file contents
+
+`dots bak show ID [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--verbose`, `-v`: Show transaction operation details
+- `--dry-run`: Preview without changing files or state
+- `--yes`, `-y`: Approve explicit delete/prune or menu restoration
+- `--color`: Human output colors
+- `--icons`: Human output icons
+
 ## dots blastoff
 
 Starship themes and stored modules
@@ -241,7 +388,7 @@ Manage backup
 
 ## dots blastoff backup create
 
-Snapshot active config bytes, including invalid TOML for recovery.
+Snapshot active config bytes into the shared Bak catalog, including invalid TOML for recovery.
 
 `dots blastoff backup create [OPTIONS] [ARGUMENTS]`
 
@@ -498,7 +645,7 @@ Manage preset
 
 ## dots blastoff preset apply
 
-Generate a Starship preset and apply it, backing up changed active content
+Generate a Starship preset into a content-qualified saved file and link the active config to it
 
 `dots blastoff preset apply [OPTIONS] [ARGUMENTS]`
 
@@ -557,7 +704,7 @@ Manage theme
 
 ## dots blastoff theme apply
 
-Apply NAME (local first), local:NAME or preset:NAME to the active config
+Link the active config directly to saved NAME (local first), local:NAME or a materialized preset:NAME
 
 `dots blastoff theme apply [OPTIONS] [ARGUMENTS]`
 
@@ -660,13 +807,366 @@ Save active edits
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
 - Argument 1 (`string`): name
 
+## dots clipboard
+
+Browse local text clipboard history
+
+`dots clipboard [COMMAND] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--query`: Search stored text
+- `--limit`: Maximum entries (0 means all)
+- `--since`: Updated since ISO date/time
+- `--until`: Updated through ISO date/time
+- `--pinned`: Only pinned entries
+- `--source`: Filter entry source
+- Argument 1 (`choice:browse,pick,init,list,search,show,add,capture,copy,print,insert,pin,unpin,remove,clear,prune,export,import,status,pause,resume,watch`): Command
+
+## dots clipboard add
+
+Store text arguments or stdin without changing the clipboard
+
+`dots clipboard add [TEXT...] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- Argument * (`string`): Literal text
+
+## dots clipboard browse
+
+Search clipboard history in the shared popup
+
+`dots clipboard browse [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--query`: Search stored text
+- `--limit`: Maximum entries (0 means all)
+- `--since`: Updated since ISO date/time
+- `--until`: Updated through ISO date/time
+- `--pinned`: Only pinned entries
+- `--source`: Filter entry source
+- `--client`: Exact originating tmux client
+
+## dots clipboard capture
+
+Store the current system clipboard text
+
+`dots clipboard capture [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+
+## dots clipboard clear
+
+Review and remove matching unpinned entries
+
+`dots clipboard clear [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--query`: Search stored text
+- `--limit`: Maximum entries (0 means all)
+- `--since`: Updated since ISO date/time
+- `--until`: Updated through ISO date/time
+- `--pinned`: Only pinned entries
+- `--source`: Filter entry source
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- `--yes`, `-y`: Approve the reviewed removal
+- `--include-pinned`: Include pinned entries in explicit removal
+
+## dots clipboard copy
+
+Copy a stored entry to the system clipboard
+
+`dots clipboard copy ID [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- Argument * (`string`): Full clipboard entry ID
+
+## dots clipboard export
+
+Write a schema-1 text history export to stdout
+
+`dots clipboard export [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--query`: Search stored text
+- `--limit`: Maximum entries (0 means all)
+- `--since`: Updated since ISO date/time
+- `--until`: Updated through ISO date/time
+- `--pinned`: Only pinned entries
+- `--source`: Filter entry source
+
+## dots clipboard import
+
+Import a schema-1 export from stdin atomically
+
+`dots clipboard import [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+
+## dots clipboard init
+
+Print explicit clipboard shell-widget initialization
+
+`dots clipboard init SHELL`
+
+- Argument 1 (`choice:bash,zsh,fish,powershell`): Shell editor
+
+## dots clipboard insert
+
+Insert literally into a verified terminal input context
+
+`dots clipboard insert ID [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- `--client`: Exact originating tmux client
+- Argument * (`string`): Full clipboard entry ID
+
+## dots clipboard list
+
+List stored clipboard entries
+
+`dots clipboard list [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--query`: Search stored text
+- `--limit`: Maximum entries (0 means all)
+- `--since`: Updated since ISO date/time
+- `--until`: Updated through ISO date/time
+- `--pinned`: Only pinned entries
+- `--source`: Filter entry source
+
+## dots clipboard pause
+
+Pause automatic history capture
+
+`dots clipboard pause [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+
+## dots clipboard pick
+
+Select text for a shell-editor widget
+
+`dots clipboard pick [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--query`: Search stored text
+- `--limit`: Maximum entries (0 means all)
+- `--since`: Updated since ISO date/time
+- `--until`: Updated through ISO date/time
+- `--pinned`: Only pinned entries
+- `--source`: Filter entry source
+- `--client`: Exact originating tmux client
+
+## dots clipboard pin
+
+Protect entries from automatic pruning
+
+`dots clipboard pin ID... [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- Argument * (`string`): Full clipboard entry ID
+
+## dots clipboard print
+
+Print a stored entry without adding a newline
+
+`dots clipboard print ID`
+
+- Argument * (`string`): Full clipboard entry ID
+
+## dots clipboard prune
+
+Review entries beyond configured retention limits
+
+`dots clipboard prune [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- `--yes`, `-y`: Approve the reviewed removal
+
+## dots clipboard remove
+
+Review and permanently remove selected entries
+
+`dots clipboard remove ID... [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- `--yes`, `-y`: Approve the reviewed removal
+- Argument * (`string`): Full clipboard entry ID
+
+## dots clipboard resume
+
+Resume enabled automatic history capture
+
+`dots clipboard resume [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+
+## dots clipboard search
+
+Search stored clipboard text
+
+`dots clipboard search QUERY [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--query`: Search stored text
+- `--limit`: Maximum entries (0 means all)
+- `--since`: Updated since ISO date/time
+- `--until`: Updated through ISO date/time
+- `--pinned`: Only pinned entries
+- `--source`: Filter entry source
+- Argument * (`string`): Literal text
+
+## dots clipboard show
+
+Inspect one stored clipboard entry
+
+`dots clipboard show ID [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--raw`: Print the exact stored text
+- Argument * (`string`): Full clipboard entry ID
+
+## dots clipboard status
+
+Inspect providers, storage and capture controls
+
+`dots clipboard status [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+
+## dots clipboard unpin
+
+Allow entries to be pruned
+
+`dots clipboard unpin ID... [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- Argument * (`string`): Full clipboard entry ID
+
+## dots clipboard watch
+
+Control the explicitly started clipboard watcher
+
+`dots clipboard watch [COMMAND] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- Argument 1 (`choice:start,stop,pause,resume,status`): Command
+
+## dots clipboard watch pause
+
+Pause automatic capture while keeping the watcher
+
+`dots clipboard watch pause [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+
+## dots clipboard watch resume
+
+Resume automatic capture
+
+`dots clipboard watch resume [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+
+## dots clipboard watch start
+
+Start the polling watcher explicitly
+
+`dots clipboard watch start [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+- `--foreground`: Keep the worker in the foreground
+
+## dots clipboard watch status
+
+Inspect watcher state without starting it
+
+`dots clipboard watch status [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+
+## dots clipboard watch stop
+
+Stop only the owned clipboard watcher
+
+`dots clipboard watch stop [OPTIONS]`
+
+- `--json`: Print schema-1 JSON
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--dry-run`: Preview without reading the system clipboard or writing state
+
 ## dots config
 
-Browse and edit profile configuration
+Browse and edit shared preferences or explicit profile overrides
 
 `dots config [SUBCOMMAND] [OPTIONS]`
 
-- `--defaults`: Use shared color and icon defaults
+- `--defaults`: Use shared preference defaults
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
 - `--query`: Initial browser search
@@ -725,6 +1225,21 @@ Read a configured profile option
 - `--json`: Print structured configuration data
 - Argument 1 (`config-key`): Setting or full option; Tab lists full keys; .. then Tab browses branches
 
+## dots config import
+
+Merge portable appearance from another profile into shared defaults or a selected profile
+
+`dots config import SOURCE [OPTIONS]`
+
+- `--profile`: Target profile; shared defaults when omitted
+- `--defaults`: Target shared defaults
+- `--json`: Print structured preview or result
+- `--dry-run`: Preview without changes
+- `--apply`: Apply the reviewed import
+- `--yes`: Confirm import apply
+- `--no-refresh`: Imports never reload or publish themes
+- Argument 1 (`profile-import`): Source profile; imported appearance wins
+
 ## dots config list
 
 List categorized configuration and value sources
@@ -742,6 +1257,7 @@ Preview or migrate legacy Dots configuration into a profile
 
 `dots config migrate [OPTIONS]`
 
+- `--layout`: Separate profile preferences into config.json, colors.toml and icons.toml
 - `--keys`: Migrate legacy configuration key names
 - `--all-profiles`: Migrate all declared profiles and shared defaults
 - `--profile`: Select a profile without activating it
@@ -1075,7 +1591,7 @@ Create or edit source and destination mappings with optional live apply
 - `--repo`: Owning repository for a new mapping
 - `--id`: Local ID for a new mapping or checkout-wide rename
 - `--source`: Source relative to the owning repository
-- `--target`: Portable target template or home/XDG path
+- `--target`: Portable target template or supported destination path
 - `--app`: Application for a new mapping
 - `--category`: Category for a new mapping
 - `--strategy`: Source strategy; live copy is unsupported
@@ -1106,6 +1622,8 @@ Install platform configurations with retained backups
 - `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
 - `--dry-run`: Preview without writes or network access
 - `--yes`: Approve the plan without prompting
+- `--no-backup`: Discard new replacement originals; preserve older uninstall baselines
+- `--offline`: Refuse network preparation; use available inputs
 - `--json`: Emit versioned JSON
 - `--update`: Fast-forward clean sources before setup
 - `--with-source`: Select a bundled platform source or initialize nvim
@@ -2056,6 +2574,25 @@ dots keys yazi --print
 ```sh
 dots keys codex --print
 ```
+
+## dots link
+
+Create symlinks with recoverable backups
+
+`dots link SOURCE... TARGET [OPTIONS]`
+
+- `--no-target-directory`, `-T`: Treat TARGET as the exact pathname
+- `--relative`, `-r`: Store relative symlink targets
+- `--allow-missing`: Explicitly permit missing source paths
+- `--no-backup`: Discard replaced destinations after success
+- `--store-dir`: Override the backup store directory
+- `--in-place`: Retain adjacent timestamped backups
+- `--dry-run`: Preview without changing files or state
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine output; retain errors
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- Argument * (`file`): Source or target path
 
 ## dots menu
 
