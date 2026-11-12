@@ -364,5 +364,9 @@ Fresh bootstrap has POSIX and native PowerShell entry points. Windows setup disc
 
 Separated preferences and portable appearance import use shared Python controllers on POSIX and native Windows. Bak completion is registered for Bash, Zsh, Fish, PowerShell, Nushell and Xonsh; provider/fixture checks are distinct from native Windows PowerShell 5.1/7 acceptance. No WSL/native-Windows paths or state are merged during imports.
 
+### Retained tmux widgets
+
+Battery and sunrise/sunset clock consumers remain Termux-only. The tracked Termux profile enables the optional six-hour location worker; it uses the existing Android helper only while a client is attached. Git snapshots and reserved status space apply to tmux on Termux/Linux/WSL. Native Windows has no tmux or Android acquisition destination in this change; PowerShell retains the shared Config and weather interfaces. See [widget controls and activation](Tmux#retained-widget-readings). Private Termux tests do not establish native Linux/WSL terminal or Windows PowerShell acceptance.
+
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/platforms.md) · [Home](Home)
