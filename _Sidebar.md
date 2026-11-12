@@ -2,6 +2,7 @@
 
 **Commands**
 
+- [Cleanup](Cleanup)
 - [Backups and safe links](Backups)
 
 **Start here**

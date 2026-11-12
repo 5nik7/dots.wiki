@@ -807,6 +807,101 @@ Save active edits
 - `--replace-link`: back up and replace an active symlink; leave its target unchanged
 - Argument 1 (`string`): name
 
+## dots cleanup
+
+Review known cleanup groups and reclaim storage
+
+`dots cleanup [COMMAND] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine human output
+- `--verbose`, `-v`: Show target paths and per-rule outcomes
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--group`: Select an exact group; repeatable
+- `--exclude`: Exclude a group; repeatable
+- `--include-checkpoints`: Explicitly include all checkpoint risk groups
+- `--older-than`: Minimum checkpoint age in days
+- `--dry-run`: Preview without prompting or writing state
+- `--progress`: Transient human progress
+- `--yes`, `-y`: Approve ordinary groups only; unattended use requires run
+- Argument 1 (`choice:scan,run,groups,history,report`): Command
+
+## dots cleanup groups
+
+List cleanup groups and platform support without scanning
+
+`dots cleanup groups [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine human output
+- `--verbose`, `-v`: Show target paths and per-rule outcomes
+- `--color`: Human output colors
+- `--icons`: Human output icons
+
+## dots cleanup history
+
+List cleanup runs and cumulative verified totals
+
+`dots cleanup history [--limit N] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine human output
+- `--verbose`, `-v`: Show target paths and per-rule outcomes
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--limit`: Maximum runs; 0 lists all (default 20)
+
+## dots cleanup report
+
+Show a cleanup receipt; defaults to the latest run
+
+`dots cleanup report [RUN_ID] [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine human output
+- `--verbose`, `-v`: Show target paths and per-rule outcomes
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- Argument 1 (`string`): Full cleanup run UUID
+
+## dots cleanup run
+
+Delete reviewed cleanup groups with explicit approval
+
+`dots cleanup run [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine human output
+- `--verbose`, `-v`: Show target paths and per-rule outcomes
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--group`: Select an exact group; repeatable
+- `--exclude`: Exclude a group; repeatable
+- `--include-checkpoints`: Explicitly include all checkpoint risk groups
+- `--older-than`: Minimum checkpoint age in days
+- `--dry-run`: Preview without prompting or writing state
+- `--progress`: Transient human progress
+- `--yes`, `-y`: Approve ordinary groups only; unattended use requires run
+
+## dots cleanup scan
+
+Inspect cleanup candidates without changing files or state
+
+`dots cleanup scan [OPTIONS]`
+
+- `--json`: Print schema-1 JSON without decoration
+- `--quiet`, `-q`: Suppress routine human output
+- `--verbose`, `-v`: Show target paths and per-rule outcomes
+- `--color`: Human output colors
+- `--icons`: Human output icons
+- `--group`: Select an exact group; repeatable
+- `--exclude`: Exclude a group; repeatable
+- `--include-checkpoints`: Explicitly include all checkpoint risk groups
+- `--older-than`: Minimum checkpoint age in days
+- `--dry-run`: Preview without prompting or writing state
+- `--progress`: Transient human progress
+
 ## dots clipboard
 
 Browse local text clipboard history
