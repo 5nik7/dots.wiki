@@ -2463,6 +2463,9 @@ Show repository identity, tracking and submodule counts
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 
 ## dots git publish
 
@@ -2474,6 +2477,9 @@ Preview and publish children before parents
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--dry-run`: Local preview without changes or network
 - `--all`: Include unstaged ordinary files
 - `--update-packages`: Refresh and include the current profile package manifest
@@ -2492,6 +2498,9 @@ Inspect repository and submodule changes
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 
 ## dots git submodule
 
@@ -2518,6 +2527,9 @@ Inspect the registered submodule tree
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--details`: Show remote, owner and commit details
 - `--depth`: Maximum submodule levels (positive integer)
 
@@ -2530,6 +2542,9 @@ Show repository info for registered descendants
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--depth`: Maximum submodule levels (positive integer)
 
 ## dots git submodules publish
@@ -2541,6 +2556,9 @@ Preview and publish selected submodule subtrees
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--all-submodules`: Select every direct child subtree, excluding the outer repository
 - `--dry-run`: Local preview without changes or network
 - `--all`: Include unstaged ordinary files
@@ -2559,6 +2577,9 @@ Inspect changes in registered submodule subtrees
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--dirty`: Show local changes, pointer differences and blockers
 - Argument 1 (`git-submodule`): Registered submodule path relative to the selected repository
 
@@ -2572,6 +2593,9 @@ Synchronize parents and pinned submodules
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--dry-run`: Local preview without changes or network
 - `--remote`: Advance to configured submodule branches
 - `--init`: Permit initializing missing submodules
@@ -2585,6 +2609,9 @@ Inspect the wiki Git repository
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 
 ## dots git wiki info
 
@@ -2595,6 +2622,9 @@ Inspect only the wiki repository
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 
 ## dots git wiki publish
 
@@ -2605,6 +2635,9 @@ Publish only the wiki repository
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--dry-run`: Local preview without changes or network
 - `--all`: Include unstaged ordinary files
 - `--yes`: Accept the publication preview
@@ -2621,6 +2654,9 @@ Show status for only the wiki repository
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 
 ## dots git wiki sync
 
@@ -2631,6 +2667,9 @@ Synchronize only the wiki repository
 - `--directory`, `-C`: Repository or subtree directory
 - `--json`: Emit versioned JSON
 - `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
 - `--dry-run`: Local preview without changes or network
 - `--remote`: Advance to configured submodule branches
 - `--init`: Permit initializing missing submodules
