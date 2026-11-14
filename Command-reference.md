@@ -1412,7 +1412,7 @@ Remove a profile option override
 
 Inspect and diagnose Dots without automatic repairs
 
-`dots debug check|startup|path|command|cache|test|record|alert [OPTIONS]`
+`dots debug check|startup|path|command|cache|test|record|alert|demo [OPTIONS]`
 
 
 ```sh
@@ -1429,6 +1429,10 @@ dots debug startup --shell zsh --live --detail deep --changes path,aliases
 
 ```sh
 dots debug test
+```
+
+```sh
+dots debug demo all --static
 ```
 
 ## dots debug alert
@@ -1469,6 +1473,34 @@ Explain Dots route resolution without execution
 
 - `--json`: Print versioned JSON
 - Argument * (`string`): Dots route after --; never executed
+
+## dots debug demo
+
+Preview mock output using current Dots appearance
+
+`dots debug demo [progress|spinner|pkgs|git|files|messages|help|all] [--static] [--duration SECONDS] [--loop] [--json]`
+
+- `--static`: Show immediate snapshots without animation
+- `--duration`: Animation seconds (integer 1–60; default 4)
+- `--loop`: Repeat progress or spinner until Ctrl-C in a terminal
+- `--json`: Print versioned inert mock data
+- Argument 1 (`choice:progress,spinner,pkgs,git,files,messages,help,all`): Mock output kind; omit to list demos
+
+```sh
+dots debug demo
+```
+
+```sh
+dots debug demo progress --duration 4
+```
+
+```sh
+dots debug demo all --static
+```
+
+```sh
+dots debug demo spinner --loop
+```
 
 ## dots debug path
 
