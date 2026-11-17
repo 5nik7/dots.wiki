@@ -2,14 +2,23 @@
 
 # Platform Model
 
+## Termux package frontend
+
+Termux package operations use `pkg` with the active APT/pacman backend resolved from `TERMUX_APP_PACKAGE_MANAGER` and the official helper. Automatic APT upgrades force one mirror check and allow missing downloads to be held back; pacman keeps its native synchronized upgrade without APT flags. A conflicting bulk selection is refused before invoking pkg. Linux/WSL APT and Windows package routes/destinations are unchanged. See [package workflows](Packages#upgrade-and-scope). Isolated Termux fixtures cover routing and output; live mirror rotation/package upgrades and native Linux/WSL/Windows acceptance are separate checks.
+
 ## Cleanup support
 
 `dots cleanup` uses shared platform detection/controller grammar on Bash and
-native PowerShell. Only Termux implements scan/deletion rules; Linux, WSL and
-Windows return unsupported (exit 3). Help, catalog, completion and local receipt
-inspection remain available. Windows uses its existing native Dots state root,
-separate from WSL. Termux fixtures do not establish native PowerShell or
-other-platform runtime acceptance. See [Cleanup](Cleanup).
+native PowerShell. Termux and Linux/WSL have bounded native rules; Windows supports
+default npm/pip cache contents and named Neovim logs with exclusive native handles,
+private durable receipts and process-use refusal. Windows build caches, custom
+cache roots and checkpoints remain missing implementation. Actual Restart Manager
+integration and live cache acceptance remain pending; owned native handle tests
+do not establish that gate.
+Help, catalog, completion and local receipt inspection remain available. Windows
+uses its native Dots state root, separate from WSL. Native fixture results and
+remaining live process/desktop gates are recorded in
+[the Overkill plan](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md). See [Cleanup](Cleanup).
 
 
 ## Clipboard history platforms
@@ -150,7 +159,10 @@ in the universal and platform trees.
 Themes honor XDG config/state/cache roots. Fixed application connectors include
 Termux colors; TERMUX_VERSION plus the Termux PREFIX boundary enables its reload and
 explicit `termux-wallpaper` adapter. Linux wallpaper uses swww on Wayland or feh on
-X11. WSL and native Windows wallpaper are unsupported. Termux:API, fzf, bat, tmux,
+X11. Native Windows has an explicit desktop wallpaper adapter using
+`SystemParametersInfoW`; WSL wallpaper remains unsupported. Windows desktop
+rendering and persisted wallpaper recovery require separate live acceptance.
+Termux:API, fzf, bat, tmux,
 Kitty remote control and wallpaper tools are checked only when needed. Native
 Termux fixture checks are recorded in [testing](Testing); Linux adapter calls are
 simulated, and native desktop rendering remains unverified.
@@ -223,7 +235,7 @@ Xonsh adapter edits have no new native-runtime certification.
 
 ## Bounded checkout installation
 
-The [checkout installer](Installation) has POSIX shell and native PowerShell entry points sharing Python 3.9+ planning, receipt and transaction logic. Termux/Linux/WSL use their own HOME/XDG roots. Native Windows uses LOCALAPPDATA for state (unless XDG_STATE_HOME is explicit), PowerShell's current-host profile, Neovim's native configuration root and APPDATA/Code/User/settings.json. The [native PowerShell implementation](PowerShell) adds app-specific root/Windots destinations and native theme preparation/publication; Windows runtime and desktop acceptance remain pending. Full theme setup requires Python 3.11+. No WSL path translation or silent link-to-copy fallback occurs. Ordinary setup does not provision packages; explicit `--packages FILE` uses the separate package stage on Termux/Linux/WSL, including native manager privilege rules.
+The [checkout installer](Installation) has POSIX shell and native PowerShell entry points sharing Python 3.11+ planning, receipt and transaction logic. Termux/Linux/WSL use their own HOME/XDG roots. Native Windows uses LOCALAPPDATA for state (unless XDG_STATE_HOME is explicit), each installed PowerShell engine's all-hosts profile, Neovim's native configuration root and APPDATA/Code/User/settings.json. The [native PowerShell implementation](PowerShell) adds app-specific root/Windots destinations and native theme preparation/publication. Keep bounded native fixture evidence in the [current acceptance record](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md) distinct from pending desktop and live-application acceptance. Native installer/bootstrap runtime discovery suppresses Python launcher acquisition and restores caller settings. No WSL path translation or silent link-to-copy fallback occurs. Ordinary setup does not provision packages; explicit `--packages FILE` uses the separate package stage, including native manager privilege rules and Windows's existing opt-in WinGet adapter.
 
 Native Windows locking uses msvcrt; directory flushing has no POSIX-equivalent guarantee. Symlink capability is tested by approved staging before target replacement. Reparse-point ancestors are refused. Linux/Windows installation CI is defined; local Termux tests do not establish native Windows or WSL results.
 
@@ -334,7 +346,7 @@ outside Termux without Android calls. On Termux it sends a labelled toast and
 waits for configured vibration requests. Normal alert workers hand repeated
 pulses to a finite POSIX helper; count zero preserves toast-only delivery.
 
-The optional [Codex attention bridge](Themes#codex-attention-notifications) uses the same Python implementation with Bash/Zsh/Fish-launched tmux on Termux, Linux and WSL. It requires Python 3.11+, tmux and same-user procfs observation; setup additionally capability-checks tomlkit. Android toast/vibration is enabled only in Termux and each executable is checked independently. Native Windows has neither a tmux destination nor a Termux API adapter: the setup helper explicitly refuses there, while pure event/configuration tests remain portable to PowerShell's Python invocation. Native Termux fixture results do not establish Linux/WSL visuals, terminal-emulator focus reporting, real Android delivery or Codex hook trust/reload behavior.
+The optional [Codex attention bridge](Themes#codex-attention-notifications) uses the same Python implementation with Bash/Zsh/Fish-launched tmux on Termux, Linux and WSL. It requires Python 3.11+, tmux and same-user procfs observation; setup additionally capability-checks tomlkit. Android toast/vibration is enabled only in Termux and each executable is checked independently. Native Windows has no tmux/Termux consumer. Its private bridge now implements same-user PID/creation-time observation, protected native queue storage, metadata-only pending-event inspection and exact event acknowledgement. Pane/thread visibility and focus remain unknown; no native worker or duplicate notifier is installed. The setup helper still refuses until a separately reviewed hook/trust activation exists. Owned Windows filesystem/SQLite tests are distinct from live delivery acceptance. Native Termux fixture results do not establish Linux/WSL visuals, terminal-emulator focus reporting, real Android delivery or Codex hook trust/reload behavior.
 
 ## Todo goals
 

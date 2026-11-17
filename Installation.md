@@ -2,6 +2,15 @@
 
 # Checkout installation
 
+Native Windows bootstrap captures diagnostics without unsupported stream
+redirection and probes links through a literal Python stdin program. Source
+update restarts wait for the native child and preserve its argument boundaries
+and exit status. Installer link comparisons normalize only recognized Windows
+drive/UNC substitution prefixes from `readlink`; guards and historical digests
+retain their original representation. Executable backup/preparation filenames
+retain their native suffix so Windows mode-bit synthesis does not cause a false
+content-change refusal. See [current native verification](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md).
+
 Setup includes the standalone `todo` command (`todo.ps1` on native Windows) and the catalog-managed `dots:todo-skill`, `dots:todo-planning-skill` and `dots:todo-maintenance-skill` resources. They use the existing backup, receipt, idempotence and uninstall rules. Project and global goal documents are user data, remain outside the installation receipt, and survive uninstall. See [todo](Todo) for scopes and the separate goal transaction history.
 
 **Implemented: bounded catalog-backed setup and restore.** Run these entry points from an existing public checkout. Python must already be installed. Optional preparation can install explicitly selected packages and mapped prerequisites through an existing manager; it does not bootstrap package managers or download a Dots release.
@@ -150,6 +159,13 @@ Anodize selection tests and builds the engine against its checked-in `go.mod` in
 owned storage before managed publication. External package changes remain if
 later setup fails or is cancelled. `--offline` refuses network preparation;
 `--dry-run` acquires nothing. Missing Python can trigger bootstrap delegation.
+
+Both native `install.ps1` and `bootstrap.ps1` disable Python Manager automatic
+installation and temporarily remove `PYLAUNCHER_ALLOW_INSTALL` and
+`PYLAUNCHER_ALWAYS_INSTALL` while discovering an existing runtime. For legacy
+launchers, setting either variable to `0` still enables acquisition. Discovery
+restores all three caller values on success or failure; this guard does not
+change the separately approved prerequisite preparation step.
 
 Windows bootstrap probes link capability after approval. It can explicitly offer
 Developer Mode with the operating system's administrator prompt. `--yes` alone

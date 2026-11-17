@@ -2,6 +2,61 @@
 
 # Testing Strategy
 
+## Hosted CI during platform development
+
+As of 2026-11-14, **Repository checks** and **Checkout installation** are temporarily manual-only (`workflow_dispatch`) at the owner's request. Pushes and pull requests no longer start these two workflows while Windows/WSL/Termux development continues. Their jobs, platform matrices and assertions remain intact; failures are not converted to passes. Completion checks and Development worktree lifecycle retain their existing automatic triggers. Local isolated verification and native acceptance remain required.
+
+To deliberately run either workflow, use GitHub Actions → select the workflow → **Run workflow**, or:
+
+```sh
+gh workflow run repository-checks.yml --repo 5nik7/dots --ref main
+gh workflow run installation.yml --repo 5nik7/dots --ref main
+```
+
+Manual runs can still fail and produce the usual notifications. The [Overkill CI record](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md#hosted-ci-development-pause--2026-11-14) retains the observed failures and re-enablement criteria. After repairing them and recording successful manual runs on the required Linux/Windows matrices, restore the reviewed `push`/`pull_request` trigger blocks and path filters from commit `31e07b3a54d5ba00528bf0d0f2aeb2480295c31b`, retaining manual dispatch if useful. Restore only those blocks, not whole workflow files, so later job repairs survive. No account notification preferences or repository-wide Actions policy are changed.
+
+## Overkill native adapter follow-up
+
+The Termux return regression in `tools/test_bash_dots.py` exercises human text in
+both `C` and `C.UTF-8` locales, retaining strict UTF-8 subprocess decoding. It
+distinguishes malformed bytes from valid Unicode with the same numeric value,
+interleaves truncated sequences with valid text, and covers controls, invalid
+scalars, private-use icons, the Unicode upper bound and unchanged caller locale.
+The full Bash suite also retains narrow help/layout and machine-output checks.
+WSL reproduction of the Unicode-aware branch is not a native Termux pass.
+
+The [2026-11-14 native Termux acceptance record](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md#native-termux-fixture-acceptance--2026-11-14) at `b6daf0f7` records six final passing suites: 95 counted tests, 91 passed and four native-Windows/PowerShell skips. It includes the sanitizer and shared-shell repairs, full runtime context, retained harness failure, evidence paths and remaining gates. Those runs needed an additional bounded executable environment. The subsequent fixture repair gives `test_themes.py` an explicit tool allowlist and owned `PREFIX`/`TERMUX__PREFIX`, including `bin/env` and interpreters; host app clients no longer enter its PATH through the Bash directory. Intended renderer cases explicitly enroll their selected binary into the owned tools directory. This is fixture containment, not a product dependency change; follow-up native Termux verification remains separate from the accepted six-suite run.
+
+Run `python3 -B tools/test_themes.py Themes.test_publication_excludes_host_consumers` for the fake-adjacent-client regression and `python3 -B tools/test_bash_dots.py DotsFixture.test_help_role_launch_errors_preserve_original_failures` for the help-fixture diagnostic regression. The first runs actual owned publication with synthetic host clients; the second verifies both locale launch failures retain their original errors without an unbound-variable cascade. Theme publication/idempotence/rollback and its shared-shell consumer remain covered by the existing suites. Native Windows skips this POSIX theme fixture rather than invoking WSL through `bash.exe`; use the separate native controller suites for Windows claims. Follow the [cross-host handoff guide](https://github.com/5nik7/dots/blob/main/agents/guides/testing.md#cross-host-acceptance-handoffs) for bounded remote batches and retained evidence.
+
+The next bounded repair is covered by `tools/test_file_colors.py`: fresh standalone help/parser/JSON parsing without `PYTHONPATH`, Bash query/save/reset and a Windows-only native-controller case, with owned configuration/state and no publication for bootstrap checks. The theme suite distinguishes absent Vivid fallback from installed-failing Vivid rollback; custom suffixes after publication come from an explicit owned rule, while session-only selection retains its inherited fallback. Its Zsh prompt case copies complete public compiler inputs, retains integration-only execution, checks current semantic Gum colors and requires empty stderr. `Themes.test_fsh_loader_preserves_unicode_checkout_in_c_locale` additionally checks literal FSH module loading; `tools/test_fsh_dots.py` retains actual public-plugin coverage.
+
+`Themes.test_neovim_all_native_families` keeps every palette, background, highlight, gradient, pywal and source-invalidation assertion, but limits each editor invocation to one publication. Each still has a 40-second deadline. `python3 -B tools/test_nvim_theme_fixture.py` checks the POSIX fixture process group using fake editors/children: success and timeout terminate remaining group members and reap the editor; timeout output remains raw bytes. OS reaping owns orphan grandchildren. The normal Windows runner remains separate. Git/Delta fixtures use owned fallback/include/platform configuration and read only the two shipped pager/filter values with includes disabled; the optional `gitppuccin` checkout is not required. Missing native renderers remain explicit acceptance skips.
+
+GitTheme's missing-cache fallback checks visible diff payload after removing SGR sequences, while independently requiring styling in the raw output. Token-level color boundaries must not be mistaken for missing text. Exit status, empty stderr, include precedence and cache preservation remain separate assertions. Use `python3 -B tools/test_git_theme.py GitTheme.test_role_overrides_reset_and_missing_cache` for the focused case, then the full `tools/test_git_theme.py` suite for native Bat/Delta acceptance.
+
+The [2026-11-14 native GitTheme acceptance record](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md#native-gittheme-acceptance--2026-11-14) at `788a7fdf` closes that Termux gate: both distinct suite cases passed, with the missing-cache case also passing a separate focused run. There were no failures, errors or skips. Earlier batches retain their own revisions and results; Windows/WSL renderer and visible/live acceptance are separate.
+
+Run `python3 -B tools/test_native_wallpaper.py` for literal lock-screen transport,
+read-only preflight, failed journal/record preservation and the owned WinRT
+asynchronous file projection. Setters are substituted: this never proves visible
+wallpaper acceptance. Run `python3 -B tools/test_codex_attention_native.py` for
+process creation identities, private ACL/reparse/sidecar guards, SQLite lifecycle,
+marker-gated recording, no delivery and exact expiring acknowledgements.
+`python3 -B tools/test_cleanup.py` includes native Windows handle/disposition,
+ACL, mapping/cwd, durable JSONL and conservative interruption tests alongside
+POSIX fixtures. Restart Manager calls are substituted and require a separately
+reviewed actual-API gate; no fixture targets live caches, registry or services.
+
+Run `python3 -B tools/test_native_utilities.py` and
+`python3 -B tools/test_utility_completion.py` for standalone utility contracts and
+inert contextual completion. Require Windows engines separately using the
+executing PowerShell's `$env:DOTS_TEST_POWERSHELL='powershell'` and then `'pwsh'`.
+Resolved `.ps1` commands and caller functions must be tested using the real
+extensionless completion loader. Missing engines are pending, not passes. Linux
+and WSL runs use their own shell syntax and owned roots. Clipboard, network,
+editor/browser launches and visible interactive acceptance remain separate.
+
 `python3 -B tools/test_git_output.py` covers explicit human views, combined file states, configured directory/basename colors, renames, sync before/after paths, publication deduplication, named inspection routes, unchanged JSON, argument conflicts and 40/80/120-column owned PTYs against both Git controllers. Run it alongside the Git safety suites. `tools/test_progress.py` covers configured/explicit progress modes, known/unknown counts, nesting, terminal gates and interruptions; `tools/test_config_values.py` covers preference validation/reset and activation. These Termux fixtures do not establish native Windows terminal behavior.
 
 `python3 -B -m unittest discover -s plugins/pkgs/tests -p test_progress_counts.py` verifies equal manager shares, nested command budgets, activity-only native byte/package measurements, partial failures, cancellation, display modes, prompt suspension and data gates using fake managers. Font provider and workflow suites cover optional download totals and deduplicated batch counts in owned fixtures. These checks never upgrade host packages or download real fonts.
@@ -60,6 +115,19 @@ and visible app-font acceptance require separate evidence in [the fonts plan](ht
 
 Run checks appropriate to the changed files from the existing checkout, using test-owned home, config, state and cache roots. Documentation changes require `python3 -B tools/verify_docs.py` and `git diff --check`.
 
+The [Overkill parity record](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md) separates current native
+Windows/WSL fixture results from live activation and Termux acceptance. Native
+Windows tests must not treat `System32/bash.exe` as a POSIX test runtime: it is a
+WSL interop entry. Run POSIX-only suites in an owned Linux checkout/snapshot.
+Windows-created snapshots need Git-index LF contents and contained relative
+links; do not rewrite the live checkout or initialize optional submodules.
+
+`python3 -B tools/test_menu_projects.py ProjectHandoff` verifies project listing
+purity, literal working directories, native engine selection, cancellation and
+child status using stand-ins. `tools/test_theme_files.py` checks the additive
+terminal schemes against bundled palette data and native connector destinations.
+These checks do not open terminals or establish desktop rendering.
+
 Testing must prove that `dots` protects user data, resolves specifications deterministically, behaves consistently across adapters, and remains fast on representative machines.
 
 ## System clipboard commands
@@ -89,6 +157,8 @@ Also run `python3 -B tools/test_bash_dots.py`, `python3 -B tools/test_zsh.py`, `
 Gum automatic loading is covered by the shell-init and theme/workflow suites: interactive Bash/Zsh startup and reload, child exports, XDG paths with spaces/Unicode, HOME fallback, optional missing files, noninteractive exclusion and Zsh generation refresh. Publication and generated theme initialization continue to leave shell overrides unexecuted. Fixtures own all state roots; do not source live user startup or activate a live theme for these checks.
 
 Run `python3 -B tools/test_shared_shells.py` for shared command, fallback, cancellation, reload and Bash prompt/theme contracts. `python3 -B tools/bash_interactive.py` exercises actual Bash prompt status, FZF Ctrl-R, Readline vi cursor transitions, Tab completion and reload stability with native tools in a disposable public fixture. The Bash fixture disables Atuin sync/update checks and substitutes private modules; it does not install tools or initialize real configuration. `tools/bash_fixture.py` provides the reusable public fixture. Retain the existing Zsh PTY runner for ZLE/FZF-tab acceptance. Use `python3 -B tools/bench_shared_shells.py --baseline /path/to/public-snapshot --samples 5` for sequential, alternating startup measurements against a retained public source tree. The baseline must include the public Bash and Zsh trees and their library/template dependencies; do not provide private snapshots. Evidence and startup comparisons are recorded in the [shared-shell plan](https://github.com/5nik7/dots/blob/main/plans/shared-shells.md).
+
+The shared-shell unit fixture distinguishes integration-only `dots init bash` from the full public `shells/bash/.bashrc` entry point. Full-startup cases use owned completion prefixes and public Anodize completion, disable theme initialization and tmux autostart, and exercise tools only through owned stubs. They cover one-time successful activation, failure/retry, local overrides, prompt composition and the retired rbenv nonactivation boundary. Palette refresh uses a separate owned theme fixture.
 
 ## Tmux status and named sessions
 
@@ -216,6 +286,7 @@ Documentation changes require:
 - Search for stale proposed/implemented status labels.
 - Search for renamed commands and paths.
 - Confirmation that README examples only show implemented safe behavior.
+- A README relevance review under the [root README policy](https://github.com/5nik7/dots/blob/main/agents/guides/documentation.md#root-readme-policy), including logo/link checks and retained canonical coverage when shortening it. This is a documentation review, not an automated word-count gate.
 
 Once command metadata generation exists, CI should regenerate output and fail on a dirty diff.
 
@@ -235,7 +306,7 @@ Do not upgrade a support-matrix status based on an undocumented one-off success.
 
 ## Development Worktree Lifecycle Tests
 
-`python3 -B tools/test_worktree_lifecycle.py` runs isolated development-helper tests without package changes, network requests or live-home mutations. It covers eligible removal, preview/fetch refusal, staged/modified/untracked/ignored/empty local content, unmerged and freshly merged heads, registration/identity/capacity, active/uncertain use, original/session/helper/live paths and Git refusal. Portable removal tests inject an idle process snapshot; native Unix tests check a disposable live child and eligible removal when process inspection is available. Native Windows process inspection/removal is deferred and fails closed; Windows symlink privilege is never enabled for tests. The [worktree lifecycle workflow](https://github.com/5nik7/dots/blob/main/.github/workflows/worktree-lifecycle.yml) runs this suite and a latest-commit whitespace check on Linux and Windows for pushes and pull requests targeting `main` that change the helper, its test script or its workflow. The separate [repository checks workflow](https://github.com/5nik7/dots/blob/main/.github/workflows/repository-checks.yml) runs documentation and wiki-generation regressions, source-only wiki validation, relative-link validation and the same whitespace check on both platforms. Its path filters cover Markdown, documentation checkers, wiki inputs/controllers/tests, command metadata and the workflow. Documentation-only changes do not run lifecycle tests; existing native CLI gates are unchanged. See [the lifecycle guide](https://github.com/5nik7/dots/blob/main/agents/guides/worktrees.md) for optional use, metadata and deliberate cleanup triggers.
+`python3 -B tools/test_worktree_lifecycle.py` runs isolated development-helper tests without package changes, network requests or live-home mutations. It covers eligible removal, preview/fetch refusal, staged/modified/untracked/ignored/empty local content, unmerged and freshly merged heads, registration/identity/capacity, active/uncertain use, original/session/helper/live paths and Git refusal. Portable removal tests inject an idle process snapshot; native Unix tests check a disposable live child and eligible removal when process inspection is available. Native Windows process inspection/removal is deferred and fails closed; Windows symlink privilege is never enabled for tests. The [worktree lifecycle workflow](https://github.com/5nik7/dots/blob/main/.github/workflows/worktree-lifecycle.yml) runs this suite and a latest-commit whitespace check on Linux and Windows for pushes and pull requests targeting `main` that change the helper, its test script or its workflow. The separate [repository checks workflow](https://github.com/5nik7/dots/blob/main/.github/workflows/repository-checks.yml) runs documentation and wiki-generation regressions, source-only wiki validation, relative-link validation and the same whitespace check on both platforms when manually dispatched during the [development pause](Testing#hosted-ci-during-platform-development). Documentation-only changes do not run lifecycle tests. See [the lifecycle guide](https://github.com/5nik7/dots/blob/main/agents/guides/worktrees.md) for optional use, metadata and deliberate cleanup triggers.
 
 Lifecycle review regressions verify preview/apply retain native FIFO and filesystem socket fixtures where supported, and that a fresh remote-main fetch ignores an additional configured recovery-branch mapping while preserving every local branch. Device/unknown modes and metadata denial use injected `lstat` results; they do not establish native device-node coverage. Native Windows FIFO/socket fixtures are unavailable and skipped. Positive portable removal still injects an idle process snapshot; native process coverage remains separate.
 
@@ -491,13 +562,15 @@ acceptance remain separate gates; fixture SSH publication requires Bash locally.
 Run `python3 -B tools/test_git_operations.py` and
 `python3 -B tools/test_file_operations.py`. Both use disposable owned roots.
 
+First run `python3 -B tools/test_git_fixture.py` for Git fixture containment. The fixture inherits only native runtime/locale inputs, owns HOME/XDG/AppData/temp roots and an empty `GIT_TEMPLATE_DIR`, and disables ambient Git configuration, hooks and signing. It permits local file transport by default and enables SSH only with its owned local transport; HTTP(S) is denied. Controls exercise actual startup/configuration poisoning and fake transport helpers without contacting a remote service. An inert template marker proves ordinary fixture initialization excludes ambient templates while an explicit owned positive control can copy the marker. Native POSIX-only cases skip on Windows; record portable and native execution separately. The selected-submodule publication test pins an owned amber `modified` role and verifies colored pending output plus reset, independently of shared preference changes, while retaining parent-index/HEAD/remote preservation, unchanged repeat and lock assertions.
+
 `python3 -B tools/test_files_check.py` covers catalog-only absent-source cleanup:
 selection/cancellation, dry-run/JSON, filters, preserved targets and broken source
 links, strict absence/error handling, drift, multi-catalog rollback, abrupt-exit
 recovery, undo and owned 40/80/120-column PTYs. Catalog tests verify the new route
 and Bash/Zsh/Fish completion; adapter tests cover native PowerShell when available.
 
-`python3 -B tools/test_files_repair.py` covers missing destinations, receipted and journal-proven broken links, superseded evidence, absent replacement declarations, explicit historical-link resolution, backed-up file/directory/working-link replacement, protected objects/themes, filters, queue/back/skip/cancel/EOF/tool failures, exact JSON, drift through final approval, rollback, abrupt-exit recovery and undo/uninstall baselines. It includes the reported Bat/Neovim/three Termux link fixture, private FZF metadata transport, numbered selection without optional tools, and 40/80/120-column review/terminal views. All roots belong to fixtures. Run file-platform tests before the related installation/repair suites and file-picker tests for shared selector regressions; catalog/native-controller tests cover metadata/completion, and adapter tests exercise PowerShell when installed. The installation workflow runs repair on Linux/Windows; local Termux checks do not establish hosted or native Windows acceptance.
+`python3 -B tools/test_files_repair.py` covers missing destinations, receipted and journal-proven broken links, superseded evidence, absent replacement declarations, explicit historical-link resolution, backed-up file/directory/working-link replacement, protected objects/themes, filters, queue/back/skip/cancel/EOF/tool failures, exact JSON, drift through final approval, rollback, abrupt-exit recovery and undo/uninstall baselines. It includes the reported Bat/Neovim/three Termux link fixture, private FZF metadata transport, numbered selection without optional tools, and 40/80/120-column review/terminal views. All roots belong to fixtures. Run file-platform tests before the related installation/repair suites and file-picker tests for shared selector regressions; catalog/native-controller tests cover metadata/completion, and adapter tests exercise PowerShell when installed. The manually dispatched installation workflow runs repair on Linux/Windows; local Termux checks do not establish hosted or native Windows acceptance.
 
 `python3 -B tools/test_file_mappings.py` covers stash/restore, mapping edits/new
 entries, disabled-state integration, backup/receipt continuity, drift, rollback,
@@ -752,6 +825,8 @@ suite below also covers a default-path link with a nondefault XDG config root.
 
 Run `python3 -B tools/test_shell_environment.py -v` for isolated settings, reload, diagnostic and native adapter contracts. Use small sequential cases on resource-constrained Termux hosts. Tests source library integration without personal rc files; unavailable native runtimes must be reported separately.
 
+The shell-environment fixture preserves the outer runner's inspected `PREFIX`, `TERMUX__PREFIX`, `TERMUX_VERSION` and `LD_PRELOAD`, and explicitly disables Termux autostart. The shared debug fixture also retains the inspected loader preload, so the profile-backend reload case uses the same native execution support. Supply owned prefix/interpreter paths; dropping these variables can silently turn native Termux checks into generic Linux checks or break Android script execution. `tools/test_profile_backend.py` and `tools/test_preference_files.py` cover generated namespaces, registry/profile transactions, migration/import, precedence, rollback and drift in owned roots. Report Bash/Zsh/Fish availability explicitly: some backend loops omit missing runtimes without emitting unittest skips. Shell-environment subtest skips are reported separately from test-method counts.
+
 Environment presentation cases use owned native PTYs at 40/80/120 columns and
 cover automatic/plain/forced colors, value sources, long Unicode paths, inert
 control-character display, unchanged redirected lines and undecorated scalar/JSON
@@ -773,6 +848,53 @@ last-good snapshot recovery. Its ordinary native runner accepts `--config-dir`
 and defaults to bundled fixture configs rather than assuming a parent checkout.
 
 ## Checkout installation
+
+For the bounded bootstrap gate, run `python3 -B tools/test_bootstrap_entry.py Bootstrap -v` on POSIX. Its owned local-remotes fixture preserves the reviewed Termux loader/prefix, owns data/temp roots, excludes Git templates/hooks and refuses non-file transport. Its missing-runtime case uses an owned fake package provider. Native Windows runs `python -B tools/test_bootstrap_entry.py NativeBootstrap -v` separately with `DOTS_TEST_POWERSHELL` set to each required engine (`powershell`, then `pwsh`, or explicit executable paths). A missing explicitly requested engine is an error, not a skip. The native fixture executes production bootstrap under allowlisted Python/Git discovery and failing download, package, elevation and prompt substitutes; no real prerequisite installation is acceptance evidence.
+
+Pair these with `tools/test_installation_adapters.py Adapters -v` and the existing `tools/test_bootstrap_integration.py`, `tools/test_setup_components.py` and `tools/test_setup_stages.py` runners. Adapter regressions require the selected engine for the inert installer-discovery test and preserve all three caller acquisition settings across success, exceptions and nonzero exits. Preview baselines check file bytes/modes/mtimes and allow only exact regular non-reparse native startup-profile files and ordinary ancestors; unrelated cache files and wrong file types remain failures. All runners still require owned outer roots and a scrubbed native-tool environment. On Windows, provide Python's inspected installation directory or an equivalent complete runtime; linking only `python.exe` without its DLLs is not a valid interpreter fixture.
+
+For the bounded local-Git source-update gate, first run the Git fixture containment suite above, then select these four existing methods (`python` on Windows):
+
+```sh
+python3 -B tools/test_installation.py \
+  InstallationTests.test_update_fast_forward_and_original_backup \
+  InstallationTests.test_update_dirty_and_diverged_refused \
+  InstallationTests.test_update_preserves_ignored_content \
+  InstallationTests.test_optional_source_download_is_explicit_and_nonrecursive -v
+```
+
+These cases use miniature local repositories and cover preview HEAD/FETCH_HEAD preservation, fast-forward updates with original backup retention, dirty/diverged refusal, and ignored-content preservation/collision refusal. Optional acquisition starts from a fresh clone without a cached child, advances the owned source beyond the parent's gitlink, and verifies exact pinned acquisition without initializing its nested child. The outer environment must own templates/hooks/configuration and permit only file transport, with an explicit native-tool allowlist and bounded process-tree supervision. This gate neither requires the full checkout's Git metadata nor fetches real remotes; it invokes the shared Python controller and is separate from native PowerShell wrapper acceptance.
+
+Full-checkout installation cases remain a separate gate: they enumerate tracked source through Git and include the selected Anodize build. An archive without Git metadata, missing Go, or a simulated WSL fixture on Termux does not establish native full-install acceptance. See the bounded selectors, exact revisions and outstanding gates in the [parity plan](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md).
+
+The two existing selectors are `InstallationTests.test_fresh_checkout_wsl_setup_connectors_check_and_restore` and `InstallationTests.test_full_checkout_bundled_install_repeat_and_restore` in `tools/test_installation.py`. Run them separately with Python `-B` after reviewing the owned build and consumer environment. Both skip native Windows and explicitly simulate WSL on POSIX. The strict case requires an unchanged second installation; the bundled case additionally verifies bundled command assets and removal but permits theme changes on repeat, so it does not replace the strict case.
+
+Their inner environment uses empty owned Git templates/hooks, file-only transport, disabled signing/maintenance, local/offline Go and owned build temporary storage. Install calls use `--offline`; uninstall retains its ordinary flags. The fixture seeds an owned Go telemetry `mode` file with `off` after the pure-preview assertion, before compilation; a `GOTELEMETRY` environment assignment is not an effective substitute. It retains the outer owned `TERMUX__PREFIX` for interpreter redirection while omitting Termux identity inputs and verifies WSL detection before invoking setup. A canonical live Termux prefix still selects Termux and is refused; use the reviewed `<owned-root>/prefix/usr` layout. The compiler must already satisfy `plugins/anodize/engine/go.mod`; no test installs or upgrades it. Outer native-tool allowlisting, safe public source/index preparation and process-tree supervision remain required.
+
+Native Termux-profile full-checkout acceptance uses a separate selector:
+
+```sh
+python3 -B tools/test_installation.py InstallationTests.test_fresh_checkout_termux_setup_connectors_check_and_restore -v
+```
+
+It shares the full-checkout helper but includes tracked Termux configuration, profile `config.json` and the core manual. Both prefix variables point to the same owned `/usr` directory with `env`, sh/Bash and Python aliases; Python aliases use the current vetted interpreter. The actual `TERMUX_VERSION` is retained on a phone, or a fixture marker selects the Termux profile on another POSIX host. A WSL run is therefore a **Termux-profile simulation**, even though the detector reports `runtime=android`; record the physical host/compiler separately and require a native phone run for acceptance. Native Windows skips this POSIX case; its native wrapper suite remains separate.
+
+Exclude the tracked external `profiles/termux/config/termux/{colors.properties,shell}` links rather than following real phone paths. The copied fixture receives its own regular source-color baseline and original home `.termux` directory/colors/note plus prefix Figlet/manual files. It checks preview bytes, modes, link text and directory population; physical color connector/receipt ownership through the managed `.termux` directory; actual offline Anodize build; bundled assets; exact unchanged repeat/receipt; and restoration of all owned originals and copied source. Every reported target must remain lexically and physically inside the fixture before apply. No installed startup file, Android API, app reload or package manager is invoked. Helper changes require the two existing WSL-profile selectors as regressions; keep their results separate from native Termux-profile evidence. Use owned outer runtime/consumer roots, an explicit tool allowlist and bounded process-tree supervision throughout.
+
+Native Windows connector lifecycle coverage comes from `InstallationTests.test_eza_setup_respects_destination_and_restore` and `InstallationTests.test_leaf_setup_two_connectors_and_restore`; Leaf here is configuration publication, not a Rust build. The native controller's inspection/preparation and publication undo/rollback cases in `tools/test_native_cli.py` provide separate owned generation evidence. Application reloads are substituted in those publication cases. The existing `python -B tools/verify_anodize.py check` runner can compile/test/vet the real native engine and run its authoring cases from an owned source snapshot with a restricted outer PATH. None of these checks establishes visible desktop behavior or live application activation.
+
+For native Windows full-checkout wrapper acceptance, run these commands separately in an owned outer environment with both engines, native Python/Git and a preinstalled Go satisfying `go.mod` enrolled:
+
+```powershell
+$env:DOTS_TEST_POWERSHELL = 'powershell'
+python -B tools/test_native_installation.py -v
+$env:DOTS_TEST_POWERSHELL = 'pwsh'
+python -B tools/test_native_installation.py -v
+```
+
+Explicit executable paths are also supported. Missing required engines, compiler or link capability fail the native prerequisite; other operating systems skip the Windows-only class. The fixture copies tracked public inputs without Gitlink contents or external absolute links, includes Windows resources/native scripts, constructs owned application/agent/build roots and enables offline native preparation. It exercises the original `install.ps1`/`uninstall.ps1`, all six default components, an actual native Anodize executable, generated theme artifacts, native bundled launchers, unchanged repeat/receipt, drift-preserving uninstall preview and restoration of pre-existing profiles and source files. Source enumeration requires a reviewed public Git index; an archive alone is insufficient.
+
+Changing HOME does not redirect Windows KnownFolders. The fixture therefore binds the launching process's `$PROFILE.CurrentUserAllHosts` and prepends the same binding to the **copied** discovery payload, using two owned paths beneath a Unicode redirected-Documents directory. Real child-engine enumeration, process invocation, version/JSON transport and deadlines remain intact. Every preview destination must be lexically and physically within the fixture before apply. This tests injected destination handling, not real KnownFolders discovery or personal profile startup. Only the existing exact native startup-cache allowance applies to preview purity; app reloads, packages, fonts, services and real desktop configuration stay outside this gate. Keep an outer owned Windows Job Object/process-tree backstop, sanitized tool discovery and serial builds; the fixture's per-wrapper timeout is 600 seconds. Native Termux-profile full installation and visible/live acceptance remain separate gates.
 
 Run `python3 -B tools/test_file_platform.py` (`python` on Windows) for native file
 durability before the lifecycle suites. It covers writable and read-only payloads,
@@ -803,7 +925,7 @@ actionable, deduplicated failures. Native FSH cases copy the installed public
 plugin into owned roots and skip when unavailable; cold-cache tests disable
 network helpers explicitly.
 
-Run `python3 -B tools/test_installation.py` and `python3 -B tools/test_installation_adapters.py` (`python` on Windows). Fixtures own HOME/XDG/AppData/profile roots, configuration sources and local Git remotes. Coverage includes dry-run, retained baselines across updates, idempotence, preview drift, process interruption/recovery, link refusal, explicit optional-source initialization, actual POSIX theme generation and native entry-point/data interfaces. PowerShell runtime and native Windows cases skip when unavailable; skipped capability checks are not positive platform evidence. The installation CI workflow covers Linux and Windows without initializing project submodules. Run existing file/catalog, theme, shell-init, dispatcher and progress regressions for their affected shared components.
+Run `python3 -B tools/test_installation.py` and `python3 -B tools/test_installation_adapters.py` (`python` on Windows). Fixtures own HOME/XDG/AppData/profile roots, configuration sources and local Git remotes. Coverage includes dry-run, retained baselines across updates, idempotence, preview drift, process interruption/recovery, link refusal, explicit optional-source initialization, actual POSIX theme generation and native entry-point/data interfaces. PowerShell runtime and native Windows cases skip when unavailable; skipped capability checks are not positive platform evidence. The installation CI workflow retains Linux and Windows coverage without initializing project submodules, but starts only by manual dispatch during the development pause. Run existing file/catalog, theme, shell-init, dispatcher and progress regressions for their affected shared components.
 
 ### Shared resource presentation
 
@@ -862,7 +984,7 @@ Run sequentially with owned roots; native Termux evidence is not Windows evidenc
 
 `python3 -B tools/test_native_git.py` runs the existing portable Git safety cases against `lib/dots/git/cli.py`. It excludes three tests that explicitly launch Bash/PTYS; it does not claim native terminal cancellation coverage. The existing Bash Git runner remains unchanged by default. Run these suites sequentially on Termux.
 
-The checkout-installation workflow includes a native CLI job with required Windows PowerShell 5.1 and PowerShell 7 entries, plus Linux controller coverage. A configured workflow is not a completed CI run. Record its actual result before promoting Windows support claims. Owner-run desktop, link privilege, FZF interaction and terminal checks are listed in [native PowerShell](PowerShell#acceptance-and-remaining-limits).
+The manually dispatched checkout-installation workflow includes a native CLI job with required Windows PowerShell 5.1 and PowerShell 7 entries, plus Linux controller coverage. A configured workflow is not a completed CI run. Record its actual result before promoting Windows support claims. Owner-run desktop, link privilege, FZF interaction and terminal checks are listed in [native PowerShell](PowerShell#acceptance-and-remaining-limits).
 
 `python -B tools/test_native_anodize.py` exercises native authoring, raw export, the native read-only bridge and publication with desktop reloads stubbed. It uses a prebuilt native engine; `DOTS_TEST_ANODIZE=1` makes a missing engine a failure. The native CI job builds the existing engine with `tools/verify_anodize.py build`, whose Windows output has the `.exe` suffix. On Windows, `verify_anodize.py check` runs Go tests/vet and the native authoring suite; `bench` reports engine benchmarks only. POSIX verification retains the Bash frontend suites and timings. No Go engine behavior changes are involved.
 
@@ -975,7 +1097,7 @@ Run `python3 -B tools/test_platform_retirement.py` with the environment, profile
 
 Run `python3 -B tools/test_wiki_presentation.py` for Wiki display controls: Config save/discovery/validation/reset/inheritance and both completion frontends, actual human consumer output, exact data and ordinary redirected reports, icon/color independence, reader safety, Gum/FZF/numbered selectors, and owned 40/80/120-column PTYs. Follow with `tools/test_config_values.py`, `tools/test_style_config.py`, `tools/test_config_live.py`, `tools/test_config_alignment.py` and affected menu/config tests. The Wiki cases in `tools/test_menu_launcher.py` cover private two-client reader handoff. Native Windows terminal acceptance remains separate from shared-controller fixtures.
 
-Run `python3 -B tools/test_wiki.py` for generation, navigation, data output, drift refusal, clone, interrupted-build recovery, rollback and undo. Run `python3 -B tools/test_wiki_git.py` for associated scopes, source-before-wiki publication, selected-index freshness, local-remote sync and partial failure. Follow with affected Git, submodule, command, native-controller and profile/bootstrap suites sequentially. All repositories, transports, homes, state and browser/editor substitutes must be test-owned. `dots wiki check --source-only` validates the actual source manifest without needing a wiki clone or credentials; CI runs it with generation regressions. Native Windows runtime and live GitHub rendering evidence are separate.
+Run `python3 -B tools/test_wiki.py` for generation, navigation, data output, drift refusal, clone, interrupted-build recovery, rollback and undo. Run `python3 -B tools/test_wiki_git.py` for associated scopes, source-before-wiki publication, selected-index freshness, local-remote sync and partial failure. Follow with affected Git, submodule, command, native-controller and profile/bootstrap suites sequentially. All repositories, transports, homes, state and browser/editor substitutes must be test-owned. `dots wiki check --source-only` validates the actual source manifest without needing a wiki clone or credentials; the manually dispatched repository workflow runs it with generation regressions. Native Windows runtime and live GitHub rendering evidence are separate.
 
 ### Global less style checks
 
@@ -1104,6 +1226,7 @@ Run `python3 -B tools/test_file_registration.py` after `tools/test_file_platform
 Run `python3 -B tools/test_bundled_app_cores.py pkgs` for the package core, including
 `plugins/pkgs/tests/test_workflows.py`, then
 `python3 -B tools/test_pkgs_integration.py` for Config/popup/menu/setup boundaries.
+`plugins/pkgs/tests/test_termux_upgrades.py` covers forced mirror checks once per native plan, APT/pacman routing and mismatch refusal, missing-download flags, policy/explicit-target boundaries, native failure/opt-out, changed-version summaries and fragmented compact progress in private 40/80/120-column terminals. Integration fixtures exercise both command forms and aliases with fake pkg; they never select live mirrors or upgrade host packages. The direct APT fallback, Linux/WSL argument behavior and raw output are fixture evidence, not native desktop acceptance.
 `python3 -B tools/test_pkgs_publish.py` exercises manifest updates in both Git
 frontends with fake managers and temporary local remotes. Wiki integration also
 covers manifest-before-source-before-wiki publication. Test profile defaults,
@@ -1173,6 +1296,7 @@ backend. RubyGems tests cover empty user inventory, native failure boundaries,
 configuration opt-out and truthful version summaries. Npm receipt tests cover
 verified repeats, reinstalls, missing artifacts, content drift during approval,
 corrupt receipts and noninteractive behavior.
+They also cover parent/dependency rebuild ordering, final metadata/fingerprint/storage failures and failed/interrupted batches. `test_npm_updates.py` covers automatic global candidate filtering, current-only plans, explicit/project/custom-recipe boundaries, policy/source exclusions and malformed/failed native queries. The integration suite exercises repeated automatic upgrades and dry-run on standalone/Dots/shared-controller aliases at 40/80/120 columns, retaining raw/redirected results and query failures.
 
 Pip output cases cover native byte counts, unknown totals, package/stage changes,
 partial build messages, elapsed silence without terminating the process, progress
@@ -1189,6 +1313,8 @@ version, leaving another package blocked and the user-config fixture unchanged.
 It checks native global inventory (including missing resolved URLs) and script
 completion events. These fixtures require POSIX and available npm/Node and
 otherwise skip.
+
+The install fixture also runs the real candidate query through automatic planning: after updating the selected target, a second plan has no install command and preserves its file identities. No approval or script execution occurs on that unchanged repeat.
 
 `plugins/pkgs/tests/test_pip_partial.py` verifies per-package upgrade continuation,
 target-specific errors, truthful partial update names, recipe hooks/replacements,
@@ -1240,7 +1366,7 @@ Run `python3 -B tools/test_wiki_topics.py` for source-only ranking, duplicate/Un
 
 Run `python3 -B tools/generate_dots_manual.py --check` and `python3 -B tools/test_manual.py` for deterministic static coverage, roff escaping, optional mandoc lint/rendering, and temporary-prefix/home installation lifecycle. Run `tools/test_file_platform.py` before installation safety tests. Manual fixtures cover platform destinations, core selection, preexisting links, collisions, source drift, rollback, interrupted recovery, idempotence and drift-safe removal. Native viewers and PowerShell evidence remain separate from adapter fixtures.
 
-Changes also run the affected wiki/wiki-Git, command/completion, menu/pager, installation and native-controller suites sequentially. Repository CI checks manual freshness and these focused documentation regressions on Linux and Windows. `python3 -B tools/verify_docs.py`, source-only wiki validation and `git diff --check` cover source consistency; local wiki regeneration is an explicit retained transaction.
+Changes also run the affected wiki/wiki-Git, command/completion, menu/pager, installation and native-controller suites sequentially. The manually dispatched repository workflow checks manual freshness and these focused documentation regressions on Linux and Windows. `python3 -B tools/verify_docs.py`, source-only wiki validation and `git diff --check` cover source consistency; local wiki regeneration is an explicit retained transaction.
 
 Configuration discovery and component acceptance: `python3 -B tools/test_config_discovery.py` checks canonical aliases, interrupted migration/undo/stale guards, symbolic references, cached candidates and native literal formats. `python3 -B tools/test_config_browsing.py` covers smart style/icon endpoints, filtering/sorting, finite Allowed values, categorized human trees, compact exact color/style previews and icon color provenance at 40/80/120 columns and exact data/frontend contracts. It compares menu/status/resource samples with their consumers, checks native rule inheritance and per-entry overrides, and prevents another profile from borrowing the active publication. `python3 -B tools/test_config_completion.py` drives real native Tab insertion, full-key defaults, consumed `..` branches, Allowed values and Zsh fzf-tab blank-query selection/cancellation in owned shells. `python3 -B tools/test_config_layout.py` tests generated controls with private tmux clients at 40/80/120 columns, span isolation, alerts and reload/provider failures. `python3 -B tools/test_config_activity.py` exercises published activity markers, singleton labels and session borrowing with native process/title transitions. Run these alongside the existing config, popup, style, tmux and Fonts/weather suites, sequentially on Termux. Native PowerShell 5.1/7 and desktop Linux/WSL remain separate acceptance environments.
 
@@ -1248,6 +1374,10 @@ Configuration discovery and component acceptance: `python3 -B tools/test_config_
 ## Bootstrap, backups and links
 
 Run `python3 -B tools/test_file_platform.py`, then `tools/test_backup_catalog.py`, `tools/test_backup_cli.py`, `tools/test_safe_link.py`, `tools/test_bootstrap_entry.py`, `tools/test_bootstrap_integration.py`, and `tools/test_blastoff_links.py` with Python `-B`. They own home/config/state/cache roots, fake prerequisite managers and local acquisition repositories. Continue with affected installation, shell, menu and metadata checks. Native Windows bootstrap/official installer/Developer Mode/5.1/7 checks require a separate owned native machine; fixtures never install host packages or change Developer Mode.
+
+For a bounded POSIX transaction/Bak batch, select `tools/test_backup_cli.py BackupCLI` and `tools/test_backup_completion.py Completion` explicitly; the latter imports the CLI class and otherwise repeats its tests. Pair these with file-platform, backup-catalog, file-operation, safe-link and backup-shell-completion runners. Use an owned outer executable/environment boundary and process-group deadline: the existing file-operation suite contains child calls and PTY failure paths without complete per-call cleanup. The [cross-host guide](https://github.com/5nik7/dots/blob/main/agents/guides/testing.md#cross-host-acceptance-handoffs) applies to source snapshots, Termux loader prefixes and retained evidence.
+
+Native Windows uses `python -B tools/test_backup_cli.py NativeBackupCLI -v` separately with `$env:DOTS_TEST_POWERSHELL='powershell'` and `$env:DOTS_TEST_POWERSHELL='pwsh'` (an explicit executable path is also supported). A missing requested engine is an error, not a passing skip. These six cases exercise the actual PowerShell Bak and link bridges with no Bash: literal/empty operands, exact JSON/quiet output, default move, occupied-target backup and retained restore, mutation-free previews/refusals, payload drift, deletion approval, and unchanged absolute/relative links. Every consumer/source/profile/state root is owned. The fixture precreates standard owned AppData directories and suppresses child-process .NET Core startup-profile gathering with `DOTNET_MultiCoreJitNoProfileGather=1`, following the [upstream test isolation pattern](https://source.dot.net/Infrastructure.Tests/Shared/PowerShellProfileOptimizationDefaults.cs.html). Windows PowerShell 5.1's Framework runtime still writes its profile: only a regular, non-reparse `AppData/Local/Microsoft/Windows/PowerShell/StartupProfileData-NonInteractive` and its precreated parent directory's modification time are exempted from byte/mode/mtime snapshots. Negative controls reject unrelated cache writes and a directory at that exact filename; all other home/config/data/state/cache entries stay checked. Native file-platform and backup-catalog checks precede these bridges. The POSIX shell-completion fixture does not establish native Windows editor acceptance.
 
 `tools/test_shell_link_aliases.py` invokes `.ln` through available native shell
 adapters. `tools/test_bundled_app_cores.py blastoff` adds an outer owned HOME/XDG
@@ -1269,6 +1399,8 @@ installed native shell adapters in owned initialization roots. Use existing
 Config/style/menu, profile-backend, shell-init and command metadata
 checks for integration; distinguish actual shell runs from native Windows
 PowerShell 5.1/7 acceptance. All fixtures own home/config/state/cache roots.
+
+Bak registration checks verify emitted shared completion names and their Nu/Xonsh consumers, rather than expecting embedded names in those adapters. Zsh initialization retains `compaudit` while excluding insecure function directories with `compinit -i -D`; an owned insecure-path regression confirms exclusion, no poison execution and working Bak completion. Missing shell runtimes remain named skips. Shell children retain the outer owned `TERMUX__PREFIX` as well as `PREFIX`, `TERMUX_VERSION` and the inspected loader inputs; this does not authorize using the live Termux prefix as a fixture.
 
 `tools/test_profiles.py` also verifies that creating, editing or removing a
 separated `config.json` invalidates Bash/Zsh startup bundles, with Python-free
@@ -1332,6 +1464,19 @@ startup, custom overrides, aliases, native syntax fallback, no command execution
 and actual Tab insertion. Control-flow comparisons preserve `case` arms and
 subsequent native syntax. It copies an available public FSH checkout into owned
 roots; `DOTS_TEST_FSH` can select that checkout. Missing FSH is an explicit skip.
+The private FSH editor and Blastoff autoload fixtures use `compinit -i -D`:
+security auditing remains enabled, insecure host function directories are
+excluded, and no completion dump is written. They must neither answer an
+interactive trust prompt nor use `-u`/`-C` to bypass the audit. The FSH regression
+adds a test-owned world-writable completion directory, proves `compaudit` detects
+it, verifies its path/provider is excluded, and still requires exact Tab
+insertion, expected highlight regions and no command execution. The ordinary
+editor case remains separate; deadlines and runtime shell policy are unchanged.
+Blastoff additionally enrolls only native `grep` in an owned tool directory for
+Zsh's local group-audit fallback during initialization, then restores its empty
+PATH and verifies `grep` is unavailable before invoking completion. Its separate
+insecure-directory case covers this boundary; the completion provider must still
+work without external tools.
 
 Acceptance covers 40/80/120-column Git/Dots menus, independent semantic and
 description colors, exact editor insertion, group cycling, multi-selection,
@@ -1350,6 +1495,11 @@ PowerShell 5.1/7 regressions. Those remain named pending native checks. Native
 Windows has no new completion display consumer or destination; its shared Config
 and literal completion contracts remain applicable. An optional compiled
 FZF-tab module requires separate evidence when absent from the local plugin.
+
+
+## Codex quota widget
+
+Run `python3 -B tools/test_tmux_quota.py -v`, then the affected `tools/test_tmux_widgets.py`, `tools/test_gitmux.py`, `tools/test_tmux_status.py`, `tools/test_config_layout.py` and Config style/value/discovery/completion/live suites sequentially. The quota suite uses synthetic accounts, a fake aistat executable, owned cache/auth metadata and private tmux clients. It covers active weekly selection, thresholds/zero, failure retention, timeout, concurrent refresh coalescing, identity drift, warm-render latency, visibility and right-side cell placement at 40/80/120 columns. No live usage or credential refresh is a test. Termux/private-client evidence does not establish native Linux/WSL visuals or PowerShell 5.1/7 Config behavior.
 
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/testing.md) · [Home](Home)

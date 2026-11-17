@@ -2,6 +2,15 @@
 
 # Dots shell environment
 
+Nu and Xonsh completion use the private shared Python completion bridge, including
+standalone application names and generated theme aliases. They resolve state
+through the shared platform roots, not a hard-coded POSIX path, and do not launch
+Bash on Windows. Zsh source discovery and human Unicode output retain literal
+paths under both C and UTF-8 locales. Native Nu/Xonsh engine acceptance remains
+pending where those optional shells are absent; bridge fixtures alone do not
+establish interactive insertion behavior. See the
+[current parity evidence](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md).
+
 `dots init [bash|zsh|fish|nu|xonsh|powershell]` emits a hook for **Dots integration
 only**. The adapters under `lib/dots/shell/` own settings, derived paths, theme
 variables, Dots completions and prompt refresh. Personal aliases, prompt choice,
@@ -15,6 +24,8 @@ Start with `dots env` for managed settings, application environment, PATH contri
 There are three distinct kinds of values: startup settings such as `DOTS_INIT_THEME`, application declarations such as `environment.EDITOR`, and generated paths such as `DOTS`, `PROFILEBIN` and `DOTSWSLBIN`. Generated paths are derived outputs rather than independent preferences. Native Bash/Zsh maps, Fish variables, Nushell records, Xonsh dictionaries and PowerShell objects expose the same underlying paths through each shell's syntax.
 
 Use `dots debug path` for PATH diagnosis and `dots debug startup --shell zsh --isolated` for a safe startup trace. Live tracing and current-shell PATH recording require explicit invocation. See [configuration](Configuration) for editing and [debugging](Debug) for evidence and recording limits.
+
+Personal Bash/Zsh startup appends `${XDG_DATA_HOME:-$HOME/.local/share}/gem/ruby/4.0.0/bin` through the existing shared `extpath` helper. It adds only an existing directory, preserves earlier command precedence and avoids duplicates on reload. This explicit Ruby 4.0 path requires updating if Ruby changes its user-directory version; startup does not invoke Ruby to discover it. Open a new shell or use your normal reload command after editing the source. Other shell adapters and native Windows destinations are unchanged.
 
 ## Starship configuration
 

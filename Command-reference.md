@@ -2820,6 +2820,21 @@ dots menu pkgs
 dots menu pkgs --print
 ```
 
+## dots menu projects
+
+Choose a project and open its native shell
+
+`dots menu projects [--print|--json|--browse] [--query TEXT]`
+
+- `--print`: List projects without opening a shell
+- `--json`: Print versioned project menu data
+- `--browse`: Choose a project interactively
+- `--query`: Initial search text or listing filter
+
+```sh
+dots menu projects --json
+```
+
 ## dots menu tmux keys
 
 Browse readable live tmux keybindings with FZF
@@ -3679,7 +3694,7 @@ Set a wallpaper image
 
 `dots theme bg set FILE [--lock-screen]`
 
-- `--lock-screen`: Set the Android lock-screen wallpaper
+- `--lock-screen`: Set the Termux or native Windows lock-screen image
 - Argument 1 (`file`): Background image
 
 ## dots theme bg switcher

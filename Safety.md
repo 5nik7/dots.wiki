@@ -15,6 +15,19 @@ Other command families retain their existing backup/rollback rules. Incomplete
 cleanup records retain only verified subtotals and are never replayed.
 See [scope and safeguards](Cleanup).
 
+Windows cleanup pins every approved target and ancestor before deleting an exact
+entry through its open handle. It refuses reparse points, foreign ownership or
+write access, nonlocal/non-NTFS volumes, read-only/system/offline entries and
+multiply-linked files. Restart Manager is queried only during an approved run;
+no shutdown/restart API is called. Query failure or uncertain references retain
+the group. Its transient session metadata is an external effect, so actual API
+acceptance is separate from automated handle fixtures. New Windows receipts use
+private append-only JSONL snapshots in the same cleanup state directory. Each
+snapshot is flushed before mutation; an interrupted or failed append never
+licenses replay and may leave a conservative lower bound excluding later removals.
+Retain the JSONL-capable reader after a live run; rolling back source does not
+undo cleanup or safely discard its receipt history.
+
 
 ## Clipboard runtime state
 
@@ -312,6 +325,19 @@ switch does not imply wallpaper permission. Only explicit `bg` actions or
 
 ## Managed File Transactions
 
+Windows executable staging and retained backups preserve recognized executable
+suffixes because Windows derives executable mode bits from filenames. Journal
+payload suffixes are validated against a closed set; arbitrary path fragments
+are refused. Legacy unsuffixed journals remain readable, and stored digest
+contracts remain unchanged. Native link-target comparisons normalize only
+recognized drive/UNC substitution prefixes from observed `readlink` text, never
+arbitrary requested device paths or historical digest values.
+
+After a live operation creates suffixed executable payloads, retain the updated
+transaction reader until those operations have been undone or their recovery
+obligations are finished. Reverting source alone to an older reader would make
+it look for unsuffixed payloads; it is not a complete live rollback.
+
 File-ID changes use the same retained Store transaction for the core registry, every affected profile manifest, current receipt identities and any explicitly requested live operations. Preview guards cover all contributing manifests and identity history. Rename-only edits preserve live objects, including drifted or missing sources; live reconciliation keeps its existing source/target checks. Retained old IDs cannot be reused. Original receipt backup pointers survive, and historical journals are never rewritten. Other installations resolve old receipt IDs from registry history without cross-platform state writes. Undo/recovery restore the batch with normal drift protection; they never force stale data.
 
 `files stash`/`files edit` submit complete guarded catalog/link/receipt batches to
@@ -571,6 +597,17 @@ Blastoff/pkgs installation and removal use the shared Dots file transaction and 
 
 ## Codex attention bridge
 
+Native Windows attention storage requires a protected current-user/SYSTEM ACL
+and refuses unsafe existing directories, reparse points and multiply-linked
+files. It never repairs live ACLs automatically. PID/creation-time identity does
+not establish a visible terminal pane or focus, so native observations cannot
+automatically acknowledge or suppress events. The private exact-event
+acknowledgement revalidates the thread, event and expiry. Windows recording is
+marker-gated, stores no excerpt and does not invoke previous notify commands;
+the application's existing notification owner remains authoritative. Hook
+installation/trust, real delivery and remote-session continuity require separate
+activation acceptance.
+
 Config edits of toast and vibration fields use the existing Store, comment-preserving
 TOML edits, bounded regular-file reads, stale guards and retained undo. They
 preserve unrelated event, focus and hook policy. Discovery and previews neither
@@ -645,6 +682,8 @@ retain confirmation. Policies are trusted executable argv sequences, with no
 implicit shell. Read/preview/export never execute hooks. Direct-target skips
 are not dependency holds. Formatting cannot infer success from output text.
 
+Termux automatic APT upgrades let `pkg --check-mirror` select from the user's configured mirrors and refresh indexes as part of the native upgrade; pkg owns any resulting repository-file changes and its mirror-selection opt-out remains effective. A conflicting bulk backend is refused before invoking pkg. The default `--fix-missing` may leave unavailable archives held back, with native status and verified version changes remaining authoritative. These native package/mirror effects have no Dots filesystem rollback. Named upgrades and replacement recipes retain their prior behavior; see [upgrade scope](Packages#upgrade-and-scope).
+
 Compact uninstall output shows manager, scope and targets before the existing
 removal confirmation; installed-only guards and native prompts remain active.
 Installed/Removed summaries list requested targets only after all transaction
@@ -674,6 +713,8 @@ without automatically changing script approvals or terminating quiet transaction
 logging environment/CLI overrides remain effective; raw/redirected execution
 keeps the caller's logging environment.
 
+Automatic unnamed global npm upgrades query native candidate versions before installing ordinary targets, preserving already-current installed files. Read-only queries also run for dry-run and may refresh native metadata caches; query failures prevent default installation. Explicit targets, project operations and custom recipes retain their semantics. See [scope and recipe boundaries](Packages#upgrade-and-scope).
+
 Compact global npm install/upgrade can offer separate default-no script approval
 after a successful native transaction reports blocked scripts. Only validated
 package/version identities are candidates; installed metadata is checked before
@@ -691,6 +732,7 @@ state. It only suppresses repeated review for an unchanged installed tree; it ne
 authorizes execution. Missing or stale receipts, version/reinstall drift and missing
 build artifacts require review again. Receipt failures cannot turn a failed script
 into success. Receipt storage does not modify npm allow policies.
+New receipts are finalized after the successful review/rebuild batch, with reviewed metadata rechecked and final nested build outputs fingerprinted. Declined targets never qualify; failed or interrupted batches save no new receipts. Metadata, fingerprint or storage failures leave the affected run without new evidence and emit a warning. Existing receipts are not migrated or refreshed merely because a package is present.
 
 Automatic Termux pip upgrades restrict native resolution to wheels; unsupported
 newer source builds can leave a compatible installed version unchanged. Explicit
@@ -754,11 +796,21 @@ Configuration key migration (`config migrate --keys`) is explicit and preview-fi
 
 Bootstrap prepares reviewed prerequisites and leaves managed configuration unpublished on preparation failure. External package effects remain. Acquisition cannot replace an occupied destination. Windows Developer Mode is a separate explicit offer; there is no silent copying or elevation.
 
+Native installer and bootstrap Python discovery disable manager auto-installation
+and remove both legacy launcher acquisition variables only for the probe,
+restoring the caller's environment afterward. A discovery query cannot serve as
+approval to acquire a runtime; see [bootstrap prerequisites](Installation#fresh-machine-bootstrap).
+
 Preference layout migration/import preflights the complete destination set and guards source manifests/preferences alongside target files. Source appearance wins only inside the portable import allowlist; structural and native application files are excluded. Stale inputs refuse saving, failed writes roll back and successful saves retain ordinary file-transaction undo. These operations never publish themes or reload applications.
 
 ## Tmux widget refresh
 
 The documented tmux widgets may schedule bounded disposable-cache workers during status rendering. Cache snapshots use private atomic files and nonblocking locks. This is separate from managed installation transactions. The explicitly enabled Termux clock worker may call `termux-geo --json` while a client is attached; the helper owns Android acquisition, address-service limits and its private cache. Widget records do not copy coordinates or provider diagnostics. Ordinary weather cache-only/help/preview paths retain their read-only boundaries. Git workers disable optional locks and prompts and never fetch. Tests use owned roots, mocked providers and private tmux sockets. See [widget behavior](Tmux#retained-widget-readings).
+
+
+## Optional tmux quota provider
+
+The Codex quota widget launches only the installed `aistat usage codex` executable, in a bounded detached worker while the visible window contains foreground Codex. It never installs the tool, switches accounts or parses credentials. aistat owns its existing account store, usage cache and any OAuth refresh/write-back it performs; those external provider operations are outside Dots managed-file transactions. Dots reads authentication-file metadata solely for cache invalidation and stores sanitized quota data in private disposable snapshots. Provider stdout is size-limited and parsed as data; stderr, emails, tokens and raw response bodies are not retained or shown. Tests replace the provider and own all home/config/cache/state paths. Config reads, help, completion and publication never fetch usage.
 
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/safety.md) · [Home](Home)
