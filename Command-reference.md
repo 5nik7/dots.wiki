@@ -169,6 +169,35 @@ List palette extraction modes
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
 
+## dots anodize patina
+
+Recolor an image with a theme or an extracted palette
+
+`dots anodize patina IMAGE [OPTIONS]`
+
+- `--interactive`: Guide inputs and preview choices
+- `--json`: Emit versioned JSON
+- `--mode`: Temporary theme variant or reference extraction mode
+- `--light`: Generate light colors
+- `--dark`: Generate dark colors
+- `--theme`: Use the rendered colors of a Dots theme
+- `--palette-image`: Extract the palette from a reference image
+- `--output`: New image destination (extension selects the encoder)
+- `--format`: Output type for automatic or extensionless paths
+- `--quality`: JPEG, WebP or AVIF quality from 1 to 100
+- `--lossless`: Encode lossless WebP
+- `--compare`: Compare all styles on one labeled sheet
+- `--compare-modes`: Compare all palette modes on one labeled sheet
+- `--style`: Wallpaper treatment (default alloy)
+- `--harmony`: Missing-hue rule for alloy, harmonize or natural
+- `--strength`: Effect strength from 0 to 100
+- `--stops`: Ordered comma-separated palette names for gradient or duotone
+- `--dry-run`: Preview without saving
+- `--yes`: Save without prompting
+- `--logo`: Logo renderer (default: text)
+- `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`file`): Input file
+
 ## dots anodize preview
 
 Preview colors or app configuration
@@ -1439,8 +1468,9 @@ dots debug demo all --static
 
 Send a test Codex toast and configured Termux vibration
 
-`dots debug alert [--json]`
+`dots debug alert [--type regular|finished] [--json]`
 
+- `--type`: Alert settings to test (default regular)
 - `--json`: Print versioned API results; still sends the test alert
 
 ```sh
@@ -2870,6 +2900,35 @@ dots menu tmux sessions
 ```sh
 dots menu tmux sessions --json
 ```
+
+## dots patina
+
+Recolor an image with a theme or an extracted palette
+
+`dots patina IMAGE [OPTIONS]`
+
+- `--interactive`: Guide inputs and preview choices
+- `--json`: Emit versioned JSON
+- `--mode`: Temporary theme variant or reference extraction mode
+- `--light`: Generate light colors
+- `--dark`: Generate dark colors
+- `--theme`: Use the rendered colors of a Dots theme
+- `--palette-image`: Extract the palette from a reference image
+- `--output`: New image destination (extension selects the encoder)
+- `--format`: Output type for automatic or extensionless paths
+- `--quality`: JPEG, WebP or AVIF quality from 1 to 100
+- `--lossless`: Encode lossless WebP
+- `--compare`: Compare all styles on one labeled sheet
+- `--compare-modes`: Compare all palette modes on one labeled sheet
+- `--style`: Wallpaper treatment (default alloy)
+- `--harmony`: Missing-hue rule for alloy, harmonize or natural
+- `--strength`: Effect strength from 0 to 100
+- `--stops`: Ordered comma-separated palette names for gradient or duotone
+- `--dry-run`: Preview without saving
+- `--yes`: Save without prompting
+- `--logo`: Logo renderer (default: text)
+- `--logo-layout`: Logo layout; base selects LOGO1
+- Argument 1 (`file`): Input file
 
 ## dots pkgs
 
