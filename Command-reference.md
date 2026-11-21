@@ -120,6 +120,7 @@ Inspect an image palette
 `dots anodize extract IMAGE [OPTIONS]`
 
 - `--interactive`: Guide inputs and preview choices
+- `--all-modes`: Browse all extraction modes and review a palette
 - `--json`: Emit versioned JSON
 - `--mode`: Extraction mode
 - `--light`: Generate light colors
@@ -180,6 +181,8 @@ Recolor an image with a theme or an extracted palette
 - `--mode`: Temporary theme variant or reference extraction mode
 - `--light`: Generate light colors
 - `--dark`: Generate dark colors
+- `--all-themes`: Browse recolorings across available themes
+- `--all-styles`: Browse compatible styles for one palette or all themes
 - `--theme`: Use the rendered colors of a Dots theme
 - `--palette-image`: Extract the palette from a reference image
 - `--output`: New image destination (extension selects the encoder)
@@ -2912,6 +2915,8 @@ Recolor an image with a theme or an extracted palette
 - `--mode`: Temporary theme variant or reference extraction mode
 - `--light`: Generate light colors
 - `--dark`: Generate dark colors
+- `--all-themes`: Browse recolorings across available themes
+- `--all-styles`: Browse compatible styles for one palette or all themes
 - `--theme`: Use the rendered colors of a Dots theme
 - `--palette-image`: Extract the palette from a reference image
 - `--output`: New image destination (extension selects the encoder)
