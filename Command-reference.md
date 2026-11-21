@@ -181,11 +181,11 @@ Recolor an image with a theme or an extracted palette
 - `--mode`: Temporary theme variant or reference extraction mode
 - `--light`: Generate light colors
 - `--dark`: Generate dark colors
-- `--all-themes`: Browse recolorings across available themes
-- `--all-styles`: Browse compatible styles for one palette or all themes
+- `--all-themes`: Browse themes, or add --yes to save images for every theme
+- `--all-styles`: Include every compatible style
 - `--theme`: Use the rendered colors of a Dots theme
 - `--palette-image`: Extract the palette from a reference image
-- `--output`: New image destination (extension selects the encoder)
+- `--output`: Image destination, relative to each theme background folder in a batch (extension selects the encoder)
 - `--format`: Output type for automatic or extensionless paths
 - `--quality`: JPEG, WebP or AVIF quality from 1 to 100
 - `--lossless`: Encode lossless WebP
@@ -196,7 +196,7 @@ Recolor an image with a theme or an extracted palette
 - `--strength`: Effect strength from 0 to 100
 - `--stops`: Ordered comma-separated palette names for gradient or duotone
 - `--dry-run`: Preview without saving
-- `--yes`: Save without prompting
+- `--yes`: Save the image, or confirm one batch with --all-themes
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
 - Argument 1 (`file`): Input file
@@ -1644,14 +1644,16 @@ Register repository sources or import configurations and link them
 `dots files add [PATH... | --scan] [OPTIONS]`
 
 - `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
-- `--pick`: Select interactively; combine with --dry-run to preview
+- `--pick`: Choose from scan results grouped by action, as with bare add
 - `--json`: Emit versioned JSON
 - `--dry-run`: Preview without changes
 - `--yes`: Apply the displayed plan without prompting
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
 - `--scan`: Add ready repository sources and registered configurations
-- `--target`: Destination for one explicit repository source
+- `--global`, `-g`: Store new imports in the shared checkout instead of the active profile
+- `--source`, `-s`: Storage path for one unmanaged input
+- `--target`, `-t`: Destination for one explicit repository source
 - `--directory-link`: Own and link entire directories
 - `--repo`: Owning repository
 - Argument * (`file`): Repository source or configuration path
@@ -1748,12 +1750,12 @@ Create or edit source and destination mappings with optional live apply
 - `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
 - `--pick`: Select interactively; combine with --dry-run to preview
 - `--new`: Create an explicit new catalog mapping
-- `--repo`: Owning repository for a new mapping
+- `--repo`: Owner for a relative source path
 - `--id`: Local ID for a new mapping or checkout-wide rename
-- `--source`: Source relative to the owning repository
+- `--source`: Rooted source template, absolute path or owner-relative path
 - `--target`: Portable target template or supported destination path
 - `--app`: Application for a new mapping
-- `--category`: Category for a new mapping
+- `--category`: Set the mapping's category in the selected profile
 - `--strategy`: Source strategy; live copy is unsupported
 - `--platform`: Edit this platform's base profile (default: active profile)
 - `--platforms`: Resource eligibility in the core registry
@@ -1764,6 +1766,32 @@ Create or edit source and destination mappings with optional live apply
 - `--backup`: Approve occupied replacements during live apply
 - `--no-backup`: Refuse occupied replacements; retain required recovery data
 - Argument 1 (`file-resource`): Qualified resource ID
+
+## dots files fd
+
+Alias for files find
+
+`dots files fd [PATH...] [--path DIR]... [OPTIONS]`
+
+- `--path`: Recursively inspect this directory; repeat for additional roots
+- `--verbose`, `-v`: Show operation details
+- `--json`: Print discovered links or an explicitly applied result as JSON
+- `--dry-run`: Show missing mappings without adding them
+- `--yes`: Register eligible links without prompting
+- Argument * (`file`): Directory or link to inspect
+
+## dots files find
+
+Find existing links into Dots and offer to register missing mappings
+
+`dots files find [PATH...] [--path DIR]... [OPTIONS]`
+
+- `--path`: Recursively inspect this directory; repeat for additional roots
+- `--verbose`, `-v`: Show operation details
+- `--json`: Print discovered links or an explicitly applied result as JSON
+- `--dry-run`: Show missing mappings without adding them
+- `--yes`: Register eligible links without prompting
+- Argument * (`file`): Directory or link to inspect
 
 ## dots files history
 
@@ -1801,25 +1829,31 @@ Install platform configurations with retained backups
 
 ## dots files link
 
-Link catalogued configuration sources
+Link a managed source to a target or link catalogued resources
 
-`dots files link [RESOURCE...] [OPTIONS]`
+`dots files link [RESOURCE... | [-s] SOURCE [-t] TARGET] [OPTIONS]`
 
 - `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
+- `--source`, `-s`: Managed source path for a new link
+- `--target`, `-t`: Exact destination path for a new link
 - `--pick`: Select interactively; combine with --dry-run to preview
 - `--json`: Emit versioned JSON
 - `--dry-run`: Preview without changes
 - `--yes`: Apply the displayed plan without prompting
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
-- Argument * (`file-resource`): Qualified resource ID
+- Argument * (`file-resource-or-path`): Qualified resource ID or source and target paths
 
 ## dots files list
 
 List tracked files and their status
 
-`dots files list [OPTIONS]`
+`dots files list [--short | --default | --verbose | --view VIEW] [OPTIONS]`
 
+- `--short`, `-s`: Show a compact file list
+- `--default`: Show the standard file summary
+- `--verbose`, `-v`: Show detailed file mappings
+- `--view`: Select the human output view
 - `--json`: Emit versioned JSON
 - `--all-platforms`: Include inactive platforms
 - `--repo`: Repository ID
@@ -1828,6 +1862,23 @@ List tracked files and their status
 - `--status`: Filter by observed status
 - `--platform`: Observe a platform
 - `--sort`: Sort by id, app, repository, source or status
+
+## dots files ln
+
+Alias for files link
+
+`dots files ln [RESOURCE... | [-s] SOURCE [-t] TARGET] [OPTIONS]`
+
+- `--verbose`, `-v`: Show actions, backups and unchanged/skipped reasons
+- `--source`, `-s`: Managed source path for a new link
+- `--target`, `-t`: Exact destination path for a new link
+- `--pick`: Select interactively; combine with --dry-run to preview
+- `--json`: Emit versioned JSON
+- `--dry-run`: Preview without changes
+- `--yes`: Apply the displayed plan without prompting
+- `--backup`: Retain verified backups
+- `--no-backup`: Disable optional retained backups
+- Argument * (`file-resource-or-path`): Qualified resource ID or source and target paths
 
 ## dots files locate
 
@@ -1852,6 +1903,25 @@ List registered user configuration search locations
 
 - `--json`: Emit versioned JSON
 
+## dots files ls
+
+Alias for files list
+
+`dots files ls [--short | --default | --verbose | --view VIEW] [OPTIONS]`
+
+- `--short`, `-s`: Show a compact file list
+- `--default`: Show the standard file summary
+- `--verbose`, `-v`: Show detailed file mappings
+- `--view`: Select the human output view
+- `--json`: Emit versioned JSON
+- `--all-platforms`: Include inactive platforms
+- `--repo`: Repository ID
+- `--app`: Filter by application
+- `--category`: Filter by category
+- `--status`: Filter by observed status
+- `--platform`: Observe a platform
+- `--sort`: Sort by id, app, repository, source or status
+
 ## dots files migrate apps
 
 Preview or migrate legacy applications into Dots plugins with retained backups
@@ -1862,6 +1932,21 @@ Preview or migrate legacy applications into Dots plugins with retained backups
 - `--dry-run`: Preview without writes or network access
 - `--yes`: Approve the plan without prompting
 - `--json`: Emit versioned JSON
+
+## dots files prune
+
+Preview and remove stale file mappings from the active profile
+
+`dots files prune [OPTIONS]`
+
+- `--interactive`, `-i`: Choose individual changes in a terminal
+- `--yes`: Apply all eligible changes without prompting
+- `--dry-run`: Preview changes without applying them (default)
+- `--json`: Print the preview or applied result as JSON
+- `--verbose`, `-v`: Show detailed file actions and reasons
+- `--repo`: Filter by repository ID
+- `--app`: Filter by application
+- `--category`: Filter by category
 
 ## dots files recover
 
@@ -1876,9 +1961,24 @@ Recover an interrupted file transaction
 - `--backup`: Retain verified backups
 - `--no-backup`: Disable optional retained backups
 
+## dots files relink
+
+Preview and restore eligible links declared by the active profile
+
+`dots files relink [OPTIONS]`
+
+- `--interactive`, `-i`: Choose individual changes in a terminal
+- `--yes`: Apply all eligible changes without prompting
+- `--dry-run`: Preview changes without applying them (default)
+- `--json`: Print the preview or applied result as JSON
+- `--verbose`, `-v`: Show detailed file actions and reasons
+- `--repo`: Filter by repository ID
+- `--app`: Filter by application
+- `--category`: Filter by category
+
 ## dots files remove
 
-Stop managing configurations and retain local copies
+Remove selected mappings and preserve usable local configurations
 
 `dots files remove [RESOURCE...] [OPTIONS]`
 
@@ -1970,6 +2070,21 @@ Disable resources and unlink matching targets while keeping sources
 - `--no-backup`: Refuse occupied replacements; retain required recovery data
 - Argument * (`file-resource`): Qualified resource ID
 
+## dots files sync
+
+Preview and apply both relink and prune for the active profile
+
+`dots files sync [OPTIONS]`
+
+- `--interactive`, `-i`: Choose individual changes in a terminal
+- `--yes`: Apply all eligible changes without prompting
+- `--dry-run`: Preview changes without applying them (default)
+- `--json`: Print the preview or applied result as JSON
+- `--verbose`, `-v`: Show detailed file actions and reasons
+- `--repo`: Filter by repository ID
+- `--app`: Filter by application
+- `--category`: Filter by category
+
 ## dots files target
 
 Print a file destination path
@@ -1989,7 +2104,7 @@ Record file ownership and destination metadata
 
 - `--json`: Emit versioned JSON
 - `--all-platforms`: Include inactive platforms
-- `--repo`: Repository ID
+- `--repo`: Owner for an owner-relative source (inferred for rooted paths)
 - `--id`: Stable resource ID
 - `--app`: Application
 - `--category`: Category
@@ -2915,11 +3030,11 @@ Recolor an image with a theme or an extracted palette
 - `--mode`: Temporary theme variant or reference extraction mode
 - `--light`: Generate light colors
 - `--dark`: Generate dark colors
-- `--all-themes`: Browse recolorings across available themes
-- `--all-styles`: Browse compatible styles for one palette or all themes
+- `--all-themes`: Browse themes, or add --yes to save images for every theme
+- `--all-styles`: Include every compatible style
 - `--theme`: Use the rendered colors of a Dots theme
 - `--palette-image`: Extract the palette from a reference image
-- `--output`: New image destination (extension selects the encoder)
+- `--output`: Image destination, relative to each theme background folder in a batch (extension selects the encoder)
 - `--format`: Output type for automatic or extensionless paths
 - `--quality`: JPEG, WebP or AVIF quality from 1 to 100
 - `--lossless`: Encode lossless WebP
@@ -2930,7 +3045,7 @@ Recolor an image with a theme or an extracted palette
 - `--strength`: Effect strength from 0 to 100
 - `--stops`: Ordered comma-separated palette names for gradient or duotone
 - `--dry-run`: Preview without saving
-- `--yes`: Save without prompting
+- `--yes`: Save the image, or confirm one batch with --all-themes
 - `--logo`: Logo renderer (default: text)
 - `--logo-layout`: Logo layout; base selects LOGO1
 - Argument 1 (`file`): Input file
