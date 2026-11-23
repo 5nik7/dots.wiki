@@ -3814,7 +3814,7 @@ Readable package details
 
 ## dots pkgs install
 
-Install exact names or open a picker
+Install by name or browse packages with installed entries hidden by default
 
 `dots pkgs install [OPTIONS] [ARGUMENTS]`
 
