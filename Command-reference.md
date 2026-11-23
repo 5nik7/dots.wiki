@@ -1814,7 +1814,7 @@ Install platform configurations with retained backups
 - `--offline`: Refuse network preparation; use available inputs
 - `--json`: Emit versioned JSON
 - `--update`: Fast-forward clean sources before setup
-- `--with-source`: Select a bundled platform source or initialize nvim
+- `--with-source`: Select a bundled platform source or initialize a public submodule
 - `--packages`: Restore a package manifest before configuration
 - `--interactive`: Open the setup wizard
 - `--non-interactive`: Skip the wizard; writes require --yes
@@ -2630,8 +2630,27 @@ List saved and cataloged versions
 
 Inspect, publish and synchronize Git repositories recursively
 
-`dots git [SUBCOMMAND]`
+`dots git [SUBCOMMAND] [OPTIONS]`
 
+- `--directory`, `-C`: Select the target directory
+- `--status`, `-s`: Show recursive status
+- `--sync`: Synchronize the repository tree
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+- `--outermost`: Start at the outermost verified parent
 
 ## dots git info
 
@@ -2646,6 +2665,411 @@ Show repository identity, tracking and submodule counts
 - `--view`: Select the human output view
 - `--short`, `-s`: Use compact human output
 - `--verbose`, `-v`: Show metadata and action details without patches
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git it
+
+Run standalone git-it in the current working directory
+
+`dots git it [COMMAND] [OPTIONS]`
+
+- `--directory`, `-C`: Select the working directory
+- `--config`: Read a git-it configuration file
+- `--no-config`: Ignore git-it configuration
+- `--color`: Select the color policy
+- `--no-color`: Disable color
+- `--verbose`, `-v`: Show additional repository details
+- `--no-progress`: Disable progress indicators
+- `--json`: Print structured output
+- `--help`, `-h`: Show help
+- `--version`, `-V`: Show the version
+- `--completion`: Print standalone shell completion
+- `--status`, `-s`: Show recursive local status
+- `--sync`: Synchronize repositories
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+
+## dots git it info
+
+Inspect repository and remote metadata
+
+`dots git it info [OPTIONS]`
+
+- `--directory`, `-C`: Select the working directory
+- `--config`: Read a git-it configuration file
+- `--no-config`: Ignore git-it configuration
+- `--color`: Select the color policy
+- `--no-color`: Disable color
+- `--verbose`, `-v`: Show additional repository details
+- `--no-progress`: Disable progress indicators
+- `--json`: Print structured output
+- `--help`, `-h`: Show help
+- `--version`, `-V`: Show the version
+- `--completion`: Print standalone shell completion
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+- `--no-wiki`: Exclude the associated wiki
+- `--view`: Select the human output view
+- `--short`, `-s`: Show compact output
+
+## dots git it path
+
+Show the worktree path and verified ancestry
+
+`dots git it path [OPTIONS]`
+
+- `--directory`, `-C`: Select the working directory
+- `--config`: Read a git-it configuration file
+- `--no-config`: Ignore git-it configuration
+- `--color`: Select the color policy
+- `--no-color`: Disable color
+- `--verbose`, `-v`: Show additional repository details
+- `--no-progress`: Disable progress indicators
+- `--json`: Print structured output
+- `--help`, `-h`: Show help
+- `--version`, `-V`: Show the version
+- `--completion`: Print standalone shell completion
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+
+## dots git it publish
+
+Preview and publish selected Git changes
+
+`dots git it publish [OPTIONS]`
+
+- `--directory`, `-C`: Select the working directory
+- `--config`: Read a git-it configuration file
+- `--no-config`: Ignore git-it configuration
+- `--color`: Select the color policy
+- `--no-color`: Disable color
+- `--verbose`, `-v`: Show additional repository details
+- `--no-progress`: Disable progress indicators
+- `--json`: Print structured output
+- `--help`, `-h`: Show help
+- `--version`, `-V`: Show the version
+- `--completion`: Print standalone shell completion
+- `--outermost`: Start at the outermost verified parent
+- `--dry-run`: Preview with local information
+- `--all`: Select tracked and untracked changes
+- `--message`, `-m`: Set the commit message
+- `--yes`: Accept the publication preview
+- `--no-wiki`: Exclude the associated wiki
+- `--view`: Select the human output view
+- `--short`, `-s`: Show compact output
+
+## dots git it status
+
+Show recursive local worktree and cached tracking status
+
+`dots git it status [OPTIONS]`
+
+- `--directory`, `-C`: Select the working directory
+- `--config`: Read a git-it configuration file
+- `--no-config`: Ignore git-it configuration
+- `--color`: Select the color policy
+- `--no-color`: Disable color
+- `--verbose`, `-v`: Show additional repository details
+- `--no-progress`: Disable progress indicators
+- `--json`: Print structured output
+- `--help`, `-h`: Show help
+- `--version`, `-V`: Show the version
+- `--completion`: Print standalone shell completion
+- `--outermost`: Start at the outermost verified parent
+- `--view`: Select the status view
+- `--short`: Use compact status
+- `--full-paths`: Show absolute status paths
+- `--no-wiki`: Exclude the associated wiki
+
+## dots git it submodule
+
+Navigate a registered submodule by name
+
+`dots git it submodule NAME [info|status|publish|submodules|submodule CHILD] [OPTIONS]`
+
+- `--directory`, `-C`: Initial repository directory
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+```sh
+dots git submodule nvim info
+```
+
+```sh
+dots git submodule 5ui7e status
+```
+
+## dots git it submodules
+
+Inspect the registered submodule tree
+
+`dots git it submodules [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--details`: Show remote, owner and commit details
+- `--depth`: Maximum submodule levels (positive integer)
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git it submodules info
+
+Show repository info for registered descendants
+
+`dots git it submodules info [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--depth`: Maximum submodule levels (positive integer)
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git it submodules publish
+
+Preview and publish selected submodule subtrees
+
+`dots git it submodules publish PATH|--all-submodules [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--all-submodules`: Select every direct child subtree, excluding the outer repository
+- `--dry-run`: Local preview without changes or network
+- `--all`: Include unstaged ordinary files
+- `--yes`: Accept the publication preview
+- `--message`, `-m`: Commit message
+- `--config`: Owner configuration file
+- `--no-config`: Ignore owner configuration
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+- Argument 1 (`git-submodule`): Registered submodule path relative to the selected repository
+
+## dots git it submodules status
+
+Inspect changes in registered submodule subtrees
+
+`dots git it submodules status [PATH] [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--dirty`: Show local changes, pointer differences and blockers
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+- Argument 1 (`git-submodule`): Registered submodule path relative to the selected repository
+
+## dots git it sync
+
+Fast-forward the repository and synchronize submodules
+
+`dots git it sync [OPTIONS]`
+
+- `--directory`, `-C`: Select the working directory
+- `--config`: Read a git-it configuration file
+- `--no-config`: Ignore git-it configuration
+- `--color`: Select the color policy
+- `--no-color`: Disable color
+- `--verbose`, `-v`: Show additional repository details
+- `--no-progress`: Disable progress indicators
+- `--json`: Print structured output
+- `--help`, `-h`: Show help
+- `--version`, `-V`: Show the version
+- `--completion`: Print standalone shell completion
+- `--outermost`: Start at the outermost verified parent
+- `--dry-run`: Preview with local information
+- `--remote`: Advance configured submodule branches
+- `--init`: Initialize missing registered submodules
+- `--no-wiki`: Exclude the associated wiki
+- `--view`: Select the human output view
+- `--short`, `-s`: Show compact output
+
+## dots git it wiki
+
+Inspect the wiki Git repository
+
+`dots git it wiki [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git it wiki info
+
+Inspect only the wiki repository
+
+`dots git it wiki info [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git it wiki publish
+
+Publish only the wiki repository
+
+`dots git it wiki publish [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--dry-run`: Local preview without changes or network
+- `--all`: Include unstaged ordinary files
+- `--yes`: Accept the publication preview
+- `--message`, `-m`: Commit message
+- `--config`: Owner configuration file
+- `--no-config`: Ignore owner configuration
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git it wiki status
+
+Show status for only the wiki repository
+
+`dots git it wiki status [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git it wiki sync
+
+Synchronize only the wiki repository
+
+`dots git it wiki sync [OPTIONS]`
+
+- `--directory`, `-C`: Repository or subtree directory
+- `--json`: Emit versioned JSON
+- `--full-paths`: Show absolute human paths
+- `--view`: Select the human output view
+- `--short`, `-s`: Use compact human output
+- `--verbose`, `-v`: Show metadata and action details without patches
+- `--dry-run`: Local preview without changes or network
+- `--remote`: Advance to configured submodule branches
+- `--init`: Permit initializing missing submodules
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+
+## dots git path
+
+Show the repository root and verified submodule ancestry
+
+`dots git path [OPTIONS]`
+
+- `--directory`, `-C`: Select the target directory
+- `--json`: Print path and remote metadata
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots git publish
 
@@ -2667,6 +3091,10 @@ Preview and publish children before parents
 - `--message`, `-m`: Commit message
 - `--config`: Owner configuration file
 - `--no-config`: Ignore owner configuration
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+- `--outermost`: Start at the outermost verified parent
 
 ## dots git status
 
@@ -2681,6 +3109,10 @@ Inspect repository and submodule changes
 - `--view`: Select the human output view
 - `--short`, `-s`: Use compact human output
 - `--verbose`, `-v`: Show metadata and action details without patches
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+- `--outermost`: Start at the outermost verified parent
 
 ## dots git submodule
 
@@ -2689,6 +3121,9 @@ Navigate a registered submodule by name
 `dots git submodule NAME [info|status|publish|submodules|submodule CHILD] [OPTIONS]`
 
 - `--directory`, `-C`: Initial repository directory
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ```sh
 dots git submodule nvim info
@@ -2712,6 +3147,9 @@ Inspect the registered submodule tree
 - `--verbose`, `-v`: Show metadata and action details without patches
 - `--details`: Show remote, owner and commit details
 - `--depth`: Maximum submodule levels (positive integer)
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots git submodules info
 
@@ -2726,6 +3164,9 @@ Show repository info for registered descendants
 - `--short`, `-s`: Use compact human output
 - `--verbose`, `-v`: Show metadata and action details without patches
 - `--depth`: Maximum submodule levels (positive integer)
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots git submodules publish
 
@@ -2746,6 +3187,9 @@ Preview and publish selected submodule subtrees
 - `--message`, `-m`: Commit message
 - `--config`: Owner configuration file
 - `--no-config`: Ignore owner configuration
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 - Argument 1 (`git-submodule`): Registered submodule path relative to the selected repository
 
 ## dots git submodules status
@@ -2761,6 +3205,9 @@ Inspect changes in registered submodule subtrees
 - `--short`, `-s`: Use compact human output
 - `--verbose`, `-v`: Show metadata and action details without patches
 - `--dirty`: Show local changes, pointer differences and blockers
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 - Argument 1 (`git-submodule`): Registered submodule path relative to the selected repository
 
 ## dots git sync
@@ -2779,6 +3226,10 @@ Synchronize parents and pinned submodules
 - `--dry-run`: Local preview without changes or network
 - `--remote`: Advance to configured submodule branches
 - `--init`: Permit initializing missing submodules
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
+- `--outermost`: Start at the outermost verified parent
 
 ## dots git wiki
 
@@ -2792,6 +3243,9 @@ Inspect the wiki Git repository
 - `--view`: Select the human output view
 - `--short`, `-s`: Use compact human output
 - `--verbose`, `-v`: Show metadata and action details without patches
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots git wiki info
 
@@ -2805,6 +3259,21 @@ Inspect only the wiki repository
 - `--view`: Select the human output view
 - `--short`, `-s`: Use compact human output
 - `--verbose`, `-v`: Show metadata and action details without patches
+- `--remote`: Select the inspection remote
+- `--icon`, `-i`: Print the host icon
+- `--owner`, `-o`: Print the owner or namespace
+- `--host`, `-H`: Print the host
+- `--repo`, `-r`: Print the repository name
+- `--protocol`, `-p`: Print the remote protocol
+- `--url`, `-R`: Print the sanitized fetch URL
+- `--https`: Print the selected remote as HTTPS
+- `--get`: Print one field
+- `--format`, `-f`: Render a field format
+- `--list-fields`: List fields
+- `--no-newline`, `-n`: Suppress the final newline
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots git wiki publish
 
@@ -2824,6 +3293,9 @@ Publish only the wiki repository
 - `--message`, `-m`: Commit message
 - `--config`: Owner configuration file
 - `--no-config`: Ignore owner configuration
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots git wiki status
 
@@ -2837,6 +3309,9 @@ Show status for only the wiki repository
 - `--view`: Select the human output view
 - `--short`, `-s`: Use compact human output
 - `--verbose`, `-v`: Show metadata and action details without patches
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots git wiki sync
 
@@ -2853,6 +3328,9 @@ Synchronize only the wiki repository
 - `--dry-run`: Local preview without changes or network
 - `--remote`: Advance to configured submodule branches
 - `--init`: Permit initializing missing submodules
+- `--color`: Select terminal colors
+- `--no-color`: Disable terminal colors
+- `--no-progress`: Disable terminal progress
 
 ## dots keys
 
@@ -4698,7 +5176,7 @@ Print native shell initialization or explicitly set up files
 - `--yes`: Approve setup without prompting
 - `--json`: Emit setup JSON
 - `--update`: Update clean sources before setup
-- `--with-source`: Select a bundled platform source or initialize nvim
+- `--with-source`: Select a bundled platform source or initialize a public submodule
 - `--packages`: Restore a package manifest during explicit setup
 - `--interactive`: Open the setup wizard
 - `--non-interactive`: Skip the wizard; writes require --yes
