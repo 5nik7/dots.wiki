@@ -1376,15 +1376,15 @@ List categorized configuration and value sources
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
-- Argument * (`choice:all,icons,colors,formatting,apps,files,profile,settings,environment`): Categories to list together; omit for all
+- Argument * (`choice:all,icons,colors,formatting,apps,files,profile,settings,environment,env`): Categories to list together; omit for all
 
 ## dots config migrate
 
 Preview or migrate legacy Dots configuration into a profile
 
-`dots config migrate [OPTIONS]`
+`dots config migrate [--layout [unified]] [OPTIONS]`
 
-- `--layout`: Separate profile preferences into config.json, colors.toml and icons.toml
+- `--layout`: Separate legacy preferences or use unified to consolidate them in config.json
 - `--keys`: Migrate legacy configuration key names
 - `--all-profiles`: Migrate all declared profiles and shared defaults
 - `--profile`: Select a profile without activating it
@@ -5167,7 +5167,7 @@ Show global or command help
 
 Print native shell initialization or explicitly set up files
 
-`dots init [bash|zsh|fish|powershell|nu|xonsh] | --bootstrap bash|zsh|powershell | --setup [OPTIONS]`
+`dots init [bash|zsh|fish|powershell|nu|xonsh] | --bootstrap bash|zsh|fish|powershell|nu|xonsh | --setup [OPTIONS]`
 
 - `--verbose`, `-v`: Show setup actions and backups
 - `--bootstrap`: Print standalone missing-checkout startup bootstrap

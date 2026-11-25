@@ -64,7 +64,7 @@ The existing [Zsh configuration](https://github.com/5nik7/dots/blob/main/shells/
 
 Startup automatically repairs completion dumps containing unquoted names such as `_uu-[`, preventing the resulting startup and Tab-completion errors.
 
-[Deja](https://github.com/5nik7/dots/blob/main/shells/zsh/README.md#deja-suggestions) is the default suggestion engine. On Linux/WSL x86-64 and ARM64, Zinit automatically installs a missing executable from upstream releases and reuses it in later shells. Open a fresh shell to activate it, or use `DOTS_ZSH_SUGGESTIONS=autosuggestions zsh` for optional `zsh-autosuggestions`. An unavailable or unusable Deja executable falls back to autosuggestions; the two engines never load together through this selector. Tab stays with FZF-tab. History import is manual, and Deja keeps its own plaintext local database and background daemon.
+[Deja](https://github.com/5nik7/dots/blob/main/shells/zsh/README.md#deja-suggestions) is the default suggestion engine. On Linux/WSL x86-64 and ARM64, the first accepted interactive command can queue a missing upstream executable. Zinit reuses its cached release at subsequent starts. Open a fresh shell to activate it, or use `DOTS_ZSH_SUGGESTIONS=autosuggestions zsh` for optional `zsh-autosuggestions`. An unavailable or unusable Deja executable falls back to autosuggestions; the two engines never load together through this selector. Tab stays with FZF-tab. History import is manual, and Deja keeps its own plaintext local database and background daemon.
 
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/shared-shells.md) · [Home](Home)
