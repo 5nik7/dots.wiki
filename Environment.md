@@ -66,6 +66,8 @@ may still require a new shell.
 
 ## Completion appearance
 
+The PowerShell **Tab** and **Alt+F** picker uses the configured command, option, value, candidate, separator and description styles. File and directory matches read the active `LS_COLORS`. Typing filters on candidate names while descriptions remain visible. Open a fresh PowerShell session to pick up changed completion style settings. [PowerShell profile](Shell-startup#powershell-profile)
+
 Repository Zsh startup colors Dots completion labels by type: commands, options
 and values. Descriptions and separators have separate styles; unknown types use
 neutral text. File candidates retain `LS_COLORS`. FZF-tab keeps these colors on
@@ -261,7 +263,7 @@ The shared application environment defaults `LESS` to `--mouse`, enabling mouse 
 
 The managed `dots:less` resource links [config/less/lesskey](https://github.com/5nik7/dots/blob/main/config/less/lesskey) to `${XDG_CONFIG_HOME:-$HOME/.config}/lesskey` on Termux/Linux/WSL and `${HOME}/_lesskey` on native Windows. Install this resource with `dots files link dots:less` (or `dots.ps1 files link dots:less`). It belongs to the file catalog, outside generated theme snapshots. Less 702+ reads it whenever a reader opens, so mouse support also works with stale tmux environments or launchers that do not initialize Dots. No shell or tmux restart is needed after linking; reopen the reader.
 
-The lesskey file retains inherited `LESS` text, terminates a possible prompt string with less's `$` option delimiter, then sets `--emouse=vmove,click`. This explicit setting avoids the less 702+ behavior where repeated `--mouse` options toggle mouse reporting off. Reverse scrolling from `--MOUSE` remains effective. The installed file enables vertical scrolling, dragging and clicks even when an inherited environment disables them; pass `less --emouse=- FILE` for a per-command opt-out. An explicit `LESSKEYIN` or `LESSNOCONFIG` can bypass the managed file. Dots popup readers keep their isolated configuration and explicit mouse option. The syntax and version boundary follow the upstream [lesskey manual](https://github.com/gwsw/less/blob/master/lesskey.nro.VER) and [less 702 release notes](https://greenwoodsoftware.com/less/news.702.html).
+The lesskey file adds a space after inherited `LESS` options so a final long flag such as `--mouse` ends cleanly. It then adds ` to terminate a possible string argument before setting `--emouse=vmove,click`. If a final prompt, search pattern or filename needs exact trailing whitespace, end it with ` in `LESS` itself. This explicit setting avoids the less 702+ behavior where repeated `--mouse` options toggle mouse reporting off. Reverse scrolling from `--MOUSE` remains effective. The installed file enables vertical scrolling, dragging and clicks even when an inherited environment disables them; pass `less --emouse=- FILE` for a per-command opt-out. An explicit `LESSKEYIN` or `LESSNOCONFIG` can bypass the managed file. Dots popup readers keep their isolated configuration and explicit mouse option. The syntax and version boundary follow the upstream [lesskey manual](https://github.com/gwsw/less/blob/master/lesskey.nro.VER) and [less 702 release notes](https://greenwoodsoftware.com/less/news.702.html).
 
 Earlier less versions ignore the guarded setting and retain the shared shell default; open a new shell or reload Dots initialization (`rl` in the personal Zsh configuration), then reopen less. Mouse interaction requires a less build and terminal that support mouse reporting; it was verified locally with Termux less 710. Native Linux/WSL and Windows terminal acceptance remains pending.
 
@@ -278,6 +280,10 @@ Dots popup readers resolve the same colors from the current published palette be
 Exact RGB styling requires a termcap-based less and a truecolor terminal, supported locally on Termux and applicable to Linux/WSL. Native Windows less uses a console rendering path without the equivalent RGB terminal override; it retains stock colors. The native PowerShell implementation does not invoke Bash or WSL. No application destinations, system-wide files or package settings change.
 
 ## Shared tool paths
+
+Bash, Zsh, Fish, Nushell, Xonsh and PowerShell add the existing mise user shims directory during environment initialization. This makes mise-managed commands available to scripts as well as interactive shells. Checkout and profile commands take priority, followed by mise shims and then inherited tools. Full interactive mise activation can put the selected tool version ahead of its shim.
+
+Dots uses `MISE_SHIMS_DIR` first, then a literal global mise `[settings]` value for `shims_dir`, then `MISE_DATA_DIR/shims`. The default is `mise/shims` under `XDG_DATA_HOME`, normally `~/.local/share/mise/shims` on Termux, Linux and WSL or `%LOCALAPPDATA%\mise\shims` on Windows. Python 3.11+ reads global mise configuration with its standard TOML parser. On Python 3.9 or 3.10, set `MISE_SHIMS_DIR` explicitly if the interpreter lacks a TOML reader. Open a fresh Dots shell after installing your first mise tool. Use `Get-Command <tool>` in PowerShell or `command -v <tool>` in Bash and Zsh to see which executable wins.
 
 The backend checks the current environment for existing Go, Cargo and Bun bin directories (including a custom `BUN_INSTALL`), `~/bin`, `~/.local/bin`, FZF, .NET tools and the supported Ruby gem bin directory. It preserves inherited entry order and removes duplicate additions across native adapters. A profile can still set `GOBIN` or `CARGO_HOME` to its own location. Environment inspection reports the corresponding tool paths through `dots env`. [Interactive tool hooks and profile overrides](Shell-startup#installed-startup-and-first-use)
 

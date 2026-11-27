@@ -87,9 +87,28 @@ shell integration usable.
 
 ## PowerShell profile
 
+When theme integration is enabled, a profile-loaded PowerShell script also
+selects the published bat cache if both binary assets are present. Startup
+reads the generation marker and checks those assets locally. Cache compilation
+runs during theme publication.
+
+Concurrent cold starts serialize the two writes that publish the generated
+environment script and its digest. Windows retries short-lived file sharing
+conflicts. A shell reading a valid warm cache takes no writer lock.
+
 The personal PowerShell entry is `shells/powershell/profile.ps1`; `Microsoft.PowerShell_profile.ps1` remains a compatibility entry for existing installer links. Both discover the linked checkout. The installer copies a standalone rc to each supported engine’s `$PROFILE.CurrentUserAllHosts`. A manual installation can link that path to the shared entry. Dots settings, published colors and completion load once; only interactive sessions load personal helpers. Re-sourcing preserves the prompt chain and avoids duplicate personal setup.
 
-Interactive Core and Desktop sessions preserve a profile-supplied prompt. With the default prompt, they initialize Starship using the existing `STARSHIP_CONFIG` or Starship default. Missing or failed Starship initialization leaves a plain directory prompt. After Starship and Dots refresh setup, startup sources `shell-integration_v7.ps1` beside that engine's `$PROFILE.CurrentUserAllHosts` when present. Existing host-specific integration hooks remain safe because the vendor wrapper is idempotent; the vendor files are not rewritten. Console sessions use PSReadLine Vi mode, native Tab completion and **Alt+F** for fuzzy completion. Alt+F imports PSFzf on demand; absent FZF or PSFzf falls back to native completion. Redirected input skips line-editor setup. The `ls` helper uses eza without Git-status scans when available, otherwise `Get-ChildItem`. Editor selection is deferred until `edit`/`e`/`ep` is used and respects an existing `EDITOR`; otherwise it prefers nvim, code, vim, vi, then notepad. `ep` edits the repository profile source.
+Interactive Core and Desktop sessions preserve a profile-supplied prompt. With the default prompt, they initialize Starship using the existing `STARSHIP_CONFIG` or Starship default. Missing or failed Starship initialization leaves a plain directory prompt. After Starship and Dots refresh setup, startup sources `shell-integration_v7.ps1` beside that engine's `$PROFILE.CurrentUserAllHosts` when present. Existing host-specific integration hooks remain safe because the vendor wrapper is idempotent; the vendor files are not rewritten.
+
+Console sessions start in Vi insert mode with a steady beam. Press **Esc** for command mode and a solid block, then **i** or **a** to resume inserting. The prompt restores the cursor shape when a full-screen program such as Neovim exits. Cursor shapes require a terminal that supports virtual-terminal output.
+
+Press **Tab** or **Alt+F** in insert mode to complete at the cursor. Both PowerShell engines use fzf directly. One match completes immediately. For multiple matches, type to filter, then press **Enter** to insert the selection or **Esc** to keep your text. For example, type `dots files list ` with the trailing space and press **Tab** to see options for that route. Colors and descriptions belong to the picker. Selecting a match replaces just the active completion span. With fzf missing, Tab uses ordinary PowerShell completion. Redirected input skips line-editor setup.
+
+The `ls` helper uses eza without Git-status scans when available, otherwise `Get-ChildItem`. Editor selection is deferred until `edit`/`e`/`ep` is used and respects an existing `EDITOR`; otherwise it prefers nvim, code, vim, vi, then notepad. `ep` edits the repository profile source.
+
+Tab checks for a local completion provider the first time you complete a supported program. For example, try `rg --col`, `gh repo ` or `git che`. Coverage depends on the installed program and version. PowerShell retains its own completion for cmdlets, paths and programs without an applicable provider. To load the supported providers together, dot-source the optional loader with `completions`.
+
+On Windows, `mise completion powershell --install` writes `%LOCALAPPDATA%\PowerShell\completions\mise.ps1`. Each new interactive PowerShell session loads that file if present. Type `mise ins` and press **Tab** to see matching subcommands, including `install`. Full mise activation is optional.
 
 PowerShell keeps optional runtime managers, history tools and editor bindings under explicit profile control. Dot-source the loader from the current session or your profile’s `shells/local.ps1`.
 
