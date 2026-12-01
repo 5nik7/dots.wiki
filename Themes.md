@@ -601,14 +601,18 @@ directory and refresh the Dots theme.
 
 Dots renders `default/themed/rainmeter.inc.tpl` into each generation as
 `rainmeter.inc`: a Rainmeter `[Variables]` section with `Dots_<role>` values
-(`background`, `foreground`, `accent`, `muted`, the named colors and
-`color0`–`color15`) as `RRGGBB` without `#`. No connector is needed; skins
+(`background`, `foreground`, `accent`, `muted`, `cursor`, the named colors,
+their `bright_` variants and `color0`–`color15`) as `RRGGBB` without `#`,
+plus `Dots_theme_id`, `Dots_theme_family` and `Dots_theme_flavor` (`default`
+when the theme has no flavor). Templates can use the same identity through
+the `theme_id`, `theme_family` and `theme_flavor` tokens. No connector is needed; skins
 include `%LOCALAPPDATA%\dots\current\theme\rainmeter.inc` directly, which
 always follows the active generation.
 
 The [5ui7e](https://github.com/5nik7/dots/blob/main/profiles/windows/rainmeter/5ui7e) clock uses it when its
 settings window's color source is **Dots**. The skin watches the file and
-refreshes itself after `dots theme set` or `dots theme refresh`, so Dots does
+refreshes itself within a few seconds after `dots theme set` or `dots theme
+refresh`, and its settings window shows the theme family and flavor, so Dots does
 not start or reload Rainmeter. Override `rainmeter.inc.tpl` in the personal
 `themed` directory for custom variables.
 
