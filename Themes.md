@@ -12,18 +12,19 @@ Theme preparation, rendering, bat caches, publication, quiet reloads and install
 
 ## Native terminal schemes
 
-Theme generations include `windows-terminal.json` and `wezterm.toml`, rendered
-from the same semantic palette as the other applications. Publication adds the
-named **Dots** scheme; selecting it remains an explicit application action.
-Neither connector rewrites profiles, fonts, keybindings, or `settings.json`.
+Theme generations render Windows Terminal and WezTerm schemes from the same semantic palette as the other applications. The Windows Terminal default template, `default/themed/windows-terminal.json.tpl`, maps the sixteen ANSI colors, foreground, background, cursor and selection colors.
 
-On Windows, an existing
-`%LOCALAPPDATA%/Microsoft/Windows Terminal/Fragments/Dots` directory enables the
-`dots.json` connector. This documented per-user fragment location is shared by
-Stable and Preview and does not require choosing between their settings files.
-Create that directory only as part of an approved activation, preview the theme
-publication, then select Dots in the desired terminal profile. See Microsoft's
-[fragment format and location](https://learn.microsoft.com/en-us/windows/terminal/json-fragment-extensions).
+On native Windows, preview the current palette with `dots theme refresh --dry-run` and publish it with `dots theme refresh`. Choosing a new palette with `dots theme set ID` also updates the scheme. Dots looks for existing `settings.json` files in Stable, Preview and Canary package settings, the unpackaged Terminal directory, and the Scoop persistence directories for Stable and Preview. Set `DOTS_APP_WT_CONFIG` to an additional settings directory for a custom installation. Dots also checks `WT_SETTINGS_DIR` when set.
+
+Publication adds the color scheme to the top-level `schemes` array or updates the matching entry in place. A case-insensitive scheme match preserves the existing name spelling and profile references. Select the color scheme in the desired profile’s **Appearance** settings to use it.
+
+The companion template, `default/themed/windows-terminal-theme.json.tpl`, defines the Terminal application's appearance. Publication adds or updates the `dots` entry in the top-level `themes` array and sets the global `"theme": "dots"` selector. The tab row uses the terminal background, tabs always show their close buttons, and the window uses dark controls with Mica disabled. Other named themes, schemes, profiles, comments and trailing commas are preserved. See Microsoft's [Terminal theme settings](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/themes).
+
+`dots theme set` and `dots theme refresh` record a retained transaction for each settings file they change. Use `dots files history` to find its ID and `dots files undo ID` to restore that file. Invalid documents, symlinked files and paths with symlinked parent directories report individual errors.
+
+`dots setup` includes eligible scheme updates in its setup transaction. Settings files already managed in full by setup, or explicitly selected as whole-file resources, follow their existing mappings. Setup lists settings files that require manual review as skipped.
+
+An existing `%LOCALAPPDATA%/Microsoft/Windows Terminal/Fragments/Dots` directory also enables the shared `dots.json` color scheme fragment. The companion template supplies the application theme directly to each settings file. See Microsoft's [fragment format and location](https://learn.microsoft.com/en-us/windows/terminal/json-fragment-extensions).
 
 WezTerm connects `colors/dots.toml` only when that directory already exists under
 its configured Dots application directory. Windows uses the existing
@@ -246,7 +247,7 @@ RGB) are supported; unresolved variables refuse publication. Personal templates 
 A trusted bundled theme's explicit application file takes precedence over both.
 Downloaded themes contribute colors and backgrounds only. Templates never evaluate
 shell substitutions, Lua or hooks. Outputs include Kitty, Termux, tmux, btop, bat,
-Yazi, Codex, Pi, Vivid, FSH, eza, Leaf and Television data; Zsh/Fish and Neovim data come from the palette generator.
+Yazi, Claude Code, Codex, Pi, Vivid, FSH, eza, Leaf and Television data; Zsh/Fish and Neovim data come from the palette generator.
 
 The [mdcat configuration](https://github.com/5nik7/dots/blob/main/config/mdcat/config.toml) uses `base = "auto"` for dark/light detection and ANSI color names for its overrides. Its colors follow the terminal palette, so the terminal must have the Dots theme applied; mdcat does not read the published Dots palette directly. Existing heading markers, alert labels and text styles are preserved. Code-block highlighting continues to use mdcat's `BAT_THEME` integration. Explicit `--theme` or `MDCAT_THEME` selections override the base, with config style overrides still applied on top.
 
@@ -328,10 +329,16 @@ precedence described above.
 
 When Bat is installed, theme publication and setup build a private cache containing
 the generated Dots theme, Bat's built-in languages and your custom
-`.sublime-syntax` files. Dots asks Bat for its `--config-dir` before staging the
-build, so `BAT_CONFIG_DIR` takes precedence and Bat's native platform default is
-used otherwise. `BAT_CONFIG_PATH` selects the configuration file independently;
-it does not select the syntax directory.
+`.sublime-syntax` files. `BAT_CONFIG_DIR` takes precedence. On Windows, when
+it is unset, Dots uses the managed bat directory or the checkout's `config/bat`
+when available. Bat's native `--config-dir` supplies the remaining fallback.
+`BAT_CONFIG_PATH` independently selects the configuration file.
+
+PowerShell profiles and the generated PowerShell theme initialization select
+`BAT_THEME=Dots` and the published `BAT_CACHE_PATH` when both cache files are
+present. Scripts that load the Dots profile inherit the same bat settings.
+Run `bat --list-themes` and `bat --list-languages` in a fresh shell to check
+the published theme and configured syntaxes.
 
 Put custom definitions beneath that directory's `syntaxes/` and run
 `dots theme refresh` after adding, editing or removing them. Nested directories
@@ -431,7 +438,7 @@ local connector. Btop selects `dots.theme`; Yazi selects the `dots` flavor. Bat 
 the generated `Dots` theme and per-generation cache through shell initialization.
 Existing app settings and Neovim transparency remain in their source configurations.
 
-On selection, the publisher reads enabled `${THEME}` links from the effective profile. Their targets cover configured applications such as Kitty, tmux, btop, Git, Bat, Yazi, Vivid, Termux, Pi, Codex, eza, Television, and Leaf. Custom rows use the same destination checks and rollback. The `theme:yazi` mapping preserves an existing correct flavor directory link. Setup and publication can convert a real `dots.yazi` directory when it contains exactly the two expected links from the earlier profile. Extra entries or changed children require manual review. Connector sources retain the stable `current/theme` path across theme changes. See [file mappings](Files#ownership-and-formats).
+On selection, the publisher reads enabled `${THEME}` links from the effective profile. Their targets cover configured applications such as Kitty, tmux, btop, Git, Bat, Yazi, Vivid, Termux, Claude Code, Pi, Codex, eza, Television, and Leaf. Custom rows use the same destination checks and rollback. The `theme:yazi` mapping preserves an existing correct flavor directory link. Setup and publication can convert a real `dots.yazi` directory when it contains exactly the two expected links from the earlier profile. Extra entries or changed children require manual review. Connector sources retain the stable `current/theme` path across theme changes. See [file mappings](Files#ownership-and-formats).
 
 Termux settings reload when available; an existing tmux server reloads the generated
 colors; Kitty remote control is used only when KITTY_LISTEN_ON is supplied. Reload
@@ -557,6 +564,61 @@ Neovim OSC foreground/background adapter remains responsible for terminal color
 queries. Custom `.tmTheme` files control code-block and diff syntax highlighting,
 not every TUI widget or desktop-app appearance. See the
 [official Codex theme documentation](https://learn.chatgpt.com/docs/cli-customization).
+
+### Clink on Windows
+
+Dots renders [dots.clinktheme.tpl](https://github.com/5nik7/dots/blob/main/default/themed/dots.clinktheme.tpl) into
+each generation. The Windows profile links `%LOCALAPPDATA%\clink\themes\dots.clinktheme`
+to `current/theme/dots.clinktheme`. The `themes` directory is an ordinary
+directory for other Clink themes. The destination follows the Clink profile
+when `CLINK_PROFILE` or the Dots app-directory override is set.
+
+Run `clink config theme show dots` to preview the colors. To apply them to
+the current Clink profile, run `clink config theme use dots`. Clink copies
+theme colors into its settings when you use a theme. After changing the Dots
+palette, run the same Clink command to apply the new colors.
+
+For a checkout that installed the old whole-directory link, preview
+`dots files uninstall --component files --resource windows:clink-themes --dry-run`.
+If it shows the expected Clink directory link, repeat with `--yes`. Then run
+`dots files install --component themes --resource theme:clink --dry-run` and
+apply with `--yes`. The original reference themes stay in the checkout.
+For custom colors, override `dots.clinktheme.tpl` in the personal `themed`
+directory and refresh the Dots theme.
+
+### Rainmeter on Windows
+
+Dots renders `default/themed/rainmeter.inc.tpl` into each generation as
+`rainmeter.inc`: a Rainmeter `[Variables]` section with `Dots_<role>` values
+(`background`, `foreground`, `accent`, `muted`, the named colors and
+`color0`–`color15`) as `RRGGBB` without `#`. No connector is needed; skins
+include `%LOCALAPPDATA%\dots\current\theme\rainmeter.inc` directly, which
+always follows the active generation.
+
+The [5ui7e](https://github.com/5nik7/dots/blob/main/profiles/windows/rainmeter/5ui7e) clock uses it when its
+settings window's color source is **Dots**. The skin watches the file and
+refreshes itself after `dots theme set` or `dots theme refresh`, so Dots does
+not start or reload Rainmeter. Override `rainmeter.inc.tpl` in the personal
+`themed` directory for custom variables.
+
+### Claude Code
+
+Dots renders `default/themed/claude-code.json.tpl` into each generation. The
+**Dots** theme uses the palette's light or dark base, prompt accent, text,
+status and mode colors. Line and word diff backgrounds use the resolved Git
+added and deleted colors blended with the palette background.
+
+For first-time setup, create `~/.claude/themes` (on Windows,
+`%USERPROFILE%\.claude\themes`) and run `dots theme refresh`. With a custom
+`CLAUDE_CONFIG_DIR`, create its `themes` directory and give both applications
+the same absolute config path. Publication connects an existing directory's
+`dots.json` to the active generation through the normal backup journal.
+
+In Claude Code, open `/theme` and select **Dots**. If the directory was
+created during an open session, restart Claude Code once. Changed publication
+renews the link for Claude's file watcher. To customize the colors, edit a
+personal `claude-code.json.tpl` and refresh. A bundled palette's
+`claude-code.json` takes precedence over both templates.
 
 ### Pi
 

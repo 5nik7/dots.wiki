@@ -67,6 +67,13 @@ On Termux, `pkg` remains the native frontend for the backend selected by `TERMUX
 
 Compact Termux APT progress shows `Checking mirrors`, `Updating repositories`, then the normal upgrade/download/install stages as native events arrive. Routine mirror URLs, probe results and index chatter stay hidden; genuine prompts and bounded errors remain visible. `--raw` and ordinary redirected output retain native details, and dry-run only prints planned commands. Updated names still require an observed installed-version change.
 
+When an APT upgrade fails on an unmet dependency, the compact result shows the package, its
+required dependency and APT's repair hint when available. If the previous upgrade
+failed while unpacking a package, check APT's transaction log for the original
+dpkg error before applying the hint. A file already owned by another installed
+package can block the same repair. On Termux, the log is
+`$PREFIX/var/log/apt/term.log`.
+
 Selected global npm upgrades use `npm install --global -- NAME ...`. This updates
 the selected packages without `npm update --global` rechecking unrelated installed
 platform-specific aliases, such as Codex's Linux ARM64 companion on Android.
@@ -74,6 +81,14 @@ Project-scoped upgrades still use `npm update`. Skip policies and replacement
 recipes keep their behavior; ordinary npm batches do not receive `--force`.
 
 Automatic unnamed global npm upgrades first query eligible ordinary targets with bounded `npm outdated --json --global -- NAME ...`, then install only packages whose native wanted version differs from the installed version. Already-current packages are not reinstalled, preserving their script receipts. This applies to bare `up` and unnamed `up --manager npm --global`, including dry-run's read-only checks. Failed queries stop that manager's default installation rather than becoming empty success. Explicit named upgrades and project operations retain their behavior. A nonempty manager upgrade recipe bypasses filtering; per-package recipes and pins stay outside the ordinary query and retain their configured execution.
+
+Native `npm outdated` can report the same package once per dependent. `pkgs up`
+and `pkgs upls` use the wanted version for the directly installed package in
+the selected scope. Entries reported only for
+nested dependencies are omitted. If the ordinary report leaves the direct
+dependency unclear, pkgs requests npm's detailed report for the affected names.
+With older npm versions, pkgs can consult the locally installed dependency tree
+to identify the direct record. Ambiguous or malformed records fail the npm query.
 
 On Linux and WSL, non-root APT, pacman, DNF and XBPS transactions run through sudo. If authentication is required, type the password at sudo's terminal prompt. Progress pauses for authentication and can resume when the package manager reports activity. Arch helpers paru and yay handle their own elevation and can prompt more than once, so progress stays paused while the helper runs. Without a controlling terminal, pkgs invokes sudo with `-n`: an authorized command can run, and a password requirement fails promptly. Termux runs its package manager directly.
 
@@ -453,11 +468,13 @@ Adapter references: [uv tool constraints](https://docs.astral.sh/uv/concepts/too
 
 Use `--manager winget` with the ordinary search/list/info/install/uninstall/upgrade/refresh/export/manifest/restore workflows. User scope is the default; `--scope machine` is explicit and mutation requires an already elevated shell. Automatic Windows upgrades and export select WinGet user scope. Manifest groups use `manager: "winget"`, `scope: "user"` or `"machine"`, and default to `platforms: ["windows"]`. Exact version pins are supported; unavailable pins fail before installation.
 
-Discovery uses the installed `Microsoft.WinGet.Client` PowerShell module through a fixed JSON bridge. Scope is proven by exact-ID WinGet list exit statuses, without parsing localized tables. Ambiguous/multiple/uncorrelated records remain visible but disabled; export retains their reasons. Package IDs are distinct from display names and compared case-insensitively. Mutations pass literal exact IDs, an explicit scope and `--source winget`. Store/private sources, Scoop and Chocolatey are excluded. Source agreements, force/hash bypass, reboot and elevation are not implied. Package acceptance applies only to the explicitly requested install/upgrade. WinGet recipe flags cannot replace the adapter's source/scope contract; existing explicit before/after/replacement recipes remain visible policy commands.
+Discovery uses the installed `Microsoft.WinGet.Client` PowerShell module through a fixed JSON bridge. Dots reads the installed user and machine catalogs once each and matches community package IDs across both. Both lookups share the existing 45-second WinGet inventory budget for export and Git publication. If the module lacks the catalog factory, Dots checks individual IDs with scoped `winget list` exit statuses. A failed or truncated catalog query blocks the manifest update. Multiple records, uncorrelated packages and IDs with ambiguous scope stay visible with a disabled reason.
+
+Package IDs are distinct from display names and compared case-insensitively. Mutations pass literal exact IDs, an explicit scope and `--source winget`. Store/private sources, Scoop and Chocolatey are excluded. Source agreements, force/hash bypass, reboot and elevation are not implied. Package acceptance applies only to the explicitly requested install/upgrade. WinGet recipe flags cannot replace the adapter's source/scope contract; existing explicit before/after/replacement recipes remain visible policy commands.
 
 Setup offers `Microsoft.WinGet.Client` version `1.29.380` for CurrentUser when dependency preparation is selected and the module is missing. The NuGet provider and official PSGallery registration must already exist; setup checks the [PowerShellGet minimum NuGet version](https://learn.microsoft.com/en-us/powershell/gallery/powershellget/install-powershellget?view=powershellget-3.x), `2.8.5.201`, before invoking module installation. It never changes repository trust. Missing provider/source agreements require an explicit separate action. Native selection uses shared Gum or a numbered fallback without Bash; standalone Bash/Zsh/Fish completion management remains POSIX-specific. Native PowerShell completion comes from `dots init powershell`; WinGet package candidates are cache-only and never query remote sources during completion.
 
-The [adapter tests](Testing) run with fake managers and structured metadata. Native Windows PowerShell 5.1/7 acceptance remains pending; Termux fixtures do not establish native delivery or installer behavior.
+The [adapter tests](Testing) use fake managers and structured metadata. Installed-package scope discovery was also verified on native Windows with PowerShell 5.1 and 7. See the [package workflow checks](https://github.com/5nik7/dots/blob/main/plans/pkgs-workflows.md) for the publish dry run. Live install, upgrade and removal acceptance remains pending.
 
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/packages.md) · [Home](Home)

@@ -2298,7 +2298,7 @@ Copy selected existing fonts into the library
 
 ## dots fonts install
 
-Install for this user, or store versions with --directory
+Install for this user, for all Windows users with --system, or into a Dots directory
 
 `dots fonts install FONTS [OPTIONS]`
 
@@ -2310,6 +2310,7 @@ Install for this user, or store versions with --directory
 - `--from`: Source store: personal or a backend *FONTS name/path
 - `--version`: Exact release tag or saved revision
 - `--variant`: Install all styles of this variant
+- `--system`: List operating-system fonts, or select installation for all Windows users
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
@@ -2344,7 +2345,7 @@ List downloaded or installed fonts
 - `--source`: Font provider
 - `--installed`: Show installed families
 - `--downloaded`: Show downloaded families
-- `--system`: Inspect external system font inventory
+- `--system`: List operating-system fonts, or select installation for all Windows users
 - `--query`: Initial search text
 - `--monospace`: Filter known monospaced fonts
 
@@ -2475,7 +2476,7 @@ Set and retain fonts for selected applications
 - `--version`: Exact release tag or saved revision
 - `--variant`: Install all styles of this variant
 - `--face`: Exact font filename or full face name
-- `--target`: Application target; repeat to select several
+- `--target`: Application target; all-terminals selects installed Windows terminal hosts
 - `--config`: Explicit unmanaged app configuration
 - `--app-profile`: Exact Windows Terminal profile GUID
 - `--no-reload`: Do not reload Termux after committing
@@ -2521,6 +2522,7 @@ Undo a fonts transaction with drift checks
 - `--icons`: Human output icons
 - `--verbose`: Show transaction operation details
 - `--directory`: Backend *FONTS name or path; store versions without activating them
+- `--system`: List operating-system fonts, or select installation for all Windows users
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
@@ -2538,6 +2540,7 @@ Unregister a family, or remove one directory version
 - `--verbose`: Show transaction operation details
 - `--directory`: Backend *FONTS name or path; store versions without activating them
 - `--version`: Exact release tag or saved revision
+- `--system`: List operating-system fonts, or select installation for all Windows users
 - `--no-reload`: Do not reload Termux after committing
 - `--dry-run`: Preview without persistent writes or network requests
 - `--yes`: Approve the reviewed mutation without prompting
@@ -2605,7 +2608,7 @@ Activate a stored --directory version for this user
 - `--version`: Exact release tag or saved revision
 - `--variant`: Install all styles of this variant
 - `--face`: Exact font filename or full face name
-- `--target`: Application target; repeat to select several
+- `--target`: Application target; all-terminals selects installed Windows terminal hosts
 - `--config`: Explicit unmanaged app configuration
 - `--app-profile`: Exact Windows Terminal profile GUID
 - `--no-reload`: Do not reload Termux after committing
@@ -3385,6 +3388,17 @@ Create symlinks with recoverable backups
 - `--color`: Human output colors
 - `--icons`: Human output icons
 - Argument * (`file`): Source or target path
+
+## dots location
+
+Find the current city using Windows Location Services
+
+`dots location [--refresh | --cached] [--json]`
+
+- `--refresh`: Request a fresh Windows location
+- `--cached`: Read the last saved city without contacting a provider
+- `--json`: Print the city and cache details as JSON
+- `--help`, `-h`: Show usage without looking up a location
 
 ## dots menu
 

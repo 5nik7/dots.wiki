@@ -91,6 +91,13 @@ Run `python3 -B tools/test_clipboard_history.py` and `python3 -B tools/test_clip
 
 ## Personal fonts
 
+For Windows all-users installation, run `python -B tools/test_fonts.py -k system_font`
+and `python -B tools/test_font_directories.py -k machine`. Fixtures substitute
+the Windows directory and both registry hives. On Windows a separate case
+exercises native security descriptors on a temporary directory. These checks
+cover scope selection, collisions, rollback and independent user and machine receipts.
+Live font visibility in another signed-in account is a separate acceptance check.
+
 `python3 -B tools/test_fonts_presentation.py` covers Fonts human/redirected/JSON
 boundaries, configured 40/80/120-column wrapping, styles/icons, all route help,
 typed Config discovery/reset/activation, fresh four-shell completion, inert preview
@@ -428,6 +435,10 @@ real credentials or model requests; an XML parse alone is not native loader proo
 The existing Neovim `tests/codex_colors.lua` probe uses `nvim -u NONE -i NONE`
 and a test-owned PTY child rather than live LazyVim or Codex. See the
 [Codex theme plan](https://github.com/5nik7/dots/blob/main/plans/codex-theme.md) for native loader evidence and limits.
+
+The workflow suite checks Claude Code theme rendering across selectable palettes,
+custom config paths, override precedence, unchanged refresh and rollback. The
+[Claude Code theme plan](https://github.com/5nik7/dots/blob/main/plans/claude-code-theme.md) records native watcher evidence.
 
 The workflow suite also checks Pi JSON rendering, light/dark selection, custom agent
 paths, optional absent directories, template/override refresh, connector backups,
@@ -999,6 +1010,8 @@ Run sequentially with owned roots; native Termux evidence is not Windows evidenc
 
 ## Native PowerShell parity
 
+Set `DOTS_TEST_POWERSHELL` to `powershell` or `pwsh` and run `python -B tools/test_powershell_init.py` and `python -B tools/test_powershell_tab.py` once per engine. The console-only profile cases need a terminal. The picker fixtures check the editor replacement range, quoted paths, cancellation, semantic and file colors, and the native fallback. For keyboard acceptance, press Tab then Escape twice after `dots files list `, choose a flag, and inspect the complete line. Check the beam and block after `Esc`, `i`, a prompt redraw and exiting Neovim.
+
 `python3 -B tools/test_native_cli.py` covers static route coverage, encoded literal arguments, file preview/completion, Windows path validation and app variants, palette comparison with Bash, native publication idempotence/drift/undo, setup inspection and available PowerShell engines. Set `DOTS_TEST_POWERSHELL=powershell` or `pwsh` to require an engine; absence becomes a failure. Otherwise unavailable engines are explicitly skipped. Use `python` on Windows. All roots and mutation targets are disposable fixtures.
 
 `python3 -B tools/test_native_git.py` runs the existing portable Git safety cases against `lib/dots/git/cli.py`. It excludes three tests that explicitly launch Bash/PTYS; it does not claim native terminal cancellation coverage. The existing Bash Git runner remains unchanged by default. Run these suites sequentially on Termux.
@@ -1030,6 +1043,8 @@ Acquisition regressions check the inherited file-size resource limit, the 64 KiB
 
 ## wttr and daylight clock
 
+Run `python -B tools/test_windows_location.py` for the Windows device, address and city-cache contracts. Use synthetic coordinates, responses and temporary cache roots. Verify `dots location`, `wttr`, and `dots wttr` via both Windows PowerShell 5.1 and PowerShell 7.
+
 Run `python3 -B tools/test_wttr.py`, `python3 -B tools/test_wttr_browser.py`, and `python3 -B tools/generate_wttr_commands.py --check`, then `python3 -B tools/test_tmux_status.py` and `python3 -B tools/test_android_status.py` sequentially. Browser fixtures cover both dispatcher paths, static completion, literal session controls, cache-only previews, stale/expired failures, one-fetch reports, fallback, cancellation and private two-client popup sizing. Generated adapter/completion checks compare source artifacts without installation. Weather fixtures own home/config/cache/state and mock geo/HTTP/curl; they check city/config precedence, city-versus-neighborhood labels, cache-version recovery, exact stock URLs/bytes, parser conflicts and provider-free service routes; they cover cache expiry, bad data, deadlines, cooldown/recovery, undecorated data, completion backup/undo, native shell completion and terminal presentation. Help tests assert exact artwork, gradient endpoints/interpolation/fallbacks, title icon controls and provider/config independence. Alias tests compare every short/long form, attached/grouped parsing, stock conflicts, native bridge data bytes and case-sensitive completion contexts. Styling tests use explicit fixture temperature scales, named detail glyphs/styles and label gaps independent of owner config edits. Solar-field tests cover padded/unpadded hours, noon/midnight, preserved provider/cache data and unchanged daylight boundaries; terminal assertions check trailing detail icons. They cover variable band counts, boundaries/conversion, combined attributes and bright variants, widget directive preflight/manual mode/accumulation/reset, published palette changes and bounded malformed-snapshot fallbacks, named/hex/index overrides, forecast icons, attribution, ANSI/plain/tmux widgets, configurable aligned label gaps and single-space icon gaps, named detail glyphs/colors/directives, independent location-heading styling, shared-span wrapping and actual FZF-tab descriptions/insertion. Plain and data paths bypass palette reads. Tmux widget tests check escaped literals and restoration of incoming colors and text attributes. Tmux tests attach clients on private sockets at 40/80/120 columns, check day/night/unknown colors and repeated reloads, and assert no Android network module calls. Run the Androidots geo/status/session/bar regressions and affected theme/file/native-adapter suites. Never use live weather, real coordinates, permissions or the live tmux server as fixtures. Native Windows PowerShell 5.1/7 cases must be recorded as pending/skipped when unavailable. See [the focused plan](https://github.com/5nik7/dots/blob/main/plans/wttr.md).
 
 ## eza theme
@@ -1046,6 +1061,9 @@ The native consumer case targets Television 0.15.9. Native Windows PowerShell 5.
 
 `tools/test_git_submodules.py` also covers named and repeated navigation, ambiguous basenames, collection-info counts, contextual help/completion, identity glyph/data separation and named-publication parent protection through both front ends. These use disposable repositories; native Windows terminal acceptance is separate.
 
+## Rainmeter theme
+
+Run `python3 -B tools/test_rainmeter_theme.py -v` for all-palette Bash/Python equivalence of `rainmeter.inc`: every `Dots_<role>` variable is bare `RRGGBB` and matches the published semantic color. Pywal uses a synthetic export. The suite needs POSIX Bash and skips on native Windows; run it under Linux, WSL (from a clone with LF line endings) or Termux. Rainmeter skin behavior is a manual native Windows check: load the 5ui7e clock and settings window, switch color sources, and check `%APPDATA%\Rainmeter\Rainmeter.log` for include errors.
 
 ## Leaf theme
 
@@ -1257,8 +1275,9 @@ Run `python3 -B tools/test_bundled_app_cores.py pkgs` for the package core, incl
 `plugins/pkgs/tests/test_sudo_transactions.py` exercises native terminal prompting with fake sudo and package managers. Check that retries keep the prompt visible, credentials stay off the captured streams, and detaching or interrupting the command returns the expected status. Real Linux and WSL sudo policies require separate native checks. RubyGems fixtures replay the private-file warnings through the package planner and public entry points and compare compact success, failure and raw output.
 
 `plugins/pkgs/tests/test_termux_upgrades.py` covers forced mirror checks once per native plan, APT/pacman routing and mismatch refusal, missing-download flags, policy/explicit-target boundaries, native failure/opt-out, changed-version summaries and intermediate overall percentages during single- and multi-manager upgrades in private 40/80/120-column terminals. Integration fixtures exercise both command forms and aliases with fake pkg; they never select live mirrors or upgrade host packages. The direct APT fallback, Linux/WSL argument behavior and raw output are fixture evidence, not native desktop acceptance.
+Unmet-dependency fixtures check the package relation, native remedy and exit 100 when the two output streams arrive in either order.
 `python3 -B tools/test_pkgs_publish.py` exercises manifest updates in both Git
-frontends with fake managers and temporary local remotes. Wiki integration also
+frontends with fake managers and temporary local remotes. Its portable WinGet fixture checks that a large inventory prepares the Windows manifest with one bridge request, preserves manual choices and blocks on a failed scope query. Wiki integration also
 covers manifest-before-source-before-wiki publication. Test profile defaults,
 Escape returning to the same menu/query, preserved pins/disabled/absent entries,
 repeat-safe updates without a controlling terminal or `--yes`, retained update
@@ -1326,6 +1345,7 @@ backend. RubyGems fixtures exercise a runtime that disables self-updates with em
 verified repeats, reinstalls, missing artifacts, content drift during approval,
 corrupt receipts and noninteractive behavior.
 They also cover parent/dependency rebuild ordering, final metadata/fingerprint/storage failures and failed/interrupted batches. `test_npm_updates.py` covers automatic global candidate filtering, current-only plans, explicit/project/custom-recipe boundaries, policy/source exclusions and malformed/failed native queries. The integration suite exercises repeated automatic upgrades and dry-run on standalone/Dots/shared-controller aliases at 40/80/120 columns, retaining raw/redirected results and query failures.
+The npm fixtures include several dependents sharing one direct package and a separate outdated nested copy of a current direct package. Check the native wanted version and the number of direct targets in both the listing and upgrade plan.
 
 Pip output cases cover native byte counts, unknown totals, package/stage changes,
 partial build messages, elapsed silence without terminating the process, progress
@@ -1571,6 +1591,15 @@ Wiki return to the previous submenu at 40/80/120 columns on the originating clie
 Native Windows PowerShell and Linux/WSL acceptance is separate from Termux fixtures.
 
 The configuration fixture creates all four platform profiles and resolves the actual execution platform; `DOTS_PROFILE` is generated output, not a selection override. Fresh-interpreter and Bash frontend cases verify next-invocation dry-run reporting without `PYTHONPATH`, ANSI output or writes to the owned tree. The Bash case explicitly skips when Bash is unavailable. Keep these process checks: importing `config_cli.ControlPlan` directly cannot detect the duplicate class identity created when that controller runs as `__main__`. Preview classification uses its canonical `preference_files.PreferencePlan` base; style plans retain their separate branch. Native PowerShell 5.1/7 lifecycle evidence and the separate accepted phone receipt are recorded in the [Overkill plan](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md#termux-updates-windows-refresh--2026-11-19-utc).
+
+## Windows terminal fonts and bat acceptance
+
+Run `python -B tools/test_windows_font_targets.py` for group selection and
+`python -B tools/test_console_fonts.py` for registry drift, rollback and undo.
+Use the Fonts workflow and setup suites for existing registrations and saved
+editions. Run `tools/test_bat_cache.py` with Python and the
+`test_bat_published_theme_and_gcode_in_fresh_shells` PowerShell init case for
+real bat discovery and rendering in isolated native shells.
 
 ---
 [Edit source](https://github.com/5nik7/dots/blob/main/docs/testing.md) · [Home](Home)

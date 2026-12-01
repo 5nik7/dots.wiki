@@ -3,11 +3,14 @@
 # Personal fonts
 
 `dots fonts` and standalone `fonts` share a Python controller for per-user font
-management on Termux, Linux, WSL and native Windows. Both commands read TTF and
+management on Termux, Linux, WSL and native Windows. On Windows, [install
+for all users](#install-for-all-windows-users) with `--system`. Both commands read TTF and
 OTF metadata using the Python 3.11+ standard library. Updating an existing
 checkout supplies the reader on the next invocation. Core setup includes the
 standalone command. Select the optional Fonts setup component to restore saved
-application choices.
+application choices. Native Windows checks cover font imports, glyph previews
+and setting the same font across multiple terminal hosts. See the
+[Windows terminal selection results](https://github.com/5nik7/dots/blob/main/plans/fonts.md#windows-terminal-font-selection).
 
 ## FIGlet lettering
 
@@ -149,6 +152,58 @@ Uninstall refuses active families. Removal refuses installed, migrated, active o
 versions, changed payloads and unowned paths. Select another font or undo the Set
 transaction before removing an active selection.
 
+## Install for all Windows users
+
+On native Windows, add `--system` to install every style of the selected variant
+for all accounts. Start with a preview in an ordinary PowerShell window.
+
+```powershell
+dots fonts install nerd:JetBrainsMono --variant mono --system --dry-run
+```
+
+The preview shows the Windows Fonts directory, the HKLM registry key, each
+retained face and any matching registration for the current user. For a release
+that still needs downloading, the offline preview names the version. The actual
+command stages and validates its faces before prompting.
+
+Open **PowerShell as Administrator** and run the install. You can select an
+exact release with `--version`, a retained source with `--from`, or multiple
+families in one transaction. In the Downloaded fonts picker, choose **Install
+into a destination** and then **Install for all Windows users**.
+
+```powershell
+dots fonts install nerd:JetBrainsMono --variant mono --system
+dots fonts list --installed
+dots fonts uninstall nerd:JetBrainsMono --system
+```
+
+`list --installed` labels Dots registrations by scope. A personal registration
+can coexist with a machine registration. Each scope has its own uninstall and
+history. Application font choices still use `dots fonts set`.
+To reverse a machine install or uninstall, use its reported transaction ID
+with `dots fonts undo TRANSACTION --system --dry-run`, then apply from an
+Administrator PowerShell. If another account or application already uses the
+font, reopen the application or sign in again to pick up the change.
+
+Machine receipts and recovery journals live under
+`%SystemRoot%\DotsFontState\dots`. To inspect or recover an interrupted
+transaction, open an Administrator PowerShell and select that history for the
+duration of the command.
+
+```powershell
+$previousState = $env:XDG_STATE_HOME
+try {
+    $env:XDG_STATE_HOME = Join-Path ([Environment]::GetFolderPath('Windows')) 'DotsFontState'
+    dots files history
+    dots files recover TRANSACTION --dry-run
+} finally {
+    $env:XDG_STATE_HOME = $previousState
+}
+```
+
+Replace `TRANSACTION` with the reported ID and remove `--dry-run` to apply
+recovery. Termux, Linux and WSL support their existing per-user destinations.
+
 ## Store versions in a Dots directory
 
 `--directory` selects a backend-owned font directory by name or absolute path. `DOTFONTS` is the checkout's `fonts` directory; `PROFILEFONTS` is the active profile's directory. Canonical names such as `DOTSTERMUXFONTS`, `DOTSLINUXFONTS`, `DOTSWSLFONTS`, `DOTSWINDOWSFONTS` and configured aliases such as `DROIDOTSFONTS`/`WINDOTSFONTS` resolve through the same backend. `fonts directories` lists the current names and paths without creating them. The option accepts literal names in every shell, without requiring an environment reload or evaluating shell expressions. In PowerShell, an expanded path can also be passed as `--directory $env:DOTFONTS`.
@@ -205,6 +260,7 @@ Downloaded browsing includes all backend stores unless `--directory` limits the 
 fonts targets
 fonts set nerd:JetBrainsMono --variant mono --face JetBrainsMonoNerdFontMono-Regular.ttf --target termux
 fonts set nerd:JetBrainsMono --target vscode-editor --target vscode-terminal
+fonts set nerd:JetBrainsMono --target all-terminals --dry-run
 fonts current
 fonts set --file /absolute/path/MyFont.ttf --target termux --no-reload
 ```
@@ -222,6 +278,31 @@ for a single desktop target. Dots never searches for an arbitrary file to edit.
 | `windows-terminal` | JSONC `profiles.defaults.font.face`, or one exact GUID selected by `--app-profile`; native Windows only. |
 | `vscode-editor` | JSONC `editor.fontFamily`. |
 | `vscode-terminal` | JSONC `terminal.integrated.fontFamily`. |
+| `all-terminals` | On Windows, select the family across detected terminal hosts in one reviewed transaction. Also available as **All terminals** in the font picker. |
+
+To use a font already on your PC, run `dots fonts installed --json`, find its
+regular face, and pass its complete `installed:` ID to `dots fonts set` with
+`--target all-terminals`. Preview with `--dry-run`. Set retains the matching
+styles and reuses an existing registration when the entire selected variant
+matches the retained files.
+
+The group covers Windows Terminal Stable, Preview and unpackaged settings,
+WezTerm, VS Code's integrated terminal, MSYS2 mintty and Git Bash mintty.
+Each Windows Terminal edition gets a default face for inheriting profiles and
+the same primary face in profiles with explicit overrides. Font sizes and fallback
+families are preserved. Each mintty uses its effective user settings. Restart a
+terminal to pick up settings it reads at launch.
+
+Mintty and classic Console use the Win32 family name embedded in the selected
+face. For example, JetBrainsMono Nerd Font reports `JetBrainsMono NF` to these
+applications. Classic Console is checked in a separate hidden console. Dots sets the current
+user's Console default and existing per-program face overrides only when Windows
+returns the requested family. If Windows substitutes another family, the report
+names it. Missing editions and unavailable hosts are listed in the review.
+Saved choices identify individual destinations so Restore can replay the same
+selection. Use `dots fonts undo TRANSACTION --dry-run` to preview restoration of a Set.
+Saved classic Console choices use `dots fonts restore classic-console` separately
+from the checkout installer's file-backed font targets.
 
 Default desktop destinations come from the active Dots catalog. Managed sources
 are edited so linked configurations follow. Managed file copies also require a

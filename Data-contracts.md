@@ -86,6 +86,12 @@ Version records may include `known_fonts` (the original face metadata) and boole
 
 Active-profile `fonts.json` is schema 1 with an `applications` object keyed by target, optionally suffixed with `:<Windows Terminal GUID>`. Each entry records `id`, `version`, `face`, `variant`, `target`, nullable `config`/`app_profile`, `directory: "PROFILEFONTS"`, the selected `files` name-to-SHA256 map, display `name` and nullable exact `upstream` source specification. Reads never create it. Set, upgrade, rollback and explicit Restore update affected entries transactionally, preserving unrelated choices. Restore validates exact checksums; it does not select latest versions. This file neither establishes ownership of manually copied assets nor causes startup activation.
 
+Windows `all-terminals` preferences use a separate application key for each
+configured host, including separate Windows Terminal editions and mintty
+installations. A Windows user-font inventory row can carry `registration_names`
+from HKCU. A migrated face can carry `registration_name` to preserve the
+exact value identity across consolidation and undo.
+
 Installed inventory returns stable path IDs, `ownership` (`managed`, `user`, `system`), `supported`, `migratable`, and nullable `reason`, plus path/display fields. Discovery failures appear in `notices`; unknown/protected ownership is copy-only. Downloaded browsing adds source store information. Multiple-family Install resolves exact versions before apply; `--from` controls source and `--directory` destination. Set's `--directory` remains source selection, while automatic retention and resulting app-origin references use the active profile.
 
 `DOTFONTS` is generated as `<checkout>/fonts` by the shared profile backend, alongside profile `*FONTS` names. `--directory` accepts only a backend-owned name or a matching absolute path; arbitrary environment values cannot redefine it. Aliases for the same path share an inventory. Directory install/update does not activate fonts. Explicit activation copies into the personal library and adds `directory` origin references to the top-level installed/target records. Directory `current` derives active selections from these references, including `selection: "user-fonts"` for registration. This allows a directory copy to be removed without breaking activation.
@@ -96,6 +102,15 @@ Windows journal entries may add `font_registry: {name, before, after}`. Nullable
 native paths are constrained to the current-user Windows Fonts directory and a
 fixed HKCU font key. Mirror receipts use `<Dots state root>/fonts/registrations`.
 Registry preflight, reverse rollback and inverse transactions retain file guards.
+
+For all-users fonts, the same journal field includes `scope: "system"`. Values
+are Dots-generated font basenames under the native Windows Fonts directory, in
+the 64-bit HKLM Fonts key. Machine transactions use the `fonts-system-` action
+prefix and a separate collection at `%SystemRoot%\DotsFontState\dots\collection.json`.
+Install, uninstall and undo results for this scope include `scope`,
+`font_directory`, `registry_key` and `elevated`. Face previews include the
+registry value name, the previous and proposed values, and any current-user
+registration. Windows installed-family rows identify `user` or `system` scope.
 
 ## Shared menu records
 
@@ -358,7 +373,7 @@ The source IDs `termux` and `windows` replace `androidots` and `windots`. Curren
 
 `.dots/wiki.json` schema 1 declares `checkout`, `clone_url`, `web_url`, `source_url`, `source_branch`, `exclude_docs`, and ordered `pages` with stable `id`, `title`, `section` and either `source` or `generated: commands`. Page IDs are portable ASCII filename stems, case-insensitively unique, with `AGENTS` reserved and `Home` required; CLI selection is exact. `DOTS_WIKI_DIR` overrides the checkout path; it is observed by `dots env` when inherited, not exported during initialization.
 
-The wiki inventory `.dots-wiki.json` schema 1 records relative source `inputs` and managed `outputs` SHA-256 hashes. It has no timestamps or volatile commit labels. Unknown wiki files remain outside generation ownership. Wiki JSON results use schema 1 with action-specific fields; raw page bytes, paths, URLs and completion remain undecorated. Git status adds `kind: wiki` to the companion root; info adds a `companions` list. Existing submodule schemas and pointer semantics remain unchanged.
+The wiki inventory `.dots-wiki.json` schema 1 records relative source `inputs` and managed `outputs` SHA-256 hashes. Source hashes use UTF-8 bytes with CRLF pairs converted to LF. Output hashes cover the generated LF bytes. Builds guard the exact working files and retain their original bytes in backups. It has no timestamps or volatile commit labels. Unknown wiki files remain outside generation ownership. Wiki JSON results use schema 1 with action-specific fields; raw page bytes, paths, URLs and completion remain undecorated. Git status adds `kind: wiki` to the companion root; info adds a `companions` list. Existing submodule schemas and pointer semantics remain unchanged.
 
 ## Keybinding records
 
@@ -386,7 +401,7 @@ The shared application registry defaults `LESS` to `--mouse`. When that default 
 
 Interactive theme integration exports `LESS_TERMCAP_so` as an SGR reset plus truecolor foreground/background and `LESS_TERMCAP_se` as `ESC[0m`. The internal exported `_DOTS_LESS_STYLE` stores the last managed start sequence; ownership requires both the current start and reset to match. Explicit values are preserved, including empty overrides. Bash/Zsh initializers retain private foreground/background hex values independently of optional named shortcuts; native `shell.tsv` snapshots include the resolved semantic color records. Missing older records fall back to background. Existing snapshot record grammar and raw/JSON palette schemas are unchanged. See [less colors](Environment#global-less-colors) for policy and platform limits.
 
-The separate `dots:less` catalog resource owns `config/less/lesskey`, linked to `${CONFIG}/lesskey` on POSIX and `${HOME}/_lesskey` on native Windows. On less 702+, its version-guarded `LESS` definition expands inherited option text, appends the `$` string-option delimiter, then explicitly enables `vmove,click` through `--emouse`. This launch-time policy takes precedence over inherited mouse-feature choices while retaining other options and reverse scrolling; command-line options remain later overrides. The shell environment itself is unchanged. Older versions retain shell defaults, and explicit less configuration bypasses remain effective. Theme publication does not generate or replace this resource.
+The separate `dots:less` catalog resource owns `config/less/lesskey`, linked to `${CONFIG}/lesskey` on POSIX and `${HOME}/_lesskey` on native Windows. On less 702+, its version-guarded `LESS` definition expands inherited option text, appends a space to terminate a trailing long flag, appends `The separate `dots:less` catalog resource owns `config/less/lesskey`, linked to `${CONFIG}/lesskey` on POSIX and `${HOME}/_lesskey` on native Windows. On less 702+, its version-guarded `LESS` definition expands inherited option text,  to terminate a string argument, then explicitly enables `vmove,click` through `--emouse`. This launch-time policy takes precedence over inherited mouse-feature choices while retaining other options and reverse scrolling; command-line options remain later overrides. The shell environment itself is unchanged. Older versions retain shell defaults, and explicit less configuration bypasses remain effective. Theme publication does not generate or replace this resource.
 
 ## Bundled application integration
 
@@ -466,6 +481,8 @@ Brief exports begin with `/plan ` followed by an optional `$dots-todo-planning` 
 Private Codex associations use schema 1 under `<Dots state root>/todo/codex/<sha256>.json`; the key hashes the canonical goal-storage path, NUL separator and full goal UUID. Each record stores `schema`, `scope` (canonical storage path), `goal`, `thread`, `backend`, `cwd`, nullable `submission`, and optionally `previous_thread` after `--new`. A submission contains `key` (client message UUID), `state` (`sending` or `accepted`), `brief_hash` (SHA-256), and `turn` after acceptance. No prompt bodies or credentials are stored. `sending` is written before the RPC; uncertain delivery attaches without resending. Association files are bounded, validated and replaced atomically under a per-goal lock. They are machine-local integration state, not fields in portable goal JSON or a public JSON command contract.
 
 Visual preference literals and per-key precedence are defined in [profile visual preferences](Profiles#icons-and-semantic-colors). `preferences.json` schema 1 contains flattened icon keys, resolved color-role fields and per-consumer projections. `colors.json` includes that document under `preferences`; native Lua is serialized as data. `resources.tsv` stores matcher kind, pattern, icon token, MIME and dependency-free fallback glyph. It does not own editable icon defaults.
+
+Shell PATH initialization places the resolved mise user shim directory after Dots-owned and active profile directories and before inherited tools when the directory exists. [Shell environment lookup and overrides](Environment#shared-tool-paths)
 
 Generated profile variables and native maps come from `profile_environment.py`. Alias validation covers all declared profiles before assignments or config writes; aliases are not inherited. Application templates resolve after generated paths. Names, reserved-variable collision policy, immediate-directory discovery and shell representations are specified in [generated profile paths](Profiles#generated-profile-paths).
 
@@ -649,6 +666,8 @@ Appearance imports use declared source-profile layers, omit shared defaults unle
 ## Tmux widget snapshots
 
 The three clock controls and retention behavior are defined in [tmux widget configuration](Tmux#retained-widget-readings). They use the existing typed profile configuration and published `preferences.json` projection. Shared automatic location defaults false; the Termux profile enables it. Config discovery, completion and both shell frontends use the same definitions.
+
+The [Windows location command](Weather#current-city-on-windows) exposes the city, Unix fix timestamp and stale flag in JSON. A stale fallback retains its original fix timestamp. Explicit and configured weather locations take precedence over this device record.
 
 Private disposable widget records use schema 1 with finite acquisition/write/next-attempt/lease timestamps, a worker token and a validated consumer value. Battery values contain only the bounded battery record; Git values contain independently timestamped validated output/icon fields; solar values contain dated sun times, location fingerprints, timezone identity and acquisition/retry timing. No raw coordinates or provider error text are stored. Cache-only reads never initialize storage. Future write timestamps invalidate the record; expired leases permit recovery. Widget refresh does not change public wttr JSON/scalar schemas or renew old data timestamps.
 
