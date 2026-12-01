@@ -39,6 +39,17 @@ Removing a connector does not undo a user's scheme selection. Native desktop
 rendering/reload remains a separate acceptance gate; template parsing is not
 visible consumer evidence.
 
+## Windows accent and File Explorer
+
+On native Windows, `dots theme refresh --dry-run` shows the palette's accent and background and whether each Windows plugin is enabled. To make the Windows accent follow Dots, run:
+
+```powershell
+dots theme plugins enable windows-accent
+dots theme plugins run windows-accent
+```
+
+The first command saves your choice. The second applies the current published palette. Future theme changes and explicit refreshes use the same selection. File Explorer has a separate, opt-in `windows-explorer` plugin for systems with Windhawk Translucent Windows. See [Windows color plugins](Theme-plugins#windows-accent-and-explorer-background) for folder coverage and recovery.
+
 ## Tmux
 
 The optional [Codex weekly quota](Tmux#codex-weekly-quota) uses bold theme green/yellow/orange/red according to remaining percentage, with independent Config span overrides. It precedes right-aligned Gitmux with a configurable `·` in `lighter_background`, retaining the row background.
