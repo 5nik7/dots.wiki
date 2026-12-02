@@ -1369,14 +1369,26 @@ Merge portable appearance from another profile into shared defaults or a selecte
 
 ## dots config list
 
-List categorized configuration and value sources
+List configuration by application and category
 
-`dots config list [CATEGORY...] [OPTIONS]`
+`dots config list [APP] [CATEGORY...] [OPTIONS]`
 
-- `--defaults`: Use shared color and icon defaults
+- `--app`: Select an application, including names shared with categories
+- `--view`: Select the human output layout
+- `--tree`: Use the tree layout
+- `--classic`: Use the classic layout
+- `--defaults`: List shared defaults
 - `--profile`: Select a profile without activating it
 - `--json`: Print structured configuration data
-- Argument * (`choice:all,icons,colors,formatting,apps,files,profile,settings,environment,env`): Categories to list together; omit for all
+- Argument * (`config-list-filter`): Application followed by optional categories, or categories alone
+
+```sh
+dots config list tmux colors icons
+```
+
+```sh
+dots config list --app files settings --json
+```
 
 ## dots config migrate
 
@@ -1464,6 +1476,14 @@ dots debug test
 ```
 
 ```sh
+dots debug path --short
+```
+
+```sh
+dots debug command --all bat
+```
+
+```sh
 dots debug demo all --static
 ```
 
@@ -1500,12 +1520,27 @@ Check Dots platform, profiles, commands and startup
 
 ## dots debug command
 
-Explain Dots route resolution without execution
+Explain Dots route resolution or locate, show, and edit command sources
 
-`dots debug command [--json] -- ROUTE [ARG ...]`
+`dots debug command [--json] -- ROUTE [ARG ...] | {-a|--all|-s|--source|-e|--edit} NAME`
 
 - `--json`: Print versioned JSON
-- Argument * (`string`): Dots route after --; never executed
+- `--all`, `-a`: Show shell aliases and functions before executable matches on the full PATH
+- `--source`, `-s`: Show the selected alias declaration, function definition, or script
+- `--edit`, `-e`: Open the selected editable source file in your editor
+- Argument * (`string`): Alias, function, or executable name, or a Dots route and its arguments after --
+
+```sh
+dots debug command --all bat
+```
+
+```sh
+dots debug command --source dots-debug-path
+```
+
+```sh
+dots debug command --source ll
+```
 
 ## dots debug demo
 
@@ -1539,9 +1574,10 @@ dots debug demo spinner --loop
 
 Explain PATH order and executable shadowing
 
-`dots debug path [COMMAND] [--history] [--entry PATH] [--live|--isolated] [OPTIONS]`
+`dots debug path [COMMAND] [--history] [--entry PATH] [--live|--isolated] [OPTIONS] | --short [QUERY]`
 
 - `--json`: Print versioned JSON
+- `--short`, `-s`: Print one directory per line and highlight matching text
 - `--history`: Show chronological PATH changes
 - `--entry`: Filter a PATH entry
 - `--shell`: Select native shell
@@ -1552,7 +1588,7 @@ Explain PATH order and executable shadowing
 - `--timeout`: Seconds per run (1–300; default 30)
 - `--depth`: Maximum displayed nesting depth
 - `--limit`: Maximum displayed rows (1–10000)
-- Argument 1 (`string`): Executable name to locate
+- Argument 1 (`string`): Executable name to locate, or a literal PATH search in short mode
 
 ## dots debug record
 
@@ -5052,13 +5088,18 @@ Search local wiki pages
 
 ## dots wiki show
 
-Read a wiki page or canonical source
+Read a wiki page or one of its headings
 
-`dots wiki show PAGE [--source] [--raw]`
+`dots wiki show PAGE [HEADING] [--source] [--raw]`
 
 - `--source`: Read the canonical source document
 - `--raw`: Print exact Markdown bytes
 - Argument 1 (`wiki-page`): Wiki page ID
+- Argument 2 (`wiki-heading`): Heading text or #anchor within the page
+
+```sh
+dots wiki show Neovim 'Inspect and set up safely'
+```
 
 ## dots wttr
 
@@ -5153,6 +5194,96 @@ Print one weather field
 - `--help`, `-h`: Show usage without querying providers
 - `--version`, `-V`: Print version
 - Argument 1 (`choice:location,attribution,condition,code,icon,temperature,unit,feels_like,humidity,wind,wind_unit,wind_direction,precipitation,precipitation_unit,sunrise,sunset,daylight,age,stale,stale_marker,wind_icon,sunrise_icon,sunset_icon,humidity_icon,precip_icon,location_icon`): Weather field
+
+## dots www
+
+Open an HTTPS address, search Google or browse bookmarks
+
+`dots www [URL | TEXT... | --open URL | --search [TEXT...] | bookmarks [OPTIONS]]`
+
+- `--open`, `-o`: Open a secure URL or dotted hostname
+- `--search`, `-s`: Search Google for literal text
+- `--query`, `-q`: Search Google (also accepts the : shortcut)
+- `--google`, `-g`: Search Google
+- `--help`, `-h`: Show usage without opening a browser
+- Argument * (`string`): URL, search text, or bookmarks
+
+```sh
+dots www
+```
+
+```sh
+dots www example.com
+```
+
+```sh
+dots www --search "random string"
+```
+
+```sh
+dots www bookmarks
+```
+
+## dots www bookmarks
+
+Save, edit, remove, open and pick global or profile bookmarks
+
+`dots www bookmarks [edit [TARGET] | --edit [TARGET] | --add URL | --remove TARGET | --open TARGET | --pick] [--url URL] [--name NAME] [--icon GLYPH] [--global | --profile] [--inline | --popup]`
+
+- `--add`, `-a`: Save an HTTPS bookmark
+- `--save`: Save an HTTPS bookmark
+- `--edit`, `-e`: Edit a saved name or URL, or pick a bookmark interactively
+- `--url`: Set a new HTTPS address when editing
+- `--name`: Set the bookmark name (empty clears the name when editing)
+- `--icon`: Set a bookmark glyph (empty restores the automatic site icon)
+- `--open`, `-o`: Open a saved name or URL in the browser
+- `--remove`, `-r`: Remove a saved name or URL
+- `--pick`: Find and open a saved bookmark (default action)
+- `--popup`: Use a tmux popup for the picker or editor
+- `--inline`: Use the current terminal for the picker or editor
+- `--global`: Use the checkout-wide bookmarks
+- `--profile`: Use the active profile bookmarks
+- `--help`, `-h`: Show bookmark usage
+
+```sh
+dots www bookmarks --open dots
+```
+
+```sh
+dots www bookmarks --add example.com --name Example --icon '★'
+```
+
+```sh
+dots www bookmarks --edit Example --url https://example.org
+```
+
+## dots www bookmarks edit
+
+Edit a saved bookmark’s URL, name or icon
+
+`dots www bookmarks edit [NAME_OR_URL] [--url URL] [--name NAME] [--icon GLYPH] [--global | --profile] [--inline | --popup]`
+
+- `--url`: Replace the address with an HTTPS URL or dotted hostname
+- `--name`: Replace the name (empty clears it)
+- `--icon`: Replace the glyph (empty restores the automatic site icon)
+- `--global`: Edit a checkout-wide bookmark
+- `--profile`: Edit an active-profile bookmark
+- `--inline`: Use the current terminal for interactive editing
+- `--popup`: Use the originating tmux client for interactive editing
+- `--help`, `-h`: Show edit usage
+- Argument 1 (`string`): Saved name or URL (omit to choose interactively)
+
+```sh
+dots www bookmarks edit
+```
+
+```sh
+dots www bookmarks edit Example --url https://example.org --icon '★'
+```
+
+```sh
+dots www bookmarks edit Example --icon=
+```
 
 ## dots commands
 
