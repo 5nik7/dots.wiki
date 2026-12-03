@@ -1295,6 +1295,8 @@ Browse and edit shared preferences or explicit profile overrides
 
 - `--defaults`: Use shared preference defaults
 - `--profile`: Select a profile without activating it
+- `--highlights`: Select shared and custom Neovim colors or the full native highlight inventory
+- `--all-highlights`: Show all native Neovim highlights
 - `--json`: Print structured configuration data
 - `--query`: Initial browser search
 - `--client`: Initiating tmux client for browsing
@@ -1307,6 +1309,8 @@ Browse and edit configuration in a popup or terminal
 
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
+- `--highlights`: Select shared and custom Neovim colors or the full native highlight inventory
+- `--all-highlights`: Show all native Neovim highlights
 - `--query`: Initial browser search
 - `--client`: Initiating tmux client
 - `--json`: Print structured configuration without browsing
@@ -1349,8 +1353,18 @@ Read a configured profile option
 
 - `--defaults`: Use shared color and icon defaults
 - `--profile`: Select a profile without activating it
+- `--highlights`: Select shared and custom Neovim colors or the full native highlight inventory
+- `--all-highlights`: Show all native Neovim highlights
 - `--json`: Print structured configuration data
 - Argument 1 (`config-key`): Setting or full option; Tab lists full keys; .. then Tab browses branches
+
+```sh
+dots config get bash.colors.bg
+```
+
+```sh
+dots config get colors.bash.bg
+```
 
 ## dots config import
 
@@ -1379,11 +1393,17 @@ List configuration by application and category
 - `--classic`: Use the classic layout
 - `--defaults`: List shared defaults
 - `--profile`: Select a profile without activating it
+- `--highlights`: Select shared and custom Neovim colors or the full native highlight inventory
+- `--all-highlights`: Show all native Neovim highlights
 - `--json`: Print structured configuration data
 - Argument * (`config-list-filter`): Application followed by optional categories, or categories alone
 
 ```sh
 dots config list tmux colors icons
+```
+
+```sh
+dots config list nvim colors --all-highlights
 ```
 
 ```sh
@@ -1432,12 +1452,22 @@ Save a literal option or open its editor
 
 - `--defaults`: Edit shared visual, application and formatting defaults
 - `--profile`: Select a profile without activating it
+- `--highlights`: Select shared and custom Neovim colors or the full native highlight inventory
+- `--all-highlights`: Show all native Neovim highlights
 - `--no-refresh`: Save visual preferences without refreshing consumers
 - `--json`: Print structured configuration data
 - `--dry-run`: Preview without writing files
 - `--json-value`: Parse VALUE as literal JSON
 - Argument 1 (`config-key`): Setting or full option; Tab lists full keys; .. then Tab browses branches
 - Argument 2 (`config-value`): Literal value; omit in a terminal to open the editor
+
+```sh
+dots config set nvim.dashboard.header.mode static
+```
+
+```sh
+dots config set nvim.color_groups.borders.fg accent
+```
 
 ## dots config unset
 
