@@ -1521,7 +1521,7 @@ dots debug demo all --static
 
 Send a test Codex toast and configured Termux vibration
 
-`dots debug alert [--type regular|finished] [--json]`
+`dots debug alert [--type regular|finished|plan-ready] [--json]`
 
 - `--type`: Alert settings to test (default regular)
 - `--json`: Print versioned API results; still sends the test alert
