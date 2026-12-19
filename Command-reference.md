@@ -1888,7 +1888,8 @@ Install platform configurations with retained backups
 - `--resource`: Select enabled catalog IDs within Files; repeat
 - `--no-clear`: Retain the visible screen on wizard entry
 - `--no-logo`: Omit the wizard logo
-- `--with-dependencies`: Offer mapped missing prerequisites before preparation
+- `--with-dependencies`: Prepare missing prerequisites and selected shell tools (default)
+- `--no-dependencies`: Report missing dependencies without installing them
 - `--save-choices`: Save successful choices in the active profile
 - `--fonts`: Restore exact font preferences
 - `--font-target`: Select saved font targets; repeat
@@ -5347,6 +5348,7 @@ Print native shell initialization or explicitly set up files
 - `--verbose`, `-v`: Show setup actions and backups
 - `--bootstrap`: Print standalone missing-checkout startup bootstrap
 - `--setup`: Install platform configurations with retained backups
+- `--offline`: Refuse network preparation; use available inputs
 - `--dry-run`: Preview setup without writes
 - `--yes`: Approve setup without prompting
 - `--json`: Emit setup JSON
@@ -5359,7 +5361,8 @@ Print native shell initialization or explicitly set up files
 - `--resource`: Select enabled catalog IDs within Files; repeat
 - `--no-clear`: Retain the visible screen on wizard entry
 - `--no-logo`: Omit the wizard logo
-- `--with-dependencies`: Offer mapped missing prerequisites before preparation
+- `--with-dependencies`: Prepare missing prerequisites and selected shell tools (default)
+- `--no-dependencies`: Report missing dependencies without installing them
 - `--save-choices`: Save successful choices in the active profile
 - `--fonts`: Restore exact font preferences
 - `--font-target`: Select saved font targets; repeat
