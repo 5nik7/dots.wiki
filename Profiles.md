@@ -446,7 +446,7 @@ accepts an individual icon or color field. Existing `get` scalars and get/list
 JSON keep their saved-configuration contracts; the browser’s Details view shows
 the effective values alongside saved ones.
 
-`codex.icon` is the shared Codex glyph. Use `tmux.icons.codex` to give tmux its own glyph. The [harness markers](Configuration#harness-icons-and-subagents) use separate `icons.tmux.harness` preferences. Termux selects the Codex and Claude glyphs, the text Pi and superscript counts. Todo window icons have separate roles. Earlier spellings and migration examples appear in [application identities](Configuration#application-identities).
+`codex.icon` is the shared Codex glyph. Use `tmux.icons.codex` to give tmux its own glyph. The [harness markers](Configuration#harness-icons-and-subagents) use separate `icons.tmux.harness` preferences. Termux selects the [weekly quota slice](Configuration#show-weekly-quota-in-the-harness-icon) for Codex, the Claude glyph and the text Pi. The profile inherits separate [number styles](Configuration#choose-number-styles) for tabs, sessions, windows and subagents. [Status presets](Configuration#choose-a-status-icon) can temporarily replace the harness identity. The Todo popup window name has its own icon and yields to a visible marker. Earlier spellings and migration examples appear in [application identities](Configuration#application-identities).
 
 The supported-control catalog filters new edits, app choices and completion.
 Existing unused entries are retained and explain reports them as unsupported;
