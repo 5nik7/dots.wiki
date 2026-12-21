@@ -1486,7 +1486,7 @@ Remove a profile option override
 
 Inspect and diagnose Dots without automatic repairs
 
-`dots debug check|startup|path|command|cache|test|record|alert|demo [OPTIONS]`
+`dots debug check|startup|path|command|cache|test|record|alert|demo|progress|spinner|progbar [OPTIONS]`
 
 
 ```sh
@@ -1515,6 +1515,18 @@ dots debug command --all bat
 
 ```sh
 dots debug demo all --static
+```
+
+```sh
+dots debug progress
+```
+
+```sh
+dots debug spinner
+```
+
+```sh
+dots debug progbar nerd-font
 ```
 
 ## dots debug alert
@@ -1620,6 +1632,54 @@ Explain PATH order and executable shadowing
 - `--limit`: Maximum displayed rows (1–10000)
 - Argument 1 (`string`): Executable name to locate, or a literal PATH search in short mode
 
+## dots debug progbar
+
+Preview progress bar presets by number or name
+
+`dots debug progbar [all|ID|NAME] [--static] [--duration SECONDS] [--loop] [--json]`
+
+- `--static`: Show partially filled bars without animation
+- `--duration`: Seconds per pass from 1 to 60 (default 4)
+- `--loop`: Repeat the preview until Ctrl-C in a terminal
+- `--json`: Print preset numbers and names without animation
+- Argument 1 (`choice:all,0,1,2,default,nerd-font,ascii`): Progress bar number or name (default all)
+
+```sh
+dots debug progbar
+```
+
+```sh
+dots debug progbar nerd-font --duration 6
+```
+
+```sh
+dots debug progbar 1 --static
+```
+
+## dots debug progress
+
+Preview every spinner and progress bar preset
+
+`dots debug progress [all] [--static] [--duration SECONDS] [--loop] [--json]`
+
+- `--static`: Show frame sequences and partially filled bars without animation
+- `--duration`: Seconds per preset family from 1 to 60 (default 4)
+- `--loop`: Repeat both preset families until Ctrl-C in a terminal
+- `--json`: Print both lists of preset numbers and names without animation
+- Argument 1 (`choice:all`): Preview all spinners followed by all progress bars (default)
+
+```sh
+dots debug progress
+```
+
+```sh
+dots debug progress all --static
+```
+
+```sh
+dots debug progress --duration 6 --loop
+```
+
 ## dots debug record
 
 Inspect or configure opt-in PATH recording
@@ -1652,6 +1712,34 @@ Print native shell code to stop PATH recording
 `dots debug record stop [--shell SHELL]`
 
 - `--shell`: Native shell for generated code
+
+## dots debug spinner
+
+Preview spinner presets by number or name
+
+`dots debug spinner [all|ID|NAME] [--static] [--duration SECONDS] [--loop] [--json]`
+
+- `--static`: Show the frame sequences without animation
+- `--duration`: Seconds per pass from 1 to 60 (default 4)
+- `--loop`: Repeat the preview until Ctrl-C in a terminal
+- `--json`: Print preset numbers and names without animation
+- Argument 1 (`choice:all,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,ascii,braille,pulse,arrows,blocks,quadrants,box,triangles,square,circle,halves,braille-ring,dots,stars,braille-dot,waves,corners,arcs,diamonds,hourglass,nerd-font,ellipsis`): Spinner number or name (default all)
+
+```sh
+dots debug spinner
+```
+
+```sh
+dots debug spinner 20 --loop
+```
+
+```sh
+dots debug spinner ellipsis
+```
+
+```sh
+dots debug spinner nerd-font --static
+```
 
 ## dots debug startup
 
