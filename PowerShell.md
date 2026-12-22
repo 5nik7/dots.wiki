@@ -2,6 +2,11 @@
 
 # Native PowerShell
 
+`dots zsh history` shares the static command tree and Python controller.
+Native Windows supports help and completion. History operations return 1
+before opening any files in a Windows or WSL history store. See the
+[platform boundary](Platforms#zsh-history).
+
 Current native fixture evidence is recorded in the
 [Overkill implementation plan](https://github.com/5nik7/dots/blob/main/plans/overkill-parity.md). Startup caches are
 UTF-8 with a BOM for PowerShell 5.1 Unicode paths; their metadata hashes the exact

@@ -4,6 +4,14 @@
 
 The file catalog resolves `${PROFILE}` against the declaring profile and `${THEME}` against the platform’s state root. Native app targets and Windows link capability use the platform adapters. WSL uses its own profile and state store.
 
+## Zsh history
+
+[Zsh history maintenance](Environment#review-zsh-history) targets
+the local user's `~/.zsh_history` on Termux, Linux and WSL. Use the native
+home inside each context. Native Windows PowerShell exposes help and completion
+and reports the unsupported operation without accessing PSReadLine or WSL.
+Native desktop verification is tracked in the [history plan](https://github.com/5nik7/dots/blob/main/plans/zsh-history.md).
+
 ## Termux package frontend
 
 Termux resolves APT or pacman from `TERMUX_APP_PACKAGE_MANAGER`, the official helper and local database evidence. Only active Termux APT can select installed `akg`. The [frontend setting](Packages#termux-package-frontend) defaults to automatic detection. The pkg path retains its APT mirror check and pacman flags. Direct [akg completion](Shell-startup#termux-akg-completion) is scoped to Termux shell initialization. Linux, WSL and native Windows package behavior and destinations are unchanged. Live upgrades and native Linux, WSL and Windows acceptance remain separate checks.

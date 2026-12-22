@@ -5404,6 +5404,62 @@ dots www bookmarks edit Example --url https://example.org --icon '★'
 dots www bookmarks edit Example --icon=
 ```
 
+## dots zsh
+
+Maintain Zsh history
+
+`dots zsh history [COMMAND] [OPTIONS]`
+
+
+```sh
+dots zsh history
+```
+
+## dots zsh history
+
+Preview Zsh history cleanup without showing commands
+
+`dots zsh history [COMMAND] [OPTIONS]`
+
+- `--json`: Print redacted schema-1 counts
+- `--ignore-trailing-whitespace`: Group single-line commands differing only in trailing spaces or tabs
+
+```sh
+dots zsh history clean
+```
+
+## dots zsh history backups
+
+List private Zsh history backups and interrupted transactions
+
+`dots zsh history backups [OPTIONS]`
+
+- `--json`: Print schema-1 transaction metadata
+
+## dots zsh history clean
+
+Review masked Zsh history entries before removing them
+
+`dots zsh history clean [OPTIONS]`
+
+- `--ignore-trailing-whitespace`: Group single-line commands differing only in trailing spaces or tabs
+
+## dots zsh history recover
+
+Roll back an interrupted Zsh history transaction
+
+`dots zsh history recover ID`
+
+- Argument 1 (`string`): Full transaction ID from dots zsh history backups
+
+## dots zsh history undo
+
+Undo a Zsh history change, preserving verified later appends
+
+`dots zsh history undo ID`
+
+- Argument 1 (`string`): Full transaction ID from dots zsh history backups
+
 ## dots commands
 
 List or validate registered commands
