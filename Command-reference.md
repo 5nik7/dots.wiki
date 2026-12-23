@@ -1723,7 +1723,7 @@ Preview spinner presets by number or name
 - `--duration`: Seconds per pass from 1 to 60 (default 4)
 - `--loop`: Repeat the preview until Ctrl-C in a terminal
 - `--json`: Print preset numbers and names without animation
-- Argument 1 (`choice:all,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,ascii,braille,pulse,arrows,blocks,quadrants,box,triangles,square,circle,halves,braille-ring,dots,stars,braille-dot,waves,corners,arcs,diamonds,hourglass,nerd-font,ellipsis`): Spinner number or name (default all)
+- Argument 1 (`choice:all,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,ascii,braille,pulse,arrows,blocks,quadrants,box,triangles,square,circle,halves,braille-ring,dots,stars,braille-dot,waves,corners,arcs,diamonds,hourglass,nerd-font,ellipsis,counting-rods`): Spinner number or name (default all)
 
 ```sh
 dots debug spinner
@@ -4472,6 +4472,25 @@ Inspect a profile definition and resolved layers
 - `--verbose`, `-v`: Show additional resolution evidence
 - Argument 1 (`profile-id`): Profile ID; defaults to the current profile
 
+## dots termux title
+
+Preview or update the current Termux drawer title
+
+`dots termux title [--apply | --text TEXT | --clear] [--json]`
+
+- `--apply`: Set the current tab to the computed title
+- `--text`: Temporarily set a literal title until the next context change
+- `--clear`: Temporarily clear the title while preserving the Android name
+- `--json`: Print a versioned result without terminal controls
+
+```sh
+dots termux title
+```
+
+```sh
+dots termux title --text Build
+```
+
 ## dots theme
 
 Inspect, select and manage themes and their collection
@@ -4876,6 +4895,52 @@ Browse goals in the shared popup
 dots todo browse --help
 ```
 
+## dots todo codex
+
+Browse Codex threads, goals and plans
+
+`dots todo codex [ID | --thread THREAD] [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--thread`: Exact Codex thread ID
+- `--archived`: Include archived threads
+- `--query`: Search the Codex browser
+- `--objective`: Set the Codex goal objective
+- `--plan-text`: Save the supplied plan text
+- `--revision`: Select a saved plan revision
+- `--promote`: Promote a selected Codex item to a Todo goal
+- `--open`: Open the selected Codex thread
+- `--save`: Save without starting work
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+
+```sh
+dots todo codex --help
+```
+
+## dots todo conflicts
+
+Review or resolve synchronization conflicts
+
+`dots todo conflicts [ID] [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--resolve`: Choose the source for a conflict resolution
+- `--field`: Select the conflicting field
+- `--value`: Supply the merged field value
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+
+```sh
+dots todo conflicts --help
+```
+
 ## dots todo done
 
 Complete a goal
@@ -4919,6 +4984,25 @@ Edit goal fields
 
 ```sh
 dots todo edit --help
+```
+
+## dots todo link
+
+Link a Todo goal to a Codex thread
+
+`dots todo link ID --thread THREAD [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--thread`: Exact Codex thread ID
+- `--replace`: Replace an existing thread association
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+
+```sh
+dots todo link --help
 ```
 
 ## dots todo list
@@ -5003,6 +5087,23 @@ Print the selected goal storage path
 dots todo path --help
 ```
 
+## dots todo pause
+
+Pause the linked Codex goal
+
+`dots todo pause ID [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+
+```sh
+dots todo pause --help
+```
+
 ## dots todo plan
 
 Open the goal and its subtree in Codex Plan Mode
@@ -5078,6 +5179,42 @@ Restore a removed goal
 dots todo restore --help
 ```
 
+## dots todo run
+
+Start or resume the linked Codex goal
+
+`dots todo run ID [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--objective`: Set the Codex goal objective
+- `--save`: Save without starting work
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+
+```sh
+dots todo run --help
+```
+
+## dots todo service
+
+Manage the Todo synchronization service
+
+`dots todo service {enable, disable, start, stop, status, uninstall, foreground} [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+- Argument 1 (`choice:enable,disable,start,stop,status,uninstall,foreground`): Service action
+
+```sh
+dots todo service --help
+```
+
 ## dots todo show
 
 Show a goal and its subgoals
@@ -5112,6 +5249,40 @@ Mark a goal in progress
 
 ```sh
 dots todo start --help
+```
+
+## dots todo sync
+
+Reconcile Todo and Codex
+
+`dots todo sync [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--history`: Include historical Codex threads
+- `--status`: Show synchronization status without applying changes
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+
+```sh
+dots todo sync --help
+```
+
+## dots todo unlink
+
+Detach the Codex thread without deleting it
+
+`dots todo unlink ID [OPTIONS]`
+
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+
+```sh
+dots todo unlink --help
 ```
 
 ## dots wiki
@@ -5222,7 +5393,7 @@ dots wiki show Neovim 'Inspect and set up safely'
 
 ## dots wttr
 
-Show weather, query fields or browse forecasts
+Show weather, browse forecasts or configure wttr
 
 `dots wttr [LOCATION|COMMAND|STOCK_OPTIONS] [OPTIONS]`
 
@@ -5241,7 +5412,7 @@ Show weather, query fields or browse forecasts
 - `--refresh`, `-r`: Refresh now, overriding freshness and cooldown
 - `--cached`: Read only; never spawn, locate, lock or write
 - `--allow-stale`: Allow marked weather up to max_stale age
-- `--config`, `-C`: Use this TOML configuration file
+- `--config`, `-C`: Use a TOML file, or open Config when first and followed by an action or nothing
 - `--timeout`, `-t`: Total refresh deadline (1–60 seconds)
 - `--color`: Human and widget output colors
 - `--icons`: Weather icons (widget auto uses icons)
@@ -5260,7 +5431,7 @@ Browse weather with session location and unit controls
 - `--days`, `-d`: Number of forecast days (default: 3)
 - `--units`, `-u`: Temperature, wind and precipitation units
 - `--language`, `-L`: Weather description language (default: en)
-- `--config`, `-C`: Use this TOML configuration file
+- `--config`, `-C`: Use a TOML file, or open Config when first and followed by an action or nothing
 - `--timeout`, `-t`: Total refresh deadline (1–60 seconds)
 - `--color`: Human and widget output colors
 - `--icons`: Weather icons (widget auto uses icons)
@@ -5284,6 +5455,75 @@ Generate or explicitly install weather completions
 - `--help`, `-h`: Show usage without querying providers
 - Argument 1 (`choice:bash,zsh,fish,powershell`): Completion shell
 
+## dots wttr config
+
+Browse native weather settings
+
+`dots wttr config [list|ls|get|set] [OPTIONS]`
+
+- `--list`: List native weather settings and values
+- `--json`, `-j`: Print structured weather configuration data
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--help`, `-h`: Show usage without querying providers
+
+```sh
+dots wttr --config get unit_icon
+```
+
+## dots wttr config get
+
+Inspect a native weather setting
+
+`dots wttr config get [KEY] [OPTIONS]`
+
+- `--json`, `-j`: Print structured weather configuration data
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--help`, `-h`: Show usage without querying providers
+- Argument 1 (`config-key`): Native weather setting, such as units or unit_icon
+
+## dots wttr config list
+
+List native weather settings and values
+
+`dots wttr config list [OPTIONS]`
+
+- `--json`, `-j`: Print structured weather configuration data
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--help`, `-h`: Show usage without querying providers
+
+## dots wttr config ls
+
+List native weather settings and values
+
+`dots wttr config ls [OPTIONS]`
+
+- `--json`, `-j`: Print structured weather configuration data
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--help`, `-h`: Show usage without querying providers
+
+## dots wttr config set
+
+Save a weather setting or open its editor
+
+`dots wttr config set [KEY [VALUE]] [OPTIONS]`
+
+- `--json`, `-j`: Print structured weather configuration data
+- `--json-value`: Parse the supplied value as JSON
+- `--dry-run`: Preview the edit without saving
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--help`, `-h`: Show usage without querying providers
+- Argument 1 (`config-key`): Native weather setting, such as units or unit_icon
+- Argument 2 (`config-value`): New value, or omit to open the editor
+
+```sh
+dots wttr config set unit_icon nerdfont
+```
+
 ## dots wttr get
 
 Print one weather field
@@ -5305,7 +5545,7 @@ Print one weather field
 - `--refresh`, `-r`: Refresh now, overriding freshness and cooldown
 - `--cached`: Read only; never spawn, locate, lock or write
 - `--allow-stale`: Allow marked weather up to max_stale age
-- `--config`, `-C`: Use this TOML configuration file
+- `--config`, `-C`: Use a TOML file, or open Config when first and followed by an action or nothing
 - `--timeout`, `-t`: Total refresh deadline (1–60 seconds)
 - `--color`: Human and widget output colors
 - `--icons`: Weather icons (widget auto uses icons)
@@ -5313,6 +5553,25 @@ Print one weather field
 - `--help`, `-h`: Show usage without querying providers
 - `--version`, `-V`: Print version
 - Argument 1 (`choice:location,attribution,condition,code,icon,temperature,unit,feels_like,humidity,wind,wind_unit,wind_direction,precipitation,precipitation_unit,sunrise,sunset,daylight,age,stale,stale_marker,wind_icon,sunrise_icon,sunset_icon,humidity_icon,precip_icon,location_icon`): Weather field
+
+## dots wttr set
+
+Save a weather setting or open its editor
+
+`dots wttr set [KEY [VALUE]] [OPTIONS]`
+
+- `--json`, `-j`: Print structured weather configuration data
+- `--json-value`: Parse the supplied value as JSON
+- `--dry-run`: Preview the edit without saving
+- `--color`: Human and widget output colors
+- `--icons`: Weather icons (widget auto uses icons)
+- `--help`, `-h`: Show usage without querying providers
+- Argument 1 (`config-key`): Native weather setting, such as units or unit_icon
+- Argument 2 (`config-value`): New value, or omit to open the editor
+
+```sh
+dots wttr set unit_icon nerdfont
+```
 
 ## dots www
 

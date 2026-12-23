@@ -40,6 +40,7 @@
 **Tools and troubleshooting**
 
 - [Keybinding reference](Keybindings)
+- [Termux sessions and Android add-ons](Termux)
 - [Tmux sessions and status](Tmux)
 - [Debugging](Debug)
 - [Weather](Weather)
