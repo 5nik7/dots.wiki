@@ -1911,6 +1911,7 @@ Create or edit source and destination mappings with optional live apply
 - `--app`: Application for a new mapping
 - `--category`: Set the mapping's category in the selected profile
 - `--strategy`: Source strategy; live copy is unsupported
+- `--profile`: Edit mappings for this profile or named override
 - `--platform`: Edit this platform's base profile (default: active profile)
 - `--platforms`: Resource eligibility in the core registry
 - `--apply`: Also reconcile live links on this platform
@@ -4379,12 +4380,29 @@ Alias for export --update
 
 ## dots profile
 
-Inspect and validate active or available platform profiles
+Inspect platform profiles and manage named overrides
 
 `dots profile [SUBCOMMAND] [OPTIONS]`
 
 - `--json`: Print structured profile information
 - `--verbose`, `-v`: Show additional resolution evidence
+
+## dots profile activate
+
+Select named overrides for this checkout and platform
+
+`dots profile activate [PLATFORM@NAME] [OPTIONS]`
+
+- `--pick`: Choose a profile interactively
+- `--dry-run`: Preview changes without writing
+- `--yes`: Approve the explicit change without a prompt
+- `--json`: Print JSON with --dry-run or --yes
+- `--verbose`, `-v`: Show scope and activation details
+- Argument 1 (`profile-local`): Named overrides such as windows@work
+
+```sh
+dots profile activate windows@work --dry-run
+```
 
 ## dots profile check
 
@@ -4406,6 +4424,57 @@ Inspect profile command contributions
 - `--json`: Print versioned JSON
 - `--verbose`, `-v`: Show additional resolution evidence
 - Argument 1 (`profile-id`): Profile ID; defaults to the current profile
+
+## dots profile create
+
+Create named overrides for a platform profile
+
+`dots profile create [PLATFORM@NAME] [OPTIONS]`
+
+- `--pick`: Choose a profile interactively
+- `--description`: Single-line description, empty to clear
+- `--dry-run`: Preview changes without writing
+- `--yes`: Approve the explicit change without a prompt
+- `--json`: Print JSON with --dry-run or --yes
+- `--verbose`, `-v`: Show scope and activation details
+- Argument 1 (`string`): Named overrides such as windows@work
+
+```sh
+dots profile create windows@work --dry-run
+```
+
+## dots profile deactivate
+
+Return this checkout to the detected platform profile
+
+`dots profile deactivate [OPTIONS]`
+
+- `--dry-run`: Preview changes without writing
+- `--yes`: Approve the explicit change without a prompt
+- `--json`: Print JSON with --dry-run or --yes
+- `--verbose`, `-v`: Show scope and activation details
+
+```sh
+dots profile deactivate --dry-run
+```
+
+## dots profile edit
+
+Edit a named profile description, settings or file mappings
+
+`dots profile edit [PLATFORM@NAME] [OPTIONS]`
+
+- `--pick`: Choose a profile interactively
+- `--description`: Single-line description, empty to clear
+- `--dry-run`: Preview changes without writing
+- `--yes`: Approve the explicit change without a prompt
+- `--json`: Print JSON with --dry-run or --yes
+- `--verbose`, `-v`: Show scope and activation details
+- Argument 1 (`profile-name`): Named overrides such as windows@work
+
+```sh
+dots profile edit windows@work --description "Work" --dry-run
+```
 
 ## dots profile env
 
