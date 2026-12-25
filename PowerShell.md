@@ -40,6 +40,14 @@ Native help shares the configurable `colors.cli.help.*` roles and `cli.tagline` 
 
 Native PowerShell accepts `files add -g`, `files link` / `ln` with positional or named paths, and `files find` / `fd`. Quote portable paths such as '${PROFILE}/config/example' or pass native absolute paths. The Dots profile directory is available as `$env:PROFILE`. PowerShell retains its own `$PROFILE` automatic variable. `$env:THEME` points to the native active-theme directory. See [managed files](Files#add-link-and-find).
 
+## Theme reports and exports
+
+Native PowerShell uses the [theme color reports](Themes#color-tables).
+`theme catppuccin mocha --array | ConvertFrom-Json` reads ordered records.
+`--raw` writes prefixed assignments such as `$dots_color_blue` to keep automatic
+variables safe. Generated initialization exposes `$dots_colors.blue.bg` and
+`$dots_colors.blue['24']`. The standalone object API retains its own methods.
+
 ## Web links and bookmarks
 
 `www` and `dots www` open HTTPS addresses using the Windows default browser. The bookmark picker runs inline in native PowerShell. `--profile` addresses the active Dots profile directory. [Web links and bookmarks](Shell-utilities#web-links-and-bookmarks)
@@ -378,7 +386,12 @@ The [Codex attention bridge](Themes#codex-attention-notifications) has no native
 
 ## Todo
 
-`todo.ps1` forwards literal arguments directly to the shared standalone controller. `dots.ps1 todo` pins the Dots checkout; standalone invocation detects a project or uses global scope. Native completion preserves this distinction and reads aliases, UUIDs and tags on demand. Alias editing, schema-2 JSON and the note append route use the same controller as Bash. The popup uses native terminal FZF and a PowerShell preview command, never Bash/WSL. The installer includes `todo.ps1`; skill links retain existing privilege/refusal rules. Native PowerShell 5.1/7 runtime, completion and terminal acceptance for todo is pending; Python bridge fixtures are separate evidence. See [todo](Todo).
+Use `$env:EDITOR = 'nvim'` with `todo edit LABEL --field notes --editor` or
+`todo note LABEL --editor`. On Windows, select a native executable such as
+`nvim.exe` that waits for editing to finish. The [editor preference](Configuration#todo-editing)
+and field picker are shared with the other platforms.
+
+`todo.ps1` forwards literal arguments directly to the shared standalone controller. `dots.ps1 todo` pins the Dots checkout; standalone invocation detects a project or uses global scope. Native completion preserves this distinction and reads labels, aliases, UUIDs and tags on demand. Quote explicit aliases that start with `@`, as in `todo show '@dead'`. Label assignment and review, alias editing, schema-2 goal JSON and the note append route use the same controller as Bash. The popup uses native terminal FZF and a PowerShell preview command, never Bash/WSL. The installer includes `todo.ps1`; skill links retain existing privilege/refusal rules. Native PowerShell 5.1/7 runtime, completion and terminal acceptance for todo is pending; Python bridge fixtures are separate evidence. See [todo](Todo).
 
 Todo planning shares `todo plan ID [--new] [--dry-run]`, brief export, completion and popup actions across Bash and native PowerShell. Termux uses the existing codex-termux runit connection; native Linux/WSL/Windows use native Codex daemon/proxy capabilities, with runtime acceptance pending outside the isolated Termux fixture. Windows uses the current terminal and native Set-Clipboard, with no tmux or WSL translation; app installation destinations are unchanged. See [Todo planning](Todo#plan-a-goal-in-codex).
 

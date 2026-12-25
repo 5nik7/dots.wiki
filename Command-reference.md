@@ -4631,10 +4631,11 @@ Query a theme color
 
 ## dots theme colors
 
-Query, edit and export theme file and Git styles
+List theme colors, preview syntax and manage file and Git styles
 
-`dots theme colors [type|mime|extension|git|match|parse|export|set|reset] [ARGS]`
+`dots theme colors [styles|syntax|type|mime|extension|git|match|parse|export|set|reset] [ARGS]`
 
+- `--native`: List only the native palette
 - `--theme`: Inspect a theme or edit its overrides
 - `--configured`: Preview saved unpublished rules
 - `--json`: Structured data
@@ -4656,7 +4657,7 @@ Query, edit and export theme file and Git styles
 - `--reversed`: Set reversed attribute
 - `--hidden`: Set hidden attribute
 - `--crossed`: Set crossed attribute
-- Argument 1 (`choice:type,mime,extension,git,match,parse,export,set,reset`): Color operation
+- Argument 1 (`choice:styles,syntax,type,mime,extension,git,match,parse,export,set,reset`): Color operation
 - Argument 2 (`file-color-key`): Style key or operation target
 - Argument 3 (`file-color-key`): Style key
 
@@ -4845,10 +4846,12 @@ Switch application themes
 
 ## dots theme show
 
-Preview theme colors and file styles
+Inspect theme colors, styles or syntax
 
-`dots theme show [ID] [--native]`
+`dots theme show [ID] [--native|--styles|--syntax]`
 
+- `--styles`: Show file types, MIME rules, extension rules and Git styles
+- `--syntax`: Show a syntax sample
 - `--native`: Show upstream palette colors
 - Argument 1 (`theme-id`): Theme identifier
 
@@ -4887,6 +4890,8 @@ Browse goals for the Dots project
 - `--all`: Include completed goals
 - `--removed`: Select removed goals
 - `--list-type`: Human list layout; tree includes read-only ancestors
+- `--editor`: Use $EDITOR for interactive field edits and new notes
+- `--no-editor`: Use built-in prompts even when todo.use_editor is enabled
 - `--print`: Print goals without browsing
 - `--json`: Print versioned JSON without interaction
 - `--markdown`: Export readable Markdown
@@ -4906,13 +4911,14 @@ Create a goal or subgoal
 - `--project`: Use this project directory (standalone todo only)
 - `--color`: Color mode
 - `--icons`: Icon mode
-- `--alias`: Explicit unique name for this goal
+- `--label`: Set a unique label (defaults to a short name from the title on add)
+- `--alias`: Explicit unique alias for this goal
 - `--notes`: Goal notes
 - `--priority`: Goal priority
 - `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
 - `--due`: Due date in YYYY-MM-DD format
 - `--accept`: Acceptance criterion; repeat for several
-- `--parent`: Parent goal ID for a new subgoal
+- `--parent`: Parent label, alias or UUID for a new subgoal
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
 - Argument 1 (`string`): Goal title
@@ -4925,13 +4931,13 @@ dots todo add "A new goal"
 
 Print a read-only /plan brief for the goal and its subtree
 
-`dots todo brief ID [OPTIONS]`
+`dots todo brief LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
 - `--color`: Color mode
 - `--icons`: Icon mode
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo brief --help
@@ -4955,6 +4961,8 @@ Browse goals in the shared popup
 - `--all`: Include completed goals
 - `--removed`: Select removed goals
 - `--list-type`: Human list layout; tree includes read-only ancestors
+- `--editor`: Use $EDITOR for interactive field edits and new notes
+- `--no-editor`: Use built-in prompts even when todo.use_editor is enabled
 - `--print`: Print goals without browsing
 - `--json`: Print versioned JSON without interaction
 - `--markdown`: Export readable Markdown
@@ -4968,7 +4976,7 @@ dots todo browse --help
 
 Browse Codex threads, goals and plans
 
-`dots todo codex [ID | --thread THREAD] [OPTIONS]`
+`dots todo codex [LABEL | --thread THREAD] [OPTIONS]`
 
 - `--color`: Color mode
 - `--icons`: Icon mode
@@ -4984,7 +4992,7 @@ Browse Codex threads, goals and plans
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
 - `--yes`: Confirm the requested change without prompting
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo codex --help
@@ -4994,7 +5002,7 @@ dots todo codex --help
 
 Review or resolve synchronization conflicts
 
-`dots todo conflicts [ID] [OPTIONS]`
+`dots todo conflicts [LABEL] [OPTIONS]`
 
 - `--color`: Color mode
 - `--icons`: Icon mode
@@ -5004,7 +5012,7 @@ Review or resolve synchronization conflicts
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
 - `--yes`: Confirm the requested change without prompting
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo conflicts --help
@@ -5014,7 +5022,7 @@ dots todo conflicts --help
 
 Complete a goal
 
-`dots todo done ID [OPTIONS]`
+`dots todo done LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
@@ -5022,7 +5030,7 @@ Complete a goal
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo done --help
@@ -5032,14 +5040,18 @@ dots todo done --help
 
 Edit goal fields
 
-`dots todo edit ID [OPTIONS]`
+`dots todo edit LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
 - `--color`: Color mode
 - `--icons`: Icon mode
+- `--field`: Open one field directly, for example --field notes --editor
+- `--editor`: Use $EDITOR for interactive field edits and new notes
+- `--no-editor`: Use built-in prompts even when todo.use_editor is enabled
 - `--title`: Replacement goal title
-- `--alias`: Explicit unique name for this goal
+- `--label`: Set a unique label (defaults to a short name from the title on add)
+- `--alias`: Explicit unique alias for this goal
 - `--notes`: Goal notes
 - `--priority`: Goal priority
 - `--tag`: Goal tag; repeat to filter or set tags; project tag is retained
@@ -5049,17 +5061,37 @@ Edit goal fields
 - `--clear`: Clear a field; repeat for several; clearing tags retains the project tag
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo edit --help
+```
+
+## dots todo labels
+
+Review or save missing labels for all goals in this scope
+
+`dots todo labels [OPTIONS]`
+
+- `--global`: Use global goals (standalone todo only)
+- `--project`: Use this project directory (standalone todo only)
+- `--color`: Color mode
+- `--icons`: Icon mode
+- `--set`: Correct a proposed label with FULL_UUID=LABEL, repeatable
+- `--expect`: Require the exact review token from a previous labels preview
+- `--dry-run`: Preview without changing storage
+- `--json`: Print versioned JSON without interaction
+- `--yes`: Confirm the requested change without prompting
+
+```sh
+dots todo labels --help
 ```
 
 ## dots todo link
 
 Link a Todo goal to a Codex thread
 
-`dots todo link ID --thread THREAD [OPTIONS]`
+`dots todo link LABEL --thread THREAD [OPTIONS]`
 
 - `--color`: Color mode
 - `--icons`: Icon mode
@@ -5068,7 +5100,7 @@ Link a Todo goal to a Codex thread
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
 - `--yes`: Confirm the requested change without prompting
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo link --help
@@ -5126,15 +5158,17 @@ dots todo next --help
 
 Append details to goal notes
 
-`dots todo note ID [TEXT] [OPTIONS]`
+`dots todo note LABEL [TEXT] [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
 - `--color`: Color mode
 - `--icons`: Icon mode
+- `--editor`: Use $EDITOR for interactive field edits and new notes
+- `--no-editor`: Use built-in prompts even when todo.use_editor is enabled
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 - Argument 2 (`string`): Text to append
 
 ```sh
@@ -5160,14 +5194,14 @@ dots todo path --help
 
 Pause the linked Codex goal
 
-`dots todo pause ID [OPTIONS]`
+`dots todo pause LABEL [OPTIONS]`
 
 - `--color`: Color mode
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
 - `--yes`: Confirm the requested change without prompting
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo pause --help
@@ -5177,7 +5211,7 @@ dots todo pause --help
 
 Open the goal and its subtree in Codex Plan Mode
 
-`dots todo plan ID [OPTIONS]`
+`dots todo plan LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
@@ -5185,7 +5219,7 @@ Open the goal and its subtree in Codex Plan Mode
 - `--icons`: Icon mode
 - `--new`: Create a new linked Codex thread; retain the previous conversation
 - `--dry-run`: Preview without changing storage
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo plan --help
@@ -5195,7 +5229,7 @@ dots todo plan --help
 
 Reversibly remove a goal
 
-`dots todo remove ID [OPTIONS]`
+`dots todo remove LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
@@ -5205,7 +5239,7 @@ Reversibly remove a goal
 - `--yes`: Confirm removal without prompting
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo remove --help
@@ -5215,7 +5249,7 @@ dots todo remove --help
 
 Reopen a completed or blocked goal
 
-`dots todo reopen ID [OPTIONS]`
+`dots todo reopen LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
@@ -5223,7 +5257,7 @@ Reopen a completed or blocked goal
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo reopen --help
@@ -5233,7 +5267,7 @@ dots todo reopen --help
 
 Restore a removed goal
 
-`dots todo restore ID [OPTIONS]`
+`dots todo restore LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
@@ -5242,7 +5276,7 @@ Restore a removed goal
 - `--recursive`: Remove or restore the complete subtree
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo restore --help
@@ -5252,7 +5286,7 @@ dots todo restore --help
 
 Start or resume the linked Codex goal
 
-`dots todo run ID [OPTIONS]`
+`dots todo run LABEL [OPTIONS]`
 
 - `--color`: Color mode
 - `--icons`: Icon mode
@@ -5261,7 +5295,7 @@ Start or resume the linked Codex goal
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
 - `--yes`: Confirm the requested change without prompting
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo run --help
@@ -5288,7 +5322,7 @@ dots todo service --help
 
 Show a goal and its subgoals
 
-`dots todo show ID [OPTIONS]`
+`dots todo show LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
@@ -5296,7 +5330,7 @@ Show a goal and its subgoals
 - `--icons`: Icon mode
 - `--json`: Print versioned JSON without interaction
 - `--markdown`: Export readable Markdown
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo show --help
@@ -5306,7 +5340,7 @@ dots todo show --help
 
 Mark a goal in progress
 
-`dots todo start ID [OPTIONS]`
+`dots todo start LABEL [OPTIONS]`
 
 - `--global`: Use global goals (standalone todo only)
 - `--project`: Use this project directory (standalone todo only)
@@ -5314,7 +5348,7 @@ Mark a goal in progress
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo start --help
@@ -5341,14 +5375,14 @@ dots todo sync --help
 
 Detach the Codex thread without deleting it
 
-`dots todo unlink ID [OPTIONS]`
+`dots todo unlink LABEL [OPTIONS]`
 
 - `--color`: Color mode
 - `--icons`: Icon mode
 - `--dry-run`: Preview without changing storage
 - `--json`: Print versioned JSON without interaction
 - `--yes`: Confirm the requested change without prompting
-- Argument 1 (`todo-id`): Goal UUID, prefix or alias
+- Argument 1 (`todo-id`): Goal label, alias, UUID or unique prefix
 
 ```sh
 dots todo unlink --help
