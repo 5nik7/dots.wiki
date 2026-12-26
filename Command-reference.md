@@ -2905,6 +2905,23 @@ Inspect repository and remote metadata
 - `--view`: Select the human output view
 - `--short`, `-s`: Show compact output
 
+## dots git it mux
+
+Render local Git status for tmux, including registered parents and descendants
+
+`dots git it mux [OPTIONS]`
+
+- `--directory`, `-C`: Inspect this directory (default is the caller's directory)
+- `--json`: Print the complete schema-1 snapshot
+- `--plain`: Print one unstyled line
+- `--width`: Fit a positive number of display cells
+- `--scope`: Choose related repositories (default both)
+- `--depth`: Limit levels in each direction (zero selects the active repository)
+- `--no-stats`: Skip line totals
+- `--timeout-ms`: Limit collection in milliseconds
+- `--config`: Read an explicit git-it configuration
+- `--no-config`: Skip git-it configuration
+
 ## dots git it path
 
 Show the worktree path and verified ancestry
@@ -3205,6 +3222,21 @@ Synchronize only the wiki repository
 - `--color`: Select terminal colors
 - `--no-color`: Disable terminal colors
 - `--no-progress`: Disable terminal progress
+
+## dots git mux
+
+Render local Git status for tmux, including registered parents and descendants
+
+`dots git mux [OPTIONS]`
+
+- `--directory`, `-C`: Inspect this directory (default is the caller's directory)
+- `--json`: Print the complete schema-1 snapshot
+- `--plain`: Print one unstyled line
+- `--width`: Fit a positive number of display cells
+- `--scope`: Choose related repositories (default both)
+- `--depth`: Limit levels in each direction (zero selects the active repository)
+- `--no-stats`: Skip line totals
+- `--timeout-ms`: Limit collection in milliseconds
 
 ## dots git path
 
